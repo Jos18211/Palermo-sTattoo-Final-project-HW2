@@ -16,5 +16,7 @@ namespace PalermoAgenda.Application.Services.Interfaces
         Task<int> AddAsync(CitaDTO dto);
         Task CancelAsync(int id);
         Task UpdateAsync(int id, CitaDTO dto);
+        Task<CitaDTO?> FindDetalleAsync(int id);
+        Task<string?> ConfirmarAsync(int id);
     }
 }

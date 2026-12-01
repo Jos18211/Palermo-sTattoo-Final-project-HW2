@@ -1,0 +1,58 @@
+﻿@model PalermoAgenda.Application.DTOs.CitaDTO?
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Confirmar reserva - Palermo's Tattoo</title>
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap-pulse.min.css" />
+        <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    </head>
+    <body>
+        <main class="container py-4" style="max-width:700px">
+            <h1>Palermo's Tattoo</h1>
+            @if (TempData["Confirmacion"] != null)
+            {
+                <div class="alert alert-info">@TempData["Confirmacion"]</div>
+            }
+            @if (Model == null)
+            {
+                <div class="alert alert-danger">El enlace no es válido.</div>
+            }
+            else
+            {
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between">
+                        <span>Reserva #@Model.IdCita</span>
+                        <span class="badge" style="background-color:@Model.IdEstadoCitaNavigation!.Color">
+                            @Model.IdEstadoCitaNavigation.Nombre
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <p><b>Cliente:</b> @Model.IdClienteNavigation!.Nombre</p>
+                        <p><b>Fecha:</b> @Model.Fecha.ToString("dd-MM-yyyy")</p>
+                        <p><b>Horario:</b> @Model.HoraInicio.ToString("HH:mm") - @Model.HoraFin.ToString("HH:mm")</p>
+                        <p><b>Servicio:</b> @Model.IdServicioNavigation!.Nombre</p>
+                        <p><b>Precio:</b> &#8353;@Model.IdServicioNavigation.Precio.ToString("N0") + IVA</p>
+                        <p><b>Artista:</b> @Model.IdArtistaNavigation!.Nombre (@Model.IdArtistaNavigation.Telefono)</p>
+                        <p><b>Zona del cuerpo:</b> @Model.ZonaCuerpo</p>
+                        <p><b>Alergias:</b> @(Model.TieneAlergias? Model.DetalleAlergias: "No")</p>
+                        <p><b>Referencia:</b> @(Model.ReferenciaDiseno ?? "No, se diseñará en la consulta")</p>
+
+                        @* 1 = Pendiente, 3 = Reprogramada *@
+                        @if (Model.IdEstadoCita == 1 || Model.IdEstadoCita == 3)
+                        {
+                            <form asp-action="Confirmar" method="post">
+                                <input type="hidden" name="token" value="@ViewBag.Token" />
+                                <button type="submit" class="btn btn-success w-100">Confirmar mi cita</button>
+                            </form>
+                        }
+                    </div>
+                </div>
+            }
+        </main>
+    </body>
+</html>

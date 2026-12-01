@@ -9,6 +9,6 @@
     //   5 = Kevin Alfaro Rojas  (sucursal 4)
     public static class EncargadoActual
     {
-        public const int Id = 3;
+        public const int Id = 2;
     }
 }

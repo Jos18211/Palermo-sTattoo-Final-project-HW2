@@ -15,11 +15,13 @@ namespace PalermosTattooAgenda0.Web.Controllers
         private readonly IServiceServicio _serviceServicio;
         private readonly IServiceHorario _serviceHorario;
         private readonly IServiceBloqueo _serviceBloqueo;
+        private readonly IServiceTokenCita _serviceToken;
+
         // Se define en un solo lugar: Util/EncargadoActual.cs
         private const int IdEncargado = EncargadoActual.Id;
         public CitaController(IServiceCita serviceCita, IServiceUsuario serviceUsuario,
                               IServiceArtista serviceArtista, IServiceServicio serviceServicio,
-                              IServiceHorario serviceHorario, IServiceBloqueo serviceBloqueo)
+                              IServiceHorario serviceHorario, IServiceBloqueo serviceBloqueo, IServiceTokenCita serviceToken)
         {
             _serviceCita = serviceCita;
             _serviceUsuario = serviceUsuario;
@@ -27,7 +29,8 @@ namespace PalermosTattooAgenda0.Web.Controllers
             _serviceServicio = serviceServicio;
             _serviceHorario = serviceHorario;
             _serviceBloqueo = serviceBloqueo;
-        }
+            _serviceToken = serviceToken;
+        }   
         public async Task<ActionResult> Index()
         {
             if (TempData.ContainsKey("Mensaje"))
@@ -122,6 +125,30 @@ namespace PalermosTattooAgenda0.Web.Controllers
 
             var idCita = await _serviceCita.AddAsync(dto);
             return Json(new { mensaje = $"Reserva #{idCita} registrada. Se generó su factura proforma." });
+        }
+
+        // GET: Cita/Confirmar?token=... (enlace del correo: solo muestra el detalle)
+        [HttpGet]
+        public async Task<IActionResult> Confirmar(string? token)
+        {
+            var id = _serviceToken.Leer(token);
+            var cita = id == null ? null : await _serviceCita.FindDetalleAsync(id.Value);
+            ViewBag.Token = token;
+            return View(cita);
+        }
+
+        // POST: registra la confirmación
+        [HttpPost, ActionName("Confirmar")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ConfirmarPost(string? token)
+        {
+            var id = _serviceToken.Leer(token);
+            if (id != null)
+            {
+                var error = await _serviceCita.ConfirmarAsync(id.Value);
+                TempData["Confirmacion"] = error ?? "¡Gracias! Su reserva quedó confirmada.";
+            }
+            return RedirectToAction("Confirmar", new { token });
         }
     }
 }

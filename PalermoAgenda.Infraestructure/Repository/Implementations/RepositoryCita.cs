@@ -16,6 +16,9 @@ namespace PalermoAgenda.Infraestructure.Repository.Implementations
     {
         private readonly PalermosTattooContext _context;
         private const int EstadoCancelada = 5;
+        private const int EstadoPendiente = 1;
+        private const int EstadoConfirmada = 2;
+        private const int EstadoReprogramada = 3;
         public RepositoryCita(PalermosTattooContext context)
         {
             _context = context;
@@ -108,6 +111,35 @@ namespace PalermoAgenda.Infraestructure.Repository.Implementations
             if (entity == null) return;
             entity.IdEstadoCita = EstadoCancelada;
             await _context.SaveChangesAsync();
+        }
+
+        public async Task<ICollection<Cita>> ListPorNotificarAsync(DateOnly fecha)
+        {
+            return await _context.Set<Cita>()
+                .Include(x => x.IdServicioNavigation)
+                .Include(x => x.IdEstadoCitaNavigation)
+                .Include(x => x.IdClienteNavigation)
+                .Include(x => x.IdArtistaNavigation)
+                 .Where(x => x.Fecha == fecha
+                         && !x.Notificado
+                         && (x.IdEstadoCita == EstadoPendiente
+                             || x.IdEstadoCita == EstadoConfirmada
+                             || x.IdEstadoCita == EstadoReprogramada))
+                .OrderBy(x => x.HoraInicio)
+                .AsNoTracking()
+                .ToListAsync();
+        }
+
+        // Detalle para el cliente: no depende del encargado
+        public async Task<Cita?> FindDetalleAsync(int id)
+        {
+            return await _context.Set<Cita>()
+                .Include(x => x.IdServicioNavigation)
+                .Include(x => x.IdEstadoCitaNavigation)
+                .Include(x => x.IdClienteNavigation)
+                .Include(x => x.IdArtistaNavigation)
+                .AsNoTracking()
+                .FirstOrDefaultAsync(x => x.IdCita == id);
         }
     }
 }

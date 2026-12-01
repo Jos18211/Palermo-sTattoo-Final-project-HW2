@@ -20,6 +20,9 @@ namespace PalermoAgenda.Application.Services.Implementations
         private readonly IRepositoryHorario _repositoryHorario;
         private readonly IRepositoryServicio _repositoryServicio;
 
+        private const int EstadoConfirmada = 2;
+        private const int EstadoReprogramada = 3;
+
         // Estado con el que nace toda cita (tabla EstadoCita)
         private const int EstadoPendiente = 1;
         public ServiceCita(IRepositoryCita repository, IRepositoryBloqueo repositoryBloqueo,IRepositoryHorario repositoryHorario,IRepositoryServicio repositoryServicio ,IMapper mapper)
@@ -46,9 +49,6 @@ namespace PalermoAgenda.Application.Services.Implementations
         }
         public async Task<string?> ValidarAsync(CitaDTO dto)
         {
-
-
-
             // 0. El servicio debe existir, estar activo y ser de esta sucursal
 
 
@@ -152,6 +152,34 @@ namespace PalermoAgenda.Application.Services.Implementations
 
 
             await _repository.UpdateAsync(entity);
+        }
+
+
+        public async Task<CitaDTO?> FindDetalleAsync(int id)
+        {
+            var @object = await _repository.FindDetalleAsync(id);
+            return _mapper.Map<CitaDTO?>(@object);
+        }
+
+        // Devuelve null si se confirmó, o el motivo por el que no se pudo
+        public async Task<string?> ConfirmarAsync(int id)
+        {
+            var entity = await _repository.FindByIdAsync(id);
+            if (entity == null)
+                return "La reserva no existe";
+
+            if (entity.IdEstadoCita == EstadoConfirmada)
+                return "La reserva ya estaba confirmada";
+
+            if (entity.IdEstadoCita != EstadoPendiente && entity.IdEstadoCita != EstadoReprogramada)
+                return "La reserva no se puede confirmar en su estado actual";
+
+            if (entity.Fecha.ToDateTime(entity.HoraInicio) <= DateTime.Now)
+                return "La reserva ya pasó y no se puede confirmar";
+
+            entity.IdEstadoCita = EstadoConfirmada;
+            await _repository.UpdateAsync(entity);
+            return null;
         }
     }
 }

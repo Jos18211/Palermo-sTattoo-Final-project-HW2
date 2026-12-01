@@ -1,9 +1,10 @@
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
 using PalermosTattooAgenda0.Web.Models;
 using System.Diagnostics;
 using PalermoAgenda.Application.Services.Interfaces;
 using PalermosTattooAgenda0.Web.Services;
+
 
 namespace PalermosTattooAgenda0.Web.Controllers
 {
@@ -25,6 +26,8 @@ namespace PalermosTattooAgenda0.Web.Controllers
             _serviceInstagram = serviceInstagram;
             _serviceHorario = serviceHorario;
         }
+
+       
 
         public async Task<IActionResult> Index()
         {

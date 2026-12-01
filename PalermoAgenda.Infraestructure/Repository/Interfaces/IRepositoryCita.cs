@@ -19,6 +19,8 @@ namespace PalermoAgenda.Infraestructure.Repository.Interfaces
         Task<int> AddAsync(Cita entity);
         Task CancelAsync(int id);
         Task UpdateAsync(Cita entity);
+        Task<ICollection<Cita>> ListPorNotificarAsync(DateOnly fecha);
+        Task<Cita?> FindDetalleAsync(int id);
 
 
 

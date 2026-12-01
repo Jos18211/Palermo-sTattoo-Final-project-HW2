@@ -1,5 +1,7 @@
-using Microsoft.AspNetCore.Localization;
+﻿using Microsoft.AspNetCore.Localization;
+using Microsoft.AspNetCore.Mvc.DataAnnotations;
 using Microsoft.EntityFrameworkCore;
+using PalermoAgenda.Application.Config;
 using PalermoAgenda.Application.Profiles;
 using PalermoAgenda.Application.Services.Implementations;
 using PalermoAgenda.Application.Services.Interfaces;
@@ -9,11 +11,11 @@ using PalermoAgenda.Infraestructure.Repository.Interfaces;
 using PalermosTattooAgenda0.Web.Middleware;
 using PalermosTattooAgenda0.Web.Services;
 using PalermosTattooAgenda0.Web.Validations;
-using Microsoft.AspNetCore.Mvc.DataAnnotations;
 using Serilog;
 using Serilog.Events;
 using System.Globalization;
 using System.Text;
+using Hangfire;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -35,6 +37,8 @@ builder.Services.AddTransient<IRepositoryHorario, RepositoryHorario>();
 builder.Services.AddTransient<IRepositoryBloqueo, RepositoryBloqueo>();
 builder.Services.AddTransient<IRepositoryUsuario, RepositoryUsuario>();
 builder.Services.AddTransient<IRepositoryCategoria, RepositoryCategoria>();
+
+
 //Services
 builder.Services.AddMemoryCache();
 builder.Services.AddHttpClient<IServiceInstagram, ServiceInstagram>();
@@ -47,6 +51,9 @@ builder.Services.AddTransient<IServiceHorario, ServiceHorario>();
 builder.Services.AddTransient<IServiceBloqueo, ServiceBloqueo>();
 builder.Services.AddTransient<IServiceUsuario, ServiceUsuario>();
 builder.Services.AddTransient<IServiceCategoria, ServiceCategoria>();
+builder.Services.AddTransient <IServiceCorreo, ServiceCorreo> ();
+builder.Services.AddTransient<IServiceRecordatorio, ServiceRecordatorio>();
+builder.Services.AddTransient<IServiceTokenCita, ServiceTokenCita>();
 //Configurar Automapper
 builder.Services.AddAutoMapper(config =>
 {
@@ -65,6 +72,9 @@ builder.Services.AddAutoMapper(config =>
    
 
 });
+// Mapeo de la clase AppConfig para leer appsettings.json (SMTP)
+builder.Services.Configure<AppConfig>(builder.Configuration);
+
 // Configuar Conexión a la Base de Datos SQL
 builder.Services.AddDbContext<PalermosTattooContext>(options =>
 {
@@ -74,6 +84,16 @@ builder.Services.AddDbContext<PalermosTattooContext>(options =>
     if (builder.Environment.IsDevelopment())
         options.EnableSensitiveDataLogging();
 });
+// Hangfire: guarda las tareas en la misma base de datos (esquema HangFire)
+builder.Services.AddHangfire(config => config
+    .UseSimpleAssemblyNameTypeSerializer()
+    .UseRecommendedSerializerSettings()
+    .UseSqlServerStorage(builder.Configuration.GetConnectionString("SqlServerDataBase"))
+    // Si la tarea falla, se reintenta hasta 3 veces
+    .UseFilter(new AutomaticRetryAttribute { Attempts = 3 }));
+// Servidor que ejecuta las tareas
+builder.Services.AddHangfireServer();
+
 //***********************
 //Configuración Serilog
 // Logger. P.E. Verbose = muestra SQl Statement
@@ -133,6 +153,17 @@ app.UseAuthorization();
 
 // Activar Antiforgery 
 app.UseAntiforgery();
+
+// Panel de Hangfire (por defecto solo se abre desde la misma computadora)
+app.UseHangfireDashboard("/hangfire");
+
+// Tarea programada: todos los días a las 12:00 m. d., hora local
+app.Services.GetRequiredService<IRecurringJobManager>()
+    .AddOrUpdate<IServiceRecordatorio>(
+        "recordatorio-citas",
+        servicio => servicio.EnviarRecordatoriosAsync(),
+        "0 12 * * *",
+        new RecurringJobOptions { TimeZone = TimeZoneInfo.Local });
 
 app.MapControllerRoute(
     name: "default",
