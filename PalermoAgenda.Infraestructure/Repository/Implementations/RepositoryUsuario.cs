@@ -67,7 +67,7 @@ namespace PalermoAgenda.Infraestructure.Repository.Implementations
         {
             var @object = await _context.Set<Usuario>()
                                         .Include(b => b.IdRolNavigation)
-                                        .Where(p => p.Email == email && p.PasswordHash == password)
+                                        .Where(p => p.Email == email && p.PasswordHash == password && p.Estado)
                                         .FirstOrDefaultAsync();
             return @object!;
         }

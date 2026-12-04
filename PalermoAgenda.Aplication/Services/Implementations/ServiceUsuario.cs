@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using PalermoAgenda.Application.Util;
 
 namespace PalermoAgenda.Application.Services.Implementations
 {
@@ -53,6 +54,15 @@ namespace PalermoAgenda.Application.Services.Implementations
 
             return collection;
         }
+
+        public async Task<UsuarioDTO?> LoginAsync(string email, string password)
+        {
+            string hash = Seguridad.HashPassword(password);
+            var usuario = await _repository.LoginAsync(email.Trim(), hash);
+            return usuario == null ? null : _mapper.Map<UsuarioDTO>(usuario);
+        }
+
+      
     }
 }
 

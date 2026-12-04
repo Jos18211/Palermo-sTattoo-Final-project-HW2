@@ -19,6 +19,7 @@ using Serilog.Events;
 using System.Globalization;
 using System.Text;
 using Hangfire;
+using Microsoft.AspNetCore.Authentication.Cookies;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -27,7 +28,11 @@ var builder = WebApplication.CreateBuilder(args);
 // Mensajes de validación (atributos sin mensaje, requerido implícito y conversión de datos)
 // Internacionalización: los textos se leen de los archivos .resx (carpeta Resources)
 builder.Services.AddLocalization();
-builder.Services.AddControllersWithViews()
+builder.Services.AddControllersWithViews(options =>
+{
+    // Tras cerrar sesión, el botón "Atrás" no debe mostrar páginas privadas guardadas en caché
+    options.Filters.Add(new ResponseCacheAttribute { NoStore = true, Location = ResponseCacheLocation.None });
+})
     // Etiquetas [Display] y mensajes de validación de los DTO según el idioma activo
     .AddDataAnnotationsLocalization(options =>
         options.DataAnnotationLocalizerProvider = (tipo, factory) => factory.Create(typeof(TextosValidacion)));
@@ -122,6 +127,14 @@ var logger = new LoggerConfiguration()
 
 builder.Host.UseSerilog(logger);
 //***************************
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/Login/Index";          // sin sesión → aquí
+        options.AccessDeniedPath = "/Login/Forbidden"; // con sesión pero sin el rol → aquí
+        options.ExpireTimeSpan = TimeSpan.FromMinutes(60);
+        options.SlidingExpiration = true;
+    });
 
 var app = builder.Build();
 
@@ -163,7 +176,7 @@ app.UseRequestLocalization(new RequestLocalizationOptions
 });
 
 app.UseRouting();
-
+app.UseAuthentication();   
 app.UseAuthorization();
 
 // Activar Antiforgery 

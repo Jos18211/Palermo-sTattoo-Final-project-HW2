@@ -1,16 +1,17 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿
+using System.ComponentModel.DataAnnotations;
 namespace PalermosTattooAgenda0.Web.ViewModels
 {
     public record ViewModelLogin
     {
-        [Display(Name = "Email Usuario")]
+        [Display(Name = "Email")]
         [Required(ErrorMessage = "{0} es requerido")]
-        [DataType(DataType.EmailAddress)]
+        [EmailAddress]
         public string User { get; set; } = default!;
-        [StringLength(15, MinimumLength = 6, ErrorMessage = "Error en política de largo de contraseña")]
-        [RegularExpression("^[a-zA-Z0-9]*$", ErrorMessage = "Solamente números y letras")]
-        [Required(ErrorMessage = "{0} es requerido")]
+
         [Display(Name = "Contraseña")]
+        [Required(ErrorMessage = "{0} es requerida")]
+        [DataType(DataType.Password)]
         public string Password { get; set; } = default!;
     }
 }

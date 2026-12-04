@@ -1,0 +1,43 @@
+﻿
+@model PalermosTattooAgenda0.Web.ViewModels.ViewModelLogin
+
+@{
+    ViewData["Title"] = Textos["Titulo"].Value;
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+        <div class="card card-detalle shadow-sm form-mant">
+            <div class="card-header">
+                <h4 class="mb-0"><i class="bi bi-person-lock"></i> @Textos["Titulo"]</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="LogIn" asp-antiforgery="true" method="post">
+                    <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+
+                    <div class="mb-3">
+                        <label asp-for="User" class="form-label"></label>
+                        <input asp-for="User" class="form-control" autocomplete="username" autofocus />
+                        <span asp-validation-for="User" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label"></label>
+                        <input asp-for="Password" class="form-control" autocomplete="current-password" />
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-box-arrow-in-right"></i> @Textos["Ingresar"]
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+  
+}
+
