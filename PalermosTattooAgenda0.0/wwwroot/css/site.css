@@ -249,3 +249,75 @@ main h1 {
 .fila-inactiva td:last-child {
     opacity: 1;
 }
+
+/* Filtros de los catalogos y selector de idioma */
+.btn-outline-primary,
+.btn-outline-info {
+    --bs-btn-color: #f47a20;
+    --bs-btn-border-color: #f47a20;
+    --bs-btn-hover-color: #111;
+    --bs-btn-hover-bg: #d96512;
+    --bs-btn-hover-border-color: #d96512;
+    --bs-btn-active-color: #111;
+    --bs-btn-active-bg: #f47a20;
+    --bs-btn-active-border-color: #f47a20;
+    --bs-btn-focus-shadow-rgb: 244, 122, 32;
+}
+
+/* Mensajes informativos */
+.alert-info {
+    color: #fff;
+    background-color: #2b2b2b;
+    border-left: 6px solid #f47a20;
+}
+
+/* Campos de formulario seleccionados */
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    border-color: #f47a20;
+}
+
+.form-select:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #f47a20;
+}
+
+.form-check-input {
+    accent-color: #f47a20;
+}
+
+.form-check-input:checked {
+    background-color: #f47a20;
+    border-color: #f47a20;
+}
+
+.form-switch .form-check-input:focus:not(:checked) {
+    --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23f47a20'/%3e%3c/svg%3e");
+}
+
+.nav-link:focus-visible {
+    box-shadow: 0 0 0 .25rem rgba(244, 122, 32, .35);
+}
+
+/* Opcion seleccionada en la busqueda de clientes y productos */
+.ui-autocomplete .ui-menu-item-wrapper.ui-state-active {
+    color: #111;
+    background: #f47a20;
+    border-color: #f47a20;
+}
+
+/* Notificaciones de SweetAlert */
+.swal2-styled.swal2-confirm {
+    color: #111;
+    background-color: #f47a20;
+}
+
+.swal2-styled.swal2-confirm:focus-visible {
+    box-shadow: 0 0 0 3px rgba(244, 122, 32, .5);
+}
+
+.swal2-icon.swal2-info,
+.swal2-icon.swal2-question {
+    color: #f47a20;
+    border-color: #f47a20;
+}

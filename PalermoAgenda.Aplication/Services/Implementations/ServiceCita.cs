@@ -1,4 +1,6 @@
 ﻿using AutoMapper;
+using Microsoft.Extensions.Localization;
+using PalermoAgenda.Application.Resources;
 using PalermoAgenda.Application.DTOs;
 using PalermoAgenda.Application.Services.Interfaces;
 using PalermoAgenda.Infraestructure.Models;
@@ -16,6 +18,7 @@ namespace PalermoAgenda.Application.Services.Implementations
     {
         private readonly IRepositoryCita _repository;
         private readonly IMapper _mapper;
+        private readonly IStringLocalizer<TextosAgenda> _textos;
         private readonly IRepositoryBloqueo _repositoryBloqueo;
         private readonly IRepositoryHorario _repositoryHorario;
         private readonly IRepositoryServicio _repositoryServicio;
@@ -25,13 +28,14 @@ namespace PalermoAgenda.Application.Services.Implementations
 
         // Estado con el que nace toda cita (tabla EstadoCita)
         private const int EstadoPendiente = 1;
-        public ServiceCita(IRepositoryCita repository, IRepositoryBloqueo repositoryBloqueo,IRepositoryHorario repositoryHorario,IRepositoryServicio repositoryServicio ,IMapper mapper)
+        public ServiceCita(IRepositoryCita repository, IRepositoryBloqueo repositoryBloqueo,IRepositoryHorario repositoryHorario,IRepositoryServicio repositoryServicio ,IMapper mapper, IStringLocalizer<TextosAgenda> textos)
         {
             _repository = repository;
             _repositoryBloqueo = repositoryBloqueo;
             _repositoryHorario = repositoryHorario;
             _repositoryServicio = repositoryServicio;
             _mapper = mapper;
+            _textos = textos;
         }
 
         public async Task<CitaDTO> FindByIdAsync(int id, int idEncargado)
@@ -54,27 +58,27 @@ namespace PalermoAgenda.Application.Services.Implementations
 
             var servicio = await _repositoryServicio.FindByIdAsync(dto.IdServicio);
             if (servicio == null || !servicio.Estado)
-                return "El servicio seleccionado no está disponible";
+                return _textos["ServicioNoDisponible"].Value;
 
             if (!servicio.IdArtista.Any(a => a.IdArtista == dto.IdArtista))
-                return "El servicio seleccionado no lo ofrece este artista";
+                return _textos["ServicioNoOfrecido"].Value;
 
 
             dto.HoraFin = dto.HoraInicio.AddMinutes(servicio.DuracionMinutos);
 
             // 1. Fecha vigente y rango de horas válido
-            var error = ValidacionAgenda.ValidarFechaYRango(dto.Fecha, dto.HoraInicio, dto.HoraFin);
+            var error = ValidacionAgenda.ValidarFechaYRango(_textos, dto.Fecha, dto.HoraInicio, dto.HoraFin);
             if (error != null) return error;
 
             // 2. La cita debe caber completa dentro de un horario de la sucursal ese día
             var horarios = await _repositoryHorario.ListByArtistaFechaAsync(dto.IdArtista, dto.Fecha);
             if (!horarios.Any())
-                return "El artista no tiene horario de atención en esa fecha";
+                return _textos["SinHorario"].Value;
 
             bool cabe = horarios.Any(h => h.HoraInicio <= dto.HoraInicio && dto.HoraFin <= h.HoraFin);
             if (!cabe)
-                return "La cita debe quedar dentro del horario de atención: " +
-                       string.Join(", ", horarios.Select(h => ValidacionAgenda.Rango(h.HoraInicio, h.HoraFin)));
+                return _textos["DentroHorario",
+                       string.Join(", ", horarios.Select(h => ValidacionAgenda.Rango(_textos, h.HoraInicio, h.HoraFin)))].Value;
 
 
             // 3. Sobreposición con otra cita (misma sucursal y fecha; las canceladas no cuentan)
@@ -82,8 +86,7 @@ namespace PalermoAgenda.Application.Services.Implementations
             var choqueCita = citas.FirstOrDefault(c =>
                 ValidacionAgenda.SeSobreponen(dto.HoraInicio, dto.HoraFin, c.HoraInicio, c.HoraFin));
             if (choqueCita != null)
-                return $"Sobreposición de citas: el artista ya tiene una cita de " +
-                       $"{ValidacionAgenda.Rango(choqueCita.HoraInicio, choqueCita.HoraFin)} ese día";
+                return _textos["SobreposicionCitas", ValidacionAgenda.Rango(_textos, choqueCita.HoraInicio, choqueCita.HoraFin)].Value;
 
 
             // 4. Sobreposición Cita con bloqueo (misma sucursal y fecha)
@@ -93,12 +96,12 @@ namespace PalermoAgenda.Application.Services.Implementations
                 var (inicio, fin) = ValidacionAgenda.RangoBloqueo(b.TodoElDia, b.HoraInicio, b.HoraFin);
                 if (ValidacionAgenda.SeSobreponen(dto.HoraInicio, dto.HoraFin, inicio, fin))
                 {
-                    var detalle = b.TodoElDia ? "un bloqueo de todo el día" : $"un bloqueo de {ValidacionAgenda.Rango(inicio, fin)}";
-                    return $"Sobreposición de horario con bloqueo: el artista tiene {detalle} ese día";
+                    var detalle = b.TodoElDia ? _textos["UnBloqueoTodoElDia"].Value : _textos["UnBloqueoDe", ValidacionAgenda.Rango(_textos, inicio, fin)].Value;
+                    return _textos["SobreposicionHorarioBloqueo", detalle].Value;
                 }
             }
             if (dto.TieneAlergias && string.IsNullOrWhiteSpace(dto.DetalleAlergias))
-                return "Indique el detalle de las alergias";
+                return _textos["IndiqueAlergias"].Value;
 
             return null;
         }
@@ -166,16 +169,16 @@ namespace PalermoAgenda.Application.Services.Implementations
         {
             var entity = await _repository.FindByIdAsync(id);
             if (entity == null)
-                return "La reserva no existe";
+                return _textos["ReservaNoExiste"].Value;
 
             if (entity.IdEstadoCita == EstadoConfirmada)
-                return "La reserva ya estaba confirmada";
+                return _textos["YaConfirmada"].Value;
 
             if (entity.IdEstadoCita != EstadoPendiente && entity.IdEstadoCita != EstadoReprogramada)
-                return "La reserva no se puede confirmar en su estado actual";
+                return _textos["NoConfirmable"].Value;
 
             if (entity.Fecha.ToDateTime(entity.HoraInicio) <= DateTime.Now)
-                return "La reserva ya pasó y no se puede confirmar";
+                return _textos["ReservaPasada"].Value;
 
             entity.IdEstadoCita = EstadoConfirmada;
             await _repository.UpdateAsync(entity);

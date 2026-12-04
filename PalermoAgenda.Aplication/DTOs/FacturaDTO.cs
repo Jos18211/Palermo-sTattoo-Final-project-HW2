@@ -31,6 +31,7 @@ namespace PalermoAgenda.Application.DTOs
         public string Estado { get; set; } = null!;
 
         [DisplayFormat(DataFormatString = "{0:n2}")]
+        [Display(Name = "Subtotal")]
         public decimal Subtotal { get; set; }
 
         [Display(Name = "% Impuesto")]
@@ -42,6 +43,7 @@ namespace PalermoAgenda.Application.DTOs
         public decimal MontoImpuesto { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:n2}")]
+        [Display(Name = "Total")]
         public decimal Total { get; set; }
 
         [Display(Name = "Cliente")]

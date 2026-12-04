@@ -1,4 +1,6 @@
 ﻿using AutoMapper;
+using Microsoft.Extensions.Localization;
+using PalermoAgenda.Application.Resources;
 using PalermoAgenda.Application.DTOs;
 using PalermoAgenda.Application.Services.Interfaces;
 using PalermoAgenda.Infraestructure.Models;
@@ -11,14 +13,16 @@ namespace PalermoAgenda.Application.Services.Implementations
         private readonly IRepositoryBloqueo _repository;
         private readonly IRepositoryHorario _repositoryHorario;
         private readonly IMapper _mapper;
+        private readonly IStringLocalizer<TextosAgenda> _textos;
 
         public ServiceBloqueo(IRepositoryBloqueo repository,
                               IRepositoryHorario repositoryHorario,
-                              IMapper mapper)
+                              IMapper mapper, IStringLocalizer<TextosAgenda> textos)
         {
             _repository = repository;
             _repositoryHorario = repositoryHorario;
             _mapper = mapper;
+            _textos = textos;
         }
 
         public async Task<ICollection<BloqueoDTO>> ListByArtistaAsync(int idArtista)
@@ -40,13 +44,13 @@ namespace PalermoAgenda.Application.Services.Implementations
             if (dto.TodoElDia)
             {
                 if (dto.Fecha < hoy)
-                    return "La fecha no puede ser anterior a la fecha actual";
+                    return _textos["FechaAnterior"].Value;
             }
             else
             {
                 if (dto.HoraInicio == null || dto.HoraFin == null)
-                    return "Indique la hora de inicio y de fin, o marque Todo el día";
-                var error = ValidacionAgenda.ValidarFechaYRango(dto.Fecha, dto.HoraInicio.Value, dto.HoraFin.Value);
+                    return _textos["IndiqueHoras"].Value;
+                var error = ValidacionAgenda.ValidarFechaYRango(_textos, dto.Fecha, dto.HoraInicio.Value, dto.HoraFin.Value);
                 if (error != null) return error;
             }
 
@@ -59,8 +63,8 @@ namespace PalermoAgenda.Application.Services.Implementations
                 var (bInicio, bFin) = ValidacionAgenda.RangoBloqueo(b.TodoElDia, b.HoraInicio, b.HoraFin);
                 if (ValidacionAgenda.SeSobreponen(inicio, fin, bInicio, bFin))
                 {
-                    var detalle = b.TodoElDia ? "un bloqueo de todo el día" : $"un bloqueo de {ValidacionAgenda.Rango(bInicio, bFin)}";
-                    return $"Sobreposición de bloqueos: el artista ya tiene {detalle} ese día";
+                    var detalle = b.TodoElDia ? _textos["UnBloqueoTodoElDia"].Value : _textos["UnBloqueoDe", ValidacionAgenda.Rango(_textos, bInicio, bFin)].Value;
+                    return _textos["SobreposicionBloqueos", detalle].Value;
                 }
             }
 
@@ -69,8 +73,7 @@ namespace PalermoAgenda.Application.Services.Implementations
             var choque = horarios.FirstOrDefault(h =>
                 ValidacionAgenda.SeSobreponen(inicio, fin, h.HoraInicio, h.HoraFin));
             if (choque != null)
-                return $"Sobreposición de horarios con bloqueos: el artista tiene un horario de " +
-                       $"{ValidacionAgenda.Rango(choque.HoraInicio, choque.HoraFin)} ese día";
+                return _textos["SobreposicionBloqueoHorario", ValidacionAgenda.Rango(_textos, choque.HoraInicio, choque.HoraFin)].Value;
 
             return null;
         }

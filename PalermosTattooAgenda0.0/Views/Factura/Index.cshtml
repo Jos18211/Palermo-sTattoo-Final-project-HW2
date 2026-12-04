@@ -1,18 +1,18 @@
 ﻿@model IEnumerable<PalermoAgenda.Application.DTOs.FacturaDTO>
 
 @{
-    ViewData["Title"] = "Facturas";
+    ViewData["Title"] = Textos["Facturas"].Value;
 }
 
-<h1>Facturas</h1>
+<h1>@Textos["Facturas"]</h1>
 
 <p>
-    <a asp-action="Create" class="btn btn-primary">Nueva Factura</a>
+    <a asp-action="Create" class="btn btn-primary">@Textos["Nueva"]</a>
 </p>
 <!-- Filtros por cliente y/o fecha (sin recargar la página) -->
 <div class="row g-2 mb-3">
     <div class="col-md-5">
-        <input id="filtroCliente" class="form-control" placeholder="Buscar por cliente" oninput="filtrarFacturas()" />
+        <input id="filtroCliente" class="form-control" placeholder="@Comun["BuscarCliente"]" oninput="filtrarFacturas()" />
     </div>
     <div class="col-md-3">
         <input id="filtroFecha" type="date" class="form-control" onchange="filtrarFacturas()" />
@@ -34,7 +34,7 @@
                 @Html.DisplayNameFor(model => model.Total)
             </th>
             <th>
-                Estado
+                @Comun["Estado"]
             </th>
             <th></th>
         </tr>
@@ -47,7 +47,7 @@
                     @Html.DisplayFor(modelItem => item.IdFactura)
                 </td>
                 <td>
-                    @item.FechaFactura.ToString("dd-MM-yyyy")
+                    @item.FechaFactura.ToString(Comun["FormatoFecha"])
                 </td>
                 <td>
                     @Html.DisplayFor(modelItem => item.IdClienteNavigation.Nombre)
@@ -60,20 +60,20 @@
                     <!-- En la BD el estado es Firme; al usuario se le muestra Facturado -->
                     @if (item.Estado == "Proforma")
                     {
-                        <span class="badge bg-warning text-dark">Proforma</span>
+                        <span class="badge bg-warning text-dark">@Datos["Proforma"]</span>
                     }
                     else
                     {
-                        <span class="badge bg-success">Facturado</span>
+                        <span class="badge bg-success">@Textos["Facturado"]</span>
                     }
                 </td>
                 <td>
                     <a asp-action="Details"
                        asp-route-id="@item.IdFactura"
-                       class="btn btn-info">Detalle</a>
+                       class="btn btn-info">@Comun["Detalle"]</a>
                     @if (item.Estado == "Proforma")
                     {
-                        <a asp-action="Facturar" asp-route-id="@item.IdFactura" class="btn btn-success">Facturar</a>
+                        <a asp-action="Facturar" asp-route-id="@item.IdFactura" class="btn btn-success">@Textos["Facturar"]</a>
                     }
                 </td>
             </tr>

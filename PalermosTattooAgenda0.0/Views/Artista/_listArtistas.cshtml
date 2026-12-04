@@ -14,7 +14,7 @@
 
             <div class="card-body">
                 <h5 class="card-title">@item.Nombre</h5>
-                <p class="text-muted mb-1">@(item.Estado ? "Activo" : "Inactivo")</p>
+                <p class="text-muted mb-1">@(item.Estado ? Comun["Activo"] : Comun["Inactivo"])</p>
                 <p class="mb-1">@item.Descripcion</p>
 
 
@@ -27,7 +27,7 @@
             <div class="card-footer bg-transparent border-0">
                 <a class="btn btn-primary w-100" asp-action="Details"
                    asp-route-id="@item.IdArtista">
-                    <i class="bi bi-zoom-in"></i> Detalle
+                    <i class="bi bi-zoom-in"></i> @Comun["Detalle"]
                 </a>
 
             </div>

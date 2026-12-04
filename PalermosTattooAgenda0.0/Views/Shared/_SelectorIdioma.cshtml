@@ -1,0 +1,11 @@
+﻿@inject IStringLocalizer<TextosMenu> Menu
+@{
+    // Botones ES / EN: envían el idioma al IdiomaController y regresan a la misma página
+    var idioma = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    var pagina = Context.Request.PathBase + Context.Request.Path + Context.Request.QueryString;
+}
+<form asp-controller="Idioma" asp-action="Cambiar" method="post" class="btn-group btn-group-sm" role="group" aria-label="@Menu["Idioma"]">
+    <input type="hidden" name="returnUrl" value="@pagina" />
+    <button type="submit" name="cultura" value="es-CR" class="btn btn-outline-info @(idioma == "es" ? "active" : "")">ES</button>
+    <button type="submit" name="cultura" value="en-US" class="btn btn-outline-info @(idioma == "en" ? "active" : "")">EN</button>
+</form>

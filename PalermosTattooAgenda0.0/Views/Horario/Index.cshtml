@@ -1,29 +1,29 @@
 ﻿@using PalermoAgenda.Application.DTOs
 @{
-    ViewData["Title"] = "Horarios y bloqueos";
+    ViewData["Title"] = Textos["Titulo"].Value;
     var horarios = (IEnumerable<HorarioDTO>)ViewBag.Horarios;
     var bloqueos = (IEnumerable<BloqueoDTO>)ViewBag.Bloqueos;
     int? idArtista = ViewBag.IdArtista;
 }
 
-<h1>Horarios y bloqueos por Artista</h1>
+<h1>@Textos["TituloPorArtista"]</h1>
 
 <form method="get" asp-action="Index" class="row g-2 align-items-end mb-4">
     <div class="col-md-5">
-        <label for="idArtista" class="form-label">Artista</label>
+        <label for="idArtista" class="form-label">@Comun["Artista"]</label>
         <select id="idArtista" name="idArtista" asp-items="ViewBag.ListSucursales"
                 class="form-select" onchange="this.form.submit()">
-            <option value="">-- Seleccione un artista --</option>
+            <option value="">@Comun["SeleccioneArtista"]</option>
         </select>
     </div>
     @if (idArtista.HasValue)
     {
         <div class="col-md-7 d-flex gap-2">
             <a class="btn btn-primary" asp-action="Create" asp-route-idArtista="@idArtista">
-                <i class="bi bi-calendar-plus"></i> Nuevo horario
+                <i class="bi bi-calendar-plus"></i> @Textos["NuevoHorario"]
             </a>
             <a class="btn btn-warning" asp-action="CreateBloqueo" asp-route-idArtista="@idArtista">
-                <i class="bi bi-calendar-x"></i> Nuevo bloqueo
+                <i class="bi bi-calendar-x"></i> @Textos["NuevoBloqueo"]
             </a>
         </div>
     }
@@ -31,24 +31,24 @@
 
 @if (!idArtista.HasValue)
 {
-    <div class="alert alert-info">Seleccione un artista para ver sus horarios y bloqueos.</div>
+    <div class="alert alert-info">@Textos["SeleccioneParaVer"]</div>
 }
 else
 {
     <div class="row g-4">
         <div class="col-lg-6">
-            <h4><i class="bi bi-clock"></i> Horarios</h4>
+            <h4><i class="bi bi-clock"></i> @Textos["Horarios"]</h4>
             @if (!horarios.Any())
             {
-                <p class="text-muted">El artista no tiene horarios registrados.</p>
+                <p class="text-muted">@Textos["SinHorarios"]</p>
             }
             else
             {
                 <table class="table table-bordered table-hover">
                     <thead>
                         <tr class="table-primary">
-                            <th>Fecha</th>
-                            <th>Horas</th>
+                            <th>@Comun["Fecha"]</th>
+                            <th>@Textos["Horas"]</th>
                             <th></th>
                         </tr>
                     </thead>
@@ -56,11 +56,11 @@ else
                         @foreach (var h in horarios)
                         {
                             <tr>
-                                <td>@h.Fecha.ToString("dddd dd/MM/yyyy")</td>
-                                <td>@h.HoraInicio.ToString("HH:mm") a @h.HoraFin.ToString("HH:mm")</td>
+                                <td>@h.Fecha.ToString(Comun["FormatoFechaLarga"])</td>
+                                <td>@h.HoraInicio.ToString("HH:mm") - @h.HoraFin.ToString("HH:mm")</td>
                                 <td>
                                     <a asp-action="Details" asp-route-id="@h.IdHorario" class="btn btn-info btn-sm">
-                                        <i class="bi bi-zoom-in"></i> Detalle
+                                        <i class="bi bi-zoom-in"></i> @Comun["Detalle"]
                                     </a>
                                 </td>
                             </tr>
@@ -71,19 +71,19 @@ else
         </div>
 
         <div class="col-lg-6">
-            <h4><i class="bi bi-slash-circle"></i> Bloqueos</h4>
+            <h4><i class="bi bi-slash-circle"></i> @Textos["Bloqueos"]</h4>
             @if (!bloqueos.Any())
             {
-                <p class="text-muted">El artista no tiene bloqueos registrados.</p>
+                <p class="text-muted">@Textos["SinBloqueos"]</p>
             }
             else
             {
                 <table class="table table-bordered table-hover">
                     <thead>
                         <tr class="table-warning">
-                            <th>Fecha</th>
-                            <th>Horas</th>
-                            <th>Motivo</th>
+                            <th>@Comun["Fecha"]</th>
+                            <th>@Textos["Horas"]</th>
+                            <th>@Textos["Motivo"]</th>
                             <th></th>
                         </tr>
                     </thead>
@@ -91,21 +91,21 @@ else
                         @foreach (var b in bloqueos)
                         {
                             <tr>
-                                <td>@b.Fecha.ToString("dddd dd/MM/yyyy")</td>
+                                <td>@b.Fecha.ToString(Comun["FormatoFechaLarga"])</td>
                                 <td>
                                     @if (b.TodoElDia)
                                     {
-                                        <span class="badge bg-danger">Todo el día</span>
+                                        <span class="badge bg-danger">@Textos["TodoElDia"]</span>
                                     }
                                     else
                                     {
-                                        @($"{b.HoraInicio:HH\\:mm} a {b.HoraFin:HH\\:mm}")
+                                        @($"{b.HoraInicio:HH\\:mm} - {b.HoraFin:HH\\:mm}")
                                     }
                                 </td>
                                 <td>@b.Motivo</td>
                                 <td>
                                     <a asp-action="DetailsBloqueo" asp-route-id="@b.IdBloqueo" class="btn btn-info btn-sm">
-                                        <i class="bi bi-zoom-in"></i> Detalle
+                                        <i class="bi bi-zoom-in"></i> @Comun["Detalle"]
                                     </a>
                                 </td>
                             </tr>

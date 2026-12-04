@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Titulo" xml:space="preserve">
+    <value>Service</value>
+  </data>
+  <data name="Crear" xml:space="preserve">
+    <value>Create service</value>
+  </data>
+  <data name="Editar" xml:space="preserve">
+    <value>Edit service</value>
+  </data>
+  <data name="Inactivar" xml:space="preserve">
+    <value>Deactivate service</value>
+  </data>
+  <data name="Creado" xml:space="preserve">
+    <value>Service created</value>
+  </data>
+  <data name="Actualizado" xml:space="preserve">
+    <value>Service updated</value>
+  </data>
+  <data name="Desactivado" xml:space="preserve">
+    <value>Service deactivated</value>
+  </data>
+  <data name="NoExiste" xml:space="preserve">
+    <value>Service not found</value>
+  </data>
+  <data name="PreguntaInactivar" xml:space="preserve">
+    <value>Deactivate service?</value>
+  </data>
+  <data name="Servicios" xml:space="preserve">
+    <value>Services</value>
+  </data>
+  <data name="Catalogo" xml:space="preserve">
+    <value>Service catalog</value>
+  </data>
+  <data name="Mantenimiento" xml:space="preserve">
+    <value>Service management</value>
+  </data>
+  <data name="TituloDetalle" xml:space="preserve">
+    <value>Service details</value>
+  </data>
+  <data name="Duracion" xml:space="preserve">
+    <value>Duration</value>
+  </data>
+  <data name="Complejidad" xml:space="preserve">
+    <value>Complexity</value>
+  </data>
+  <data name="Artistas" xml:space="preserve">
+    <value>Artists</value>
+  </data>
+  <data name="SeleccioneEstilo" xml:space="preserve">
+    <value>-- Select a style --</value>
+  </data>
+  <data name="SeleccioneComplejidad" xml:space="preserve">
+    <value>-- Select the complexity --</value>
+  </data>
+</root>

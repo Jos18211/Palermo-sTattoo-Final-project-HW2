@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Titulo" xml:space="preserve">
+    <value>Inicio</value>
+  </data>
+  <data name="Catalogo" xml:space="preserve">
+    <value>Catálogo</value>
+  </data>
+  <data name="CatalogoDetalle" xml:space="preserve">
+    <value>Amplio catálogo de servicios</value>
+  </data>
+  <data name="Eventos" xml:space="preserve">
+    <value>Eventos</value>
+  </data>
+  <data name="EventosDetalle" xml:space="preserve">
+    <value>Acceso a suscripción de eventos y novedades</value>
+  </data>
+  <data name="Comprar" xml:space="preserve">
+    <value>Comprar</value>
+  </data>
+  <data name="ComprarDetalle" xml:space="preserve">
+    <value>Comprar de forma segura y rápida</value>
+  </data>
+  <data name="Diapositiva" xml:space="preserve">
+    <value>Diapositiva {0}</value>
+  </data>
+  <data name="Anterior" xml:space="preserve">
+    <value>Anterior</value>
+  </data>
+  <data name="Siguiente" xml:space="preserve">
+    <value>Siguiente</value>
+  </data>
+  <data name="NuestrosArtistas" xml:space="preserve">
+    <value>Nuestros artistas</value>
+  </data>
+  <data name="TrabajosRecientes" xml:space="preserve">
+    <value>Trabajos recientes</value>
+  </data>
+  <data name="PublicacionInstagram" xml:space="preserve">
+    <value>Publicación de Instagram</value>
+  </data>
+  <data name="TrabajoRealizado" xml:space="preserve">
+    <value>Trabajo realizado</value>
+  </data>
+  <data name="VerGaleria" xml:space="preserve">
+    <value>Ver galería completa</value>
+  </data>
+  <data name="Siguenos" xml:space="preserve">
+    <value>Síguenos</value>
+  </data>
+  <data name="DondeEncontrarnos" xml:space="preserve">
+    <value>Dónde encontrarnos</value>
+  </data>
+  <data name="Ubicacion" xml:space="preserve">
+    <value>Ubicación de Palermo's Tattoo</value>
+  </data>
+  <data name="Galeria" xml:space="preserve">
+    <value>Galería</value>
+  </data>
+  <data name="DisenosDisponibles" xml:space="preserve">
+    <value>Diseños disponibles</value>
+  </data>
+  <data name="TrabajosRealizados" xml:space="preserve">
+    <value>Trabajos realizados</value>
+  </data>
+  <data name="CambiarVista" xml:space="preserve">
+    <value>Cambiar entre diseños y trabajos</value>
+  </data>
+  <data name="DisenoPropio" xml:space="preserve">
+    <value>Diseño propio</value>
+  </data>
+  <data name="ImagenAmpliada" xml:space="preserve">
+    <value>Imagen ampliada</value>
+  </data>
+</root>

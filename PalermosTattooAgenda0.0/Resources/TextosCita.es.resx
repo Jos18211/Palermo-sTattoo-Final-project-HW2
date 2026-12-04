@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Reservas" xml:space="preserve">
+    <value>Reservas</value>
+  </data>
+  <data name="Reserva" xml:space="preserve">
+    <value>Reserva</value>
+  </data>
+  <data name="Registrar" xml:space="preserve">
+    <value>Registrar reserva</value>
+  </data>
+  <data name="TituloDetalle" xml:space="preserve">
+    <value>Detalle de la reserva</value>
+  </data>
+  <data name="EscribaCliente" xml:space="preserve">
+    <value>Escriba el nombre del cliente</value>
+  </data>
+  <data name="PreguntasPrevias" xml:space="preserve">
+    <value>Preguntas previas</value>
+  </data>
+  <data name="PreguntaZona" xml:space="preserve">
+    <value>1. ¿En qué zona del cuerpo será el tatuaje?</value>
+  </data>
+  <data name="EjemploZona" xml:space="preserve">
+    <value>Ej: antebrazo derecho</value>
+  </data>
+  <data name="PreguntaAlergias" xml:space="preserve">
+    <value>2. ¿Tiene alguna alergia?</value>
+  </data>
+  <data name="SiAlergias" xml:space="preserve">
+    <value>Sí, tiene alergias</value>
+  </data>
+  <data name="EjemploAlergias" xml:space="preserve">
+    <value>Ej: látex, níquel</value>
+  </data>
+  <data name="PreguntaReferencia" xml:space="preserve">
+    <value>3. ¿Tiene una referencia del diseño?</value>
+  </data>
+  <data name="DescribaReferencia" xml:space="preserve">
+    <value>Describa la idea o pegue el enlace de una imagen de referencia</value>
+  </data>
+  <data name="AvisoProforma" xml:space="preserve">
+    <value>Al registrar la reserva se genera automáticamente su factura proforma.</value>
+  </data>
+  <data name="HorariosAtencion" xml:space="preserve">
+    <value>Horarios de atención</value>
+  </data>
+  <data name="SinHorarios" xml:space="preserve">
+    <value>El artista no tiene horarios registrados.</value>
+  </data>
+  <data name="Bloqueos" xml:space="preserve">
+    <value>Bloqueos</value>
+  </data>
+  <data name="SinBloqueos" xml:space="preserve">
+    <value>Sin bloqueos próximos.</value>
+  </data>
+  <data name="TodoElDia" xml:space="preserve">
+    <value>todo el día</value>
+  </data>
+  <data name="Duracion" xml:space="preserve">
+    <value>Duración</value>
+  </data>
+  <data name="DespuesMedianoche" xml:space="preserve">
+    <value>Después de medianoche</value>
+  </data>
+  <data name="CreadaEl" xml:space="preserve">
+    <value>Creada el</value>
+  </data>
+  <data name="Cita" xml:space="preserve">
+    <value>Cita</value>
+  </data>
+  <data name="Estilo" xml:space="preserve">
+    <value>Estilo</value>
+  </data>
+  <data name="SinReferencia" xml:space="preserve">
+    <value>No, se diseñará en la consulta</value>
+  </data>
+  <data name="TituloConfirmar" xml:space="preserve">
+    <value>Confirmar reserva</value>
+  </data>
+  <data name="EnlaceInvalido" xml:space="preserve">
+    <value>El enlace no es válido.</value>
+  </data>
+  <data name="ZonaCuerpo" xml:space="preserve">
+    <value>Zona del cuerpo</value>
+  </data>
+  <data name="Alergias" xml:space="preserve">
+    <value>Alergias</value>
+  </data>
+  <data name="Referencia" xml:space="preserve">
+    <value>Referencia</value>
+  </data>
+  <data name="IVA" xml:space="preserve">
+    <value>IVA</value>
+  </data>
+  <data name="ConfirmarCita" xml:space="preserve">
+    <value>Confirmar mi cita</value>
+  </data>
+  <data name="NoExiste" xml:space="preserve">
+    <value>Cita no existente</value>
+  </data>
+  <data name="ClienteNoExiste" xml:space="preserve">
+    <value>El cliente no existe</value>
+  </data>
+  <data name="Registrada" xml:space="preserve">
+    <value>Reserva #{0} registrada. Se generó su factura proforma.</value>
+  </data>
+  <data name="Confirmada" xml:space="preserve">
+    <value>¡Gracias! Su reserva quedó confirmada.</value>
+  </data>
+</root>

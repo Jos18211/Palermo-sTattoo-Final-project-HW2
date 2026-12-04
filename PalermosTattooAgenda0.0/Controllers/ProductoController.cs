@@ -1,10 +1,12 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using PalermoAgenda.Application.DTOs;
 using PalermoAgenda.Application.Services.Implementations;
 using PalermoAgenda.Application.Services.Interfaces;
 using X.PagedList.Extensions;
+using PalermosTattooAgenda0.Web.Resources;
 
 namespace PalermosTattooAgenda0.Web.Controllers
 {
@@ -14,13 +16,28 @@ namespace PalermosTattooAgenda0.Web.Controllers
         private readonly IServiceCategoria _serviceCategoria;
         private readonly ILogger<ProductoController> _logger;
         private readonly IWebHostEnvironment _env;
+        private readonly IStringLocalizer<TextosProducto> _textos;
+        private readonly IStringLocalizer<TextosDatos> _datos;
         public ProductoController(IServiceProducto servicioProducto, IWebHostEnvironment env, IServiceCategoria serviceCategoria,
-            ILogger<ProductoController> logger)
+            ILogger<ProductoController> logger,
+            IStringLocalizer<TextosProducto> textos, IStringLocalizer<TextosDatos> datos)
         {
             _serviceProducto = servicioProducto;
             _serviceCategoria = serviceCategoria;
             _env = env;
             _logger = logger;
+            _textos = textos;
+            _datos = datos;
+        }
+        // Categorías con el nombre en el idioma activo, para el <select>
+        private async Task<IEnumerable<CategoriaDTO>> ListarCategorias()
+        {
+            var categorias = await _serviceCategoria.ListAsync();
+            return categorias.Select(c => new CategoriaDTO
+            {
+                IdCategoriaProducto = c.IdCategoriaProducto,
+                Nombre = _datos[c.Nombre].Value
+            }).ToList();
         }
         // GET: LibroController
         public async Task<ActionResult> Index()
@@ -64,7 +81,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
                 var @object = await _serviceProducto.FindByIdAsync(id.Value);
                 if (@object == null)
                 {
-                    throw new Exception("Producto no existente");
+                    throw new Exception(_textos["NoExiste"].Value);
                 }
                 return View(@object);
             }
@@ -77,7 +94,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
         public async Task<IActionResult> Create()
         {
 
-            var categorias = await _serviceCategoria.ListAsync();
+            var categorias = await ListarCategorias();
             ViewBag.ListCategorias = new SelectList(
                  items: categorias,
                  dataValueField: nameof(CategoriaDTO.IdCategoriaProducto),
@@ -111,9 +128,9 @@ namespace PalermosTattooAgenda0.Web.Controllers
                 string errors = string.Join("; ", ModelState.Values
                                    .SelectMany(x => x.Errors)
                                    .Select(x => x.ErrorMessage));
-                ViewBag.NotificationMessage = Util.SweetAlertHelper.Mensaje("Producto", errors, Util.SweetAlertMessageType.error);
+                ViewBag.NotificationMessage = Util.SweetAlertHelper.Mensaje(_textos["Titulo"].Value, errors, Util.SweetAlertMessageType.error);
                 // Response errores
-                var categorias = await _serviceCategoria.ListAsync();
+                var categorias = await ListarCategorias();
                 ViewBag.ListCategorias = new SelectList(
                      items: categorias,
                      dataValueField: nameof(CategoriaDTO.IdCategoriaProducto),
@@ -126,8 +143,8 @@ namespace PalermosTattooAgenda0.Web.Controllers
             //    "Crear Libro",
             //    "Libro creado", Util.SweetAlertMessageType.success);
             TempData["Mensaje"] = Util.SweetAlertHelper.Mensaje(
-                "Crear Producto",
-                "Producto creado", Util.SweetAlertMessageType.success);
+                _textos["Crear"].Value,
+                _textos["Creado"].Value, Util.SweetAlertMessageType.success);
             return RedirectToAction("IndexAdmin");
         }
         // GET: LibroController/Edit/5
@@ -135,7 +152,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
         {
             var @object = await _serviceProducto.FindByIdAsync(id);
 
-            var categorias = await _serviceCategoria.ListAsync();
+            var categorias = await ListarCategorias();
             if (@object == null) {
                 return RedirectToAction("IndexAdmin");
             }
@@ -185,10 +202,10 @@ namespace PalermosTattooAgenda0.Web.Controllers
                 string errors = string.Join("; ", ModelState.Values
                                    .SelectMany(x => x.Errors)
                                    .Select(x => x.ErrorMessage));
-                ViewBag.NotificationMessage = Util.SweetAlertHelper.Mensaje("Producto", errors, Util.SweetAlertMessageType.error);
+                ViewBag.NotificationMessage = Util.SweetAlertHelper.Mensaje(_textos["Titulo"].Value, errors, Util.SweetAlertMessageType.error);
 
 
-                var categorias = await _serviceCategoria.ListAsync();
+                var categorias = await ListarCategorias();
                 ViewBag.ListCategorias = new SelectList(
                     
                      items: categorias,
@@ -202,8 +219,8 @@ namespace PalermosTattooAgenda0.Web.Controllers
             {
                 await _serviceProducto.UpdateAsync(id, dto);
                 TempData["Mensaje"] = Util.SweetAlertHelper.Mensaje(
-                "Editar Producto",
-                "Producto actualizado", Util.SweetAlertMessageType.success);
+                _textos["Editar"].Value,
+                _textos["Actualizado"].Value, Util.SweetAlertMessageType.success);
                 return RedirectToAction("IndexAdmin");
             }
         }
@@ -215,8 +232,8 @@ namespace PalermosTattooAgenda0.Web.Controllers
         {
             await _serviceProducto.DeleteAsync(id);
             TempData["Mensaje"] = Util.SweetAlertHelper.Mensaje(
-                "Eliminar Producto",
-                "Producto desactivado", Util.SweetAlertMessageType.success);
+                _textos["Inactivar"].Value,
+                _textos["Desactivado"].Value, Util.SweetAlertMessageType.success);
             return RedirectToAction("IndexAdmin");
         }
         public async Task<IActionResult> GetProductoByName(string filtro)

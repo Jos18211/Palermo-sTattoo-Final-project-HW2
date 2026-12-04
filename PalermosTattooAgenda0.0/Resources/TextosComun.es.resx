@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Editar" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="Detalle" xml:space="preserve">
+    <value>Detalle</value>
+  </data>
+  <data name="Inactivar" xml:space="preserve">
+    <value>Inactivar</value>
+  </data>
+  <data name="Inactivo" xml:space="preserve">
+    <value>Inactivo</value>
+  </data>
+  <data name="Activo" xml:space="preserve">
+    <value>Activo</value>
+  </data>
+  <data name="Estado" xml:space="preserve">
+    <value>Estado</value>
+  </data>
+  <data name="Regresar" xml:space="preserve">
+    <value>Regresar</value>
+  </data>
+  <data name="RegresarListado" xml:space="preserve">
+    <value>Regresar al listado</value>
+  </data>
+  <data name="RegresarMantenimiento" xml:space="preserve">
+    <value>Regresar al mantenimiento</value>
+  </data>
+  <data name="RegresarCatalogo" xml:space="preserve">
+    <value>Regresar al catálogo</value>
+  </data>
+  <data name="Crear" xml:space="preserve">
+    <value>Crear</value>
+  </data>
+  <data name="GuardarCambios" xml:space="preserve">
+    <value>Guardar cambios</value>
+  </data>
+  <data name="Eliminar" xml:space="preserve">
+    <value>Eliminar</value>
+  </data>
+  <data name="Cancelar" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Cerrar" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="Imagen" xml:space="preserve">
+    <value>Imagen</value>
+  </data>
+  <data name="VistaPrevia" xml:space="preserve">
+    <value>Vista previa</value>
+  </data>
+  <data name="ImagenPredeterminada" xml:space="preserve">
+    <value>Si no carga una imagen se usará la predeterminada.</value>
+  </data>
+  <data name="ImagenConservar" xml:space="preserve">
+    <value>Si no selecciona otra imagen se conserva la actual.</value>
+  </data>
+  <data name="Acciones" xml:space="preserve">
+    <value>Acciones</value>
+  </data>
+  <data name="PuedeReactivar" xml:space="preserve">
+    <value>Puede reactivarlo desde Editar</value>
+  </data>
+  <data name="AvisoInactivar" xml:space="preserve">
+    <value>Dejará de mostrarse en el catálogo. Puede reactivarlo desde Editar.</value>
+  </data>
+  <data name="SiInactivar" xml:space="preserve">
+    <value>Sí, inactivar</value>
+  </data>
+  <data name="Si" xml:space="preserve">
+    <value>Sí</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="Todos" xml:space="preserve">
+    <value>Todos</value>
+  </data>
+  <data name="Cliente" xml:space="preserve">
+    <value>Cliente</value>
+  </data>
+  <data name="Artista" xml:space="preserve">
+    <value>Artista</value>
+  </data>
+  <data name="Servicio" xml:space="preserve">
+    <value>Servicio</value>
+  </data>
+  <data name="Precio" xml:space="preserve">
+    <value>Precio</value>
+  </data>
+  <data name="Nombre" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="Telefono" xml:space="preserve">
+    <value>Teléfono</value>
+  </data>
+  <data name="Correo" xml:space="preserve">
+    <value>Correo</value>
+  </data>
+  <data name="Direccion" xml:space="preserve">
+    <value>Dirección</value>
+  </data>
+  <data name="Fecha" xml:space="preserve">
+    <value>Fecha</value>
+  </data>
+  <data name="Horario" xml:space="preserve">
+    <value>Horario</value>
+  </data>
+  <data name="Cantidad" xml:space="preserve">
+    <value>Cantidad</value>
+  </data>
+  <data name="Subtotal" xml:space="preserve">
+    <value>Subtotal</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Minutos" xml:space="preserve">
+    <value>minutos</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>¡Error!</value>
+  </data>
+  <data name="BuscarCliente" xml:space="preserve">
+    <value>Buscar por cliente</value>
+  </data>
+  <data name="SeleccioneServicio" xml:space="preserve">
+    <value>-- Seleccione un servicio --</value>
+  </data>
+  <data name="SeleccioneArtista" xml:space="preserve">
+    <value>-- Seleccione un artista --</value>
+  </data>
+  <data name="ErrorServidor" xml:space="preserve">
+    <value>Error: {0}, No. de error: {1}</value>
+  </data>
+  <data name="FormatoFecha" xml:space="preserve">
+    <value>dd-MM-yyyy</value>
+  </data>
+  <data name="FormatoFechaHora" xml:space="preserve">
+    <value>dd-MM-yyyy HH:mm</value>
+  </data>
+  <data name="FormatoFechaLarga" xml:space="preserve">
+    <value>dddd dd/MM/yyyy</value>
+  </data>
+  <data name="TituloError" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="ErrorPresentado" xml:space="preserve">
+    <value>Se ha presentado un error</value>
+  </data>
+  <data name="ErrorProcesar" xml:space="preserve">
+    <value>Ocurrió un error al procesar su solicitud.</value>
+  </data>
+  <data name="IdEvento" xml:space="preserve">
+    <value>Código del evento</value>
+  </data>
+  <data name="IdSolicitud" xml:space="preserve">
+    <value>Código de la solicitud</value>
+  </data>
+  <data name="ModoDesarrollo" xml:space="preserve">
+    <value>Modo de desarrollo</value>
+  </data>
+  <data name="ModoDesarrolloDetalle" xml:space="preserve">
+    <value>El entorno de desarrollo muestra más detalle del error y no debe activarse en aplicaciones publicadas.</value>
+  </data>
+</root>

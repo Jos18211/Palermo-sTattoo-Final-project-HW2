@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Titulo" xml:space="preserve">
+    <value>Artist</value>
+  </data>
+  <data name="Crear" xml:space="preserve">
+    <value>Create artist</value>
+  </data>
+  <data name="Editar" xml:space="preserve">
+    <value>Edit artist</value>
+  </data>
+  <data name="Inactivar" xml:space="preserve">
+    <value>Deactivate artist</value>
+  </data>
+  <data name="Creado" xml:space="preserve">
+    <value>Artist created</value>
+  </data>
+  <data name="Actualizado" xml:space="preserve">
+    <value>Artist updated</value>
+  </data>
+  <data name="Desactivado" xml:space="preserve">
+    <value>Artist deactivated</value>
+  </data>
+  <data name="NoExiste" xml:space="preserve">
+    <value>Artist not found</value>
+  </data>
+  <data name="PreguntaInactivar" xml:space="preserve">
+    <value>Deactivate artist?</value>
+  </data>
+  <data name="Artistas" xml:space="preserve">
+    <value>Artists</value>
+  </data>
+  <data name="Catalogo" xml:space="preserve">
+    <value>Artist catalog</value>
+  </data>
+  <data name="Mantenimiento" xml:space="preserve">
+    <value>Artist management</value>
+  </data>
+  <data name="TituloDetalle" xml:space="preserve">
+    <value>Artist details</value>
+  </data>
+  <data name="MantengaCtrl" xml:space="preserve">
+    <value>Hold Ctrl to select several.</value>
+  </data>
+  <data name="SinEncargados" xml:space="preserve">
+    <value>No managers assigned</value>
+  </data>
+  <data name="EmailExiste" xml:space="preserve">
+    <value>An artist with that email already exists</value>
+  </data>
+  <data name="SeleccioneEncargado" xml:space="preserve">
+    <value>Select at least one manager</value>
+  </data>
+</root>

@@ -1,3 +1,5 @@
+using Microsoft.Extensions.Localization;
+
 namespace PalermoAgenda.Application.Services
 {
     /// <summary>
@@ -22,16 +24,16 @@ namespace PalermoAgenda.Application.Services
         /// <summary>
         /// Valida fecha vigente y rango de horas. Devuelve el mensaje de error o null.
         /// </summary>
-        public static string? ValidarFechaYRango(DateOnly fecha, TimeOnly inicio, TimeOnly fin)
+        public static string? ValidarFechaYRango(IStringLocalizer textos, DateOnly fecha, TimeOnly inicio, TimeOnly fin)
         {
             // Se compara contra la fecha de hoy SIN hora (DateTime.Today), para que hoy sea válido
             var hoy = DateOnly.FromDateTime(DateTime.Today);
             if (fecha < hoy)
-                return "La fecha no puede ser anterior a la fecha actual";
+                return textos["FechaAnterior"].Value;
             if (fin <= inicio)
-                return "La hora de fin debe ser mayor que la hora de inicio";
+                return textos["HoraFinMayor"].Value;
             if (fecha == hoy && inicio <= TimeOnly.FromDateTime(DateTime.Now))
-                return "Para la fecha de hoy, la hora de inicio debe ser posterior a la hora actual";
+                return textos["HoraInicioPosterior"].Value;
             return null;
         }
 
@@ -44,6 +46,7 @@ namespace PalermoAgenda.Application.Services
             return (byte)(dia == 0 ? 7 : dia);
         }
 
-        public static string Rango(TimeOnly inicio, TimeOnly fin) => $"{inicio:HH\\:mm} a {fin:HH\\:mm}";
+        public static string Rango(IStringLocalizer textos, TimeOnly inicio, TimeOnly fin)
+            => textos["Rango", inicio.ToString("HH:mm"), fin.ToString("HH:mm")].Value;
     }
 }

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="FechaAnterior" xml:space="preserve">
+    <value>The date cannot be earlier than today</value>
+  </data>
+  <data name="HoraFinMayor" xml:space="preserve">
+    <value>The end time must be later than the start time</value>
+  </data>
+  <data name="HoraInicioPosterior" xml:space="preserve">
+    <value>For today, the start time must be later than the current time</value>
+  </data>
+  <data name="IndiqueHoras" xml:space="preserve">
+    <value>Enter the start and end times, or check All day</value>
+  </data>
+  <data name="UnBloqueoTodoElDia" xml:space="preserve">
+    <value>an all-day block</value>
+  </data>
+  <data name="UnBloqueoDe" xml:space="preserve">
+    <value>a block from {0}</value>
+  </data>
+  <data name="SobreposicionBloqueos" xml:space="preserve">
+    <value>Overlapping blocks: the artist already has {0} that day</value>
+  </data>
+  <data name="SobreposicionBloqueoHorario" xml:space="preserve">
+    <value>Block overlaps a schedule: the artist has a schedule from {0} that day</value>
+  </data>
+  <data name="SobreposicionHorarios" xml:space="preserve">
+    <value>Overlapping schedules: the artist already has a schedule from {0} that day</value>
+  </data>
+  <data name="SobreposicionHorarioBloqueo" xml:space="preserve">
+    <value>Overlap with a block: the artist has {0} that day</value>
+  </data>
+  <data name="ServicioNoDisponible" xml:space="preserve">
+    <value>The selected service is not available</value>
+  </data>
+  <data name="ServicioNoOfrecido" xml:space="preserve">
+    <value>This artist does not offer the selected service</value>
+  </data>
+  <data name="SinHorario" xml:space="preserve">
+    <value>The artist has no opening hours on that date</value>
+  </data>
+  <data name="DentroHorario" xml:space="preserve">
+    <value>The appointment must be within opening hours: {0}</value>
+  </data>
+  <data name="SobreposicionCitas" xml:space="preserve">
+    <value>Overlapping appointments: the artist already has an appointment from {0} that day</value>
+  </data>
+  <data name="IndiqueAlergias" xml:space="preserve">
+    <value>Enter the allergy details</value>
+  </data>
+  <data name="ReservaNoExiste" xml:space="preserve">
+    <value>The booking does not exist</value>
+  </data>
+  <data name="YaConfirmada" xml:space="preserve">
+    <value>The booking was already confirmed</value>
+  </data>
+  <data name="NoConfirmable" xml:space="preserve">
+    <value>The booking cannot be confirmed in its current status</value>
+  </data>
+  <data name="ReservaPasada" xml:space="preserve">
+    <value>The booking date has passed and it cannot be confirmed</value>
+  </data>
+  <data name="Rango" xml:space="preserve">
+    <value>{0} to {1}</value>
+  </data>
+</root>

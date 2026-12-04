@@ -1,5 +1,5 @@
 ﻿@{
-    ViewData["Title"] = "Error";
+    ViewData["Title"] = Comun["TituloError"].Value;
 }
 @{
     if (@ViewBag.ErrorMessages != null)
@@ -7,15 +7,15 @@
 
         <div class="card">
             <div class="card-header ">
-                Se ha presentado un Error
+                @Comun["ErrorPresentado"]
             </div>
             <div class="card-body">
-                <h5>Event Id: @ViewBag.ErrorMessages.IdEvent</h5>
+                <h5>@Comun["IdEvento"]: @ViewBag.ErrorMessages.IdEvent</h5>
                 @foreach (var item in @ViewBag.ErrorMessages.ListMessages)
                 {
                     <p class="card-text">@item</p>
                 }
-                <button onclick="window.history.back()" class="btn btn-primary">Regresar</button>
+                <button onclick="window.history.back()" class="btn btn-primary">@Comun["Regresar"]</button>
             </div>
         </div>
     }

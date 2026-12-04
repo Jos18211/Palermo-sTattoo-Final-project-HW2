@@ -1,19 +1,19 @@
 ﻿
 @{
-    ViewData["Title"] = "Galería";
+    ViewData["Title"] = Textos["Galeria"].Value;
     var disenos = ViewBag.Disenos as List<string> ?? new List<string>();
     var trabajos = ViewBag.Trabajos as List<string> ?? new List<string>();
 }
 
-<h1>Galería</h1>
+<h1>@Textos["Galeria"]</h1>
 
 <div class="d-flex align-items-center gap-3 my-3">
-    <span id="etiquetaDisenos" class="fw-bold" role="button">Diseños disponibles</span>
+    <span id="etiquetaDisenos" class="fw-bold" role="button">@Textos["DisenosDisponibles"]</span>
     <div class="form-check form-switch m-0">
         <input class="form-check-input" type="checkbox" role="switch"
-               id="switchGaleria" aria-label="Cambiar entre diseños y trabajos">
+               id="switchGaleria" aria-label="@Textos["CambiarVista"]">
     </div>
-    <span id="etiquetaTrabajos" class="text-muted" role="button">Trabajos realizados</span>
+    <span id="etiquetaTrabajos" class="text-muted" role="button">@Textos["TrabajosRealizados"]</span>
 </div>
 
 <section id="seccionDisenos">
@@ -26,7 +26,7 @@
                 <img class="img-fluid rounded shadow-sm w-100"
                      style="height:320px; object-fit:cover;"
                      src="@ruta"
-                     alt="Diseño propio"
+                     alt="@Textos["DisenoPropio"]"
                      loading="lazy" />
             </a>
         </div>
@@ -44,7 +44,7 @@
                 <img class="img-fluid rounded shadow-sm w-100"
                      style="height:320px; object-fit:cover;"
                      src="@ruta"
-                     alt="Trabajo realizado"
+                     alt="@Textos["TrabajoRealizado"]"
                      loading="lazy" />
             </a>
         </div>
@@ -61,9 +61,9 @@
                     class="btn-close btn-close-white
                    position-absolute top-0 end-0 m-3"
                     data-bs-dismiss="modal"
-                    aria-label="Cerrar"></button>
+                    aria-label="@Comun["Cerrar"]"></button>
             <img id="imgModal" class="img-fluid"
-                 src="" alt="Imagen ampliada" />
+                 src="" alt="@Textos["ImagenAmpliada"]" />
         </div>
     </div>
 </div>

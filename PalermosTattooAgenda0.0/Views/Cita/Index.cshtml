@@ -1,17 +1,17 @@
 ﻿@model IEnumerable<PalermoAgenda.Application.DTOs.CitaDTO>
 
 @{
-    ViewData["Title"] = "Reservas";
+    ViewData["Title"] = Textos["Reservas"].Value;
 }
 
-<h1>Reservas</h1>
+<h1>@Textos["Reservas"]</h1>
 <p>
-    <a asp-action="Create" class="btn btn-primary">Registrar reserva</a>
+    <a asp-action="Create" class="btn btn-primary">@Textos["Registrar"]</a>
 </p>
 <!-- Filtros por cliente y/o fecha (sin recargar la página) -->
 <div class="row g-2 mb-3">
     <div class="col-md-5">
-        <input id="filtroCliente" class="form-control" placeholder="Buscar por cliente" oninput="filtrarCitas()" />
+        <input id="filtroCliente" class="form-control" placeholder="@Comun["BuscarCliente"]" oninput="filtrarCitas()" />
     </div>
     <div class="col-md-3">
         <input id="filtroFecha" type="date" class="form-control" onchange="filtrarCitas()" />
@@ -37,20 +37,20 @@
         {
             <tr data-cliente="@item.IdClienteNavigation.Nombre.ToLower()" data-fecha="@item.Fecha.ToString("yyyy-MM-dd")">
                 
-                <td>@item.Fecha.ToString("dd-MM-yyyy")</td>
+                <td>@item.Fecha.ToString(Comun["FormatoFecha"])</td>
                 <td>@item.HoraInicio.ToString("HH:mm")</td>
                 <td>@item.IdClienteNavigation.Nombre</td>
                 <td>@item.IdServicioNavigation.Nombre</td>
                 <td>
                     <span class="badge" style="background-color:@item.IdEstadoCitaNavigation.Color">
-                        @item.IdEstadoCitaNavigation.Nombre
+                        @Datos[item.IdEstadoCitaNavigation.Nombre]
                     </span>
                 </td>
 
                 <td>
                     <a asp-action="Details"
                        asp-route-id="@item.IdCita"
-                       class="btn btn-info">Detalle</a>
+                       class="btn btn-info">@Comun["Detalle"]</a>
                 </td>
             </tr>
         }

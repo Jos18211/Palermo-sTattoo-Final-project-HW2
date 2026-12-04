@@ -1,0 +1,336 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Identificador del artista" xml:space="preserve">
+    <value>Identificador del artista</value>
+  </data>
+  <data name="Nombre del artista" xml:space="preserve">
+    <value>Nombre del artista</value>
+  </data>
+  <data name="Descripción" xml:space="preserve">
+    <value>Descripción</value>
+  </data>
+  <data name="Teléfono" xml:space="preserve">
+    <value>Teléfono</value>
+  </data>
+  <data name="Dirección" xml:space="preserve">
+    <value>Dirección</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Encargados" xml:space="preserve">
+    <value>Encargados</value>
+  </data>
+  <data name="Artista" xml:space="preserve">
+    <value>Artista</value>
+  </data>
+  <data name="Artistas" xml:space="preserve">
+    <value>Artistas</value>
+  </data>
+  <data name="Fecha" xml:space="preserve">
+    <value>Fecha</value>
+  </data>
+  <data name="Todo el día" xml:space="preserve">
+    <value>Todo el día</value>
+  </data>
+  <data name="Hora de inicio" xml:space="preserve">
+    <value>Hora de inicio</value>
+  </data>
+  <data name="Hora de fin" xml:space="preserve">
+    <value>Hora de fin</value>
+  </data>
+  <data name="Hora de finalización" xml:space="preserve">
+    <value>Hora de finalización</value>
+  </data>
+  <data name="Motivo" xml:space="preserve">
+    <value>Motivo</value>
+  </data>
+  <data name="Identificador de la cita" xml:space="preserve">
+    <value>Identificador de la cita</value>
+  </data>
+  <data name="Cliente" xml:space="preserve">
+    <value>Cliente</value>
+  </data>
+  <data name="Servicio" xml:space="preserve">
+    <value>Servicio</value>
+  </data>
+  <data name="Zona del cuerpo" xml:space="preserve">
+    <value>Zona del cuerpo</value>
+  </data>
+  <data name="¿Tiene alergias?" xml:space="preserve">
+    <value>¿Tiene alergias?</value>
+  </data>
+  <data name="Detalle de alergias" xml:space="preserve">
+    <value>Detalle de alergias</value>
+  </data>
+  <data name="Referencia del diseño" xml:space="preserve">
+    <value>Referencia del diseño</value>
+  </data>
+  <data name="Fecha de creación" xml:space="preserve">
+    <value>Fecha de creación</value>
+  </data>
+  <data name="Estado cita" xml:space="preserve">
+    <value>Estado cita</value>
+  </data>
+  <data name="Factura #" xml:space="preserve">
+    <value>Factura #</value>
+  </data>
+  <data name="Cita" xml:space="preserve">
+    <value>Cita</value>
+  </data>
+  <data name="Subtotal" xml:space="preserve">
+    <value>Subtotal</value>
+  </data>
+  <data name="% Impuesto" xml:space="preserve">
+    <value>% Impuesto</value>
+  </data>
+  <data name="Impuesto" xml:space="preserve">
+    <value>Impuesto</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Producto" xml:space="preserve">
+    <value>Producto</value>
+  </data>
+  <data name="Cantidad" xml:space="preserve">
+    <value>Cantidad</value>
+  </data>
+  <data name="Precio" xml:space="preserve">
+    <value>Precio</value>
+  </data>
+  <data name="Día" xml:space="preserve">
+    <value>Día</value>
+  </data>
+  <data name="Identificador producto" xml:space="preserve">
+    <value>Identificador producto</value>
+  </data>
+  <data name="Nombre producto" xml:space="preserve">
+    <value>Nombre producto</value>
+  </data>
+  <data name="Categoría" xml:space="preserve">
+    <value>Categoría</value>
+  </data>
+  <data name="Marca" xml:space="preserve">
+    <value>Marca</value>
+  </data>
+  <data name="Presentación" xml:space="preserve">
+    <value>Presentación</value>
+  </data>
+  <data name="Existencias" xml:space="preserve">
+    <value>Existencias</value>
+  </data>
+  <data name="Identificador del Servicio" xml:space="preserve">
+    <value>Identificador del Servicio</value>
+  </data>
+  <data name="Nombre" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="Duración (min)" xml:space="preserve">
+    <value>Duración (min)</value>
+  </data>
+  <data name="Estilo" xml:space="preserve">
+    <value>Estilo</value>
+  </data>
+  <data name="Complejidad" xml:space="preserve">
+    <value>Complejidad</value>
+  </data>
+  <data name="Identificador del usuario" xml:space="preserve">
+    <value>Identificador del usuario</value>
+  </data>
+  <data name="Fecha de nacimiento" xml:space="preserve">
+    <value>Fecha de nacimiento</value>
+  </data>
+  <data name="Rol" xml:space="preserve">
+    <value>Rol</value>
+  </data>
+  <data name="Email Usuario" xml:space="preserve">
+    <value>Email Usuario</value>
+  </data>
+  <data name="Contraseña" xml:space="preserve">
+    <value>Contraseña</value>
+  </data>
+  <data name="{0} es requerido" xml:space="preserve">
+    <value>{0} es requerido</value>
+  </data>
+  <data name="{0} es requerida" xml:space="preserve">
+    <value>{0} es requerida</value>
+  </data>
+  <data name="El nombre del artista no puede tener más de 100 caracteres." xml:space="preserve">
+    <value>El nombre del artista no puede tener más de 100 caracteres.</value>
+  </data>
+  <data name="La descripción no puede tener más de 500 caracteres." xml:space="preserve">
+    <value>La descripción no puede tener más de 500 caracteres.</value>
+  </data>
+  <data name="Formato 8888-8888" xml:space="preserve">
+    <value>Formato 8888-8888</value>
+  </data>
+  <data name="La dirección no puede tener más de 250 caracteres." xml:space="preserve">
+    <value>La dirección no puede tener más de 250 caracteres.</value>
+  </data>
+  <data name="Ingrese un correo electrónico válido." xml:space="preserve">
+    <value>Ingrese un correo electrónico válido.</value>
+  </data>
+  <data name="El Email no puede tener más de 100 caracteres." xml:space="preserve">
+    <value>El Email no puede tener más de 100 caracteres.</value>
+  </data>
+  <data name="Seleccione un artista" xml:space="preserve">
+    <value>Seleccione un artista</value>
+  </data>
+  <data name="Seleccione un cliente" xml:space="preserve">
+    <value>Seleccione un cliente</value>
+  </data>
+  <data name="Seleccione un servicio" xml:space="preserve">
+    <value>Seleccione un servicio</value>
+  </data>
+  <data name="Seleccione una categoría" xml:space="preserve">
+    <value>Seleccione una categoría</value>
+  </data>
+  <data name="El campo {0} debe ser una fecha mayor a la actual." xml:space="preserve">
+    <value>El campo {0} debe ser una fecha mayor a la actual.</value>
+  </data>
+  <data name="{0} debe tener entre 5 y 200 caracteres" xml:space="preserve">
+    <value>{0} debe tener entre 5 y 200 caracteres</value>
+  </data>
+  <data name="{0} debe ser mayor a cero" xml:space="preserve">
+    <value>{0} debe ser mayor a cero</value>
+  </data>
+  <data name="{0} no puede ser negativo" xml:space="preserve">
+    <value>{0} no puede ser negativo</value>
+  </data>
+  <data name="{0} debe estar entre 30 y 480 minutos" xml:space="preserve">
+    <value>{0} debe estar entre 30 y 480 minutos</value>
+  </data>
+  <data name="La cantidad mínima es {0}" xml:space="preserve">
+    <value>La cantidad mínima es {0}</value>
+  </data>
+  <data name="El precio mínimo es {0}" xml:space="preserve">
+    <value>El precio mínimo es {0}</value>
+  </data>
+  <data name="Error en política de largo de contraseña" xml:space="preserve">
+    <value>Error en política de largo de contraseña</value>
+  </data>
+  <data name="Solamente números y letras" xml:space="preserve">
+    <value>Solamente números y letras</value>
+  </data>
+  <data name="El campo {0} es requerido" xml:space="preserve">
+    <value>El campo {0} es requerido</value>
+  </data>
+  <data name="El campo {0} debe tener entre {2} y {1} caracteres" xml:space="preserve">
+    <value>El campo {0} debe tener entre {2} y {1} caracteres</value>
+  </data>
+  <data name="El campo {0} no puede tener más de {1} caracteres" xml:space="preserve">
+    <value>El campo {0} no puede tener más de {1} caracteres</value>
+  </data>
+  <data name="El campo {0} debe estar entre {1} y {2}" xml:space="preserve">
+    <value>El campo {0} debe estar entre {1} y {2}</value>
+  </data>
+  <data name="El campo {0} debe tener al menos {1} caracteres" xml:space="preserve">
+    <value>El campo {0} debe tener al menos {1} caracteres</value>
+  </data>
+  <data name="El campo {0} no es un correo electrónico válido" xml:space="preserve">
+    <value>El campo {0} no es un correo electrónico válido</value>
+  </data>
+  <data name="El campo {0} no es un número de teléfono válido" xml:space="preserve">
+    <value>El campo {0} no es un número de teléfono válido</value>
+  </data>
+  <data name="El campo {0} no es una dirección web válida" xml:space="preserve">
+    <value>El campo {0} no es una dirección web válida</value>
+  </data>
+  <data name="El campo {0} no tiene un formato válido" xml:space="preserve">
+    <value>El campo {0} no tiene un formato válido</value>
+  </data>
+  <data name="El campo {0} no coincide con {1}" xml:space="preserve">
+    <value>El campo {0} no coincide con {1}</value>
+  </data>
+  <data name="El campo {0} no es válido" xml:space="preserve">
+    <value>El campo {0} no es válido</value>
+  </data>
+  <data name="El campo {0} debe ser un número" xml:space="preserve">
+    <value>El campo {0} debe ser un número</value>
+  </data>
+  <data name="El campo debe ser un número" xml:space="preserve">
+    <value>El campo debe ser un número</value>
+  </data>
+  <data name="Este campo es requerido" xml:space="preserve">
+    <value>Este campo es requerido</value>
+  </data>
+  <data name="El valor '{0}' no es válido para {1}" xml:space="preserve">
+    <value>El valor '{0}' no es válido para {1}</value>
+  </data>
+  <data name="El valor '{0}' no es válido" xml:space="preserve">
+    <value>El valor '{0}' no es válido</value>
+  </data>
+  <data name="El valor indicado no es válido para {0}" xml:space="preserve">
+    <value>El valor indicado no es válido para {0}</value>
+  </data>
+  <data name="El valor indicado no es válido" xml:space="preserve">
+    <value>El valor indicado no es válido</value>
+  </data>
+  <data name="Falta un valor para {0}" xml:space="preserve">
+    <value>Falta un valor para {0}</value>
+  </data>
+  <data name="Falta un valor requerido" xml:space="preserve">
+    <value>Falta un valor requerido</value>
+  </data>
+  <data name="La solicitud no tiene datos" xml:space="preserve">
+    <value>La solicitud no tiene datos</value>
+  </data>
+  <data name="Este campo es requerido." xml:space="preserve">
+    <value>Este campo es requerido.</value>
+  </data>
+  <data name="Por favor, corrija este campo." xml:space="preserve">
+    <value>Por favor, corrija este campo.</value>
+  </data>
+  <data name="Ingrese una dirección web válida." xml:space="preserve">
+    <value>Ingrese una dirección web válida.</value>
+  </data>
+  <data name="Ingrese una fecha válida." xml:space="preserve">
+    <value>Ingrese una fecha válida.</value>
+  </data>
+  <data name="Ingrese una fecha válida (AAAA-MM-DD)." xml:space="preserve">
+    <value>Ingrese una fecha válida (AAAA-MM-DD).</value>
+  </data>
+  <data name="Ingrese un número válido." xml:space="preserve">
+    <value>Ingrese un número válido.</value>
+  </data>
+  <data name="Ingrese solo dígitos." xml:space="preserve">
+    <value>Ingrese solo dígitos.</value>
+  </data>
+  <data name="Ingrese el mismo valor de nuevo." xml:space="preserve">
+    <value>Ingrese el mismo valor de nuevo.</value>
+  </data>
+  <data name="No puede tener más de {0} caracteres." xml:space="preserve">
+    <value>No puede tener más de {0} caracteres.</value>
+  </data>
+  <data name="Debe tener al menos {0} caracteres." xml:space="preserve">
+    <value>Debe tener al menos {0} caracteres.</value>
+  </data>
+  <data name="Debe tener entre {0} y {1} caracteres." xml:space="preserve">
+    <value>Debe tener entre {0} y {1} caracteres.</value>
+  </data>
+  <data name="Ingrese un valor entre {0} y {1}." xml:space="preserve">
+    <value>Ingrese un valor entre {0} y {1}.</value>
+  </data>
+  <data name="Ingrese un valor menor o igual a {0}." xml:space="preserve">
+    <value>Ingrese un valor menor o igual a {0}.</value>
+  </data>
+  <data name="Ingrese un valor mayor o igual a {0}." xml:space="preserve">
+    <value>Ingrese un valor mayor o igual a {0}.</value>
+  </data>
+  <data name="Ingrese un múltiplo de {0}." xml:space="preserve">
+    <value>Ingrese un múltiplo de {0}.</value>
+  </data>
+</root>

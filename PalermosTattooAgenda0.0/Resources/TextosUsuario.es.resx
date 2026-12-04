@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Titulo" xml:space="preserve">
+    <value>Usuario</value>
+  </data>
+  <data name="Lista" xml:space="preserve">
+    <value>Lista de usuarios</value>
+  </data>
+  <data name="TituloDetalle" xml:space="preserve">
+    <value>Detalle del usuario</value>
+  </data>
+  <data name="Usuarios" xml:space="preserve">
+    <value>Usuarios</value>
+  </data>
+  <data name="Nuevo" xml:space="preserve">
+    <value>Nuevo usuario</value>
+  </data>
+  <data name="Enviar" xml:space="preserve">
+    <value>Enviar</value>
+  </data>
+  <data name="MensajeEnviado" xml:space="preserve">
+    <value>Mensaje enviado</value>
+  </data>
+  <data name="NoExiste" xml:space="preserve">
+    <value>Usuario no existente</value>
+  </data>
+</root>

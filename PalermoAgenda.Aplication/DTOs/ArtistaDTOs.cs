@@ -12,6 +12,7 @@ namespace PalermoAgenda.Application.DTOs
 {
     public record ArtistaDTO
     {
+        [Display(Name = "Identificador del artista")]
         public int IdArtista { get; set; }
 
         [DisplayName("Nombre del artista")]

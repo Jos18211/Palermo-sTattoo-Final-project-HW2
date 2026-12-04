@@ -1,12 +1,13 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Metadata;
+using Microsoft.Extensions.Localization;
 using System.ComponentModel.DataAnnotations;
 
 namespace PalermosTattooAgenda0.Web.Validations
 {
     /// <summary>
-    /// Traduce al español los mensajes de validación que ASP.NET Core muestra en inglés:
+    /// Define los mensajes de validación que ASP.NET Core trae solo en inglés y los busca en TextosValidacion.resx:
     /// atributos sin ErrorMessage (por ejemplo [StringLength(50)]), el "requerido" implícito
     /// de los tipos no anulables (int, decimal, DateOnly...) y los errores de conversión de datos.
     /// Los atributos que ya tienen ErrorMessage conservan su mensaje.
@@ -50,21 +51,21 @@ namespace PalermosTattooAgenda0.Web.Validations
         };
 
         // Errores de conversión del model binding (por ejemplo, letras en un campo numérico)
-        public static void Configurar(MvcOptions options)
+        public static void Configurar(MvcOptions options, IStringLocalizer textos)
         {
             var m = options.ModelBindingMessageProvider;
-            m.SetValueMustBeANumberAccessor(campo => $"El campo {campo} debe ser un número");
-            m.SetNonPropertyValueMustBeANumberAccessor(() => "El campo debe ser un número");
+            m.SetValueMustBeANumberAccessor(campo => textos["El campo {0} debe ser un número", campo]);
+            m.SetNonPropertyValueMustBeANumberAccessor(() => textos["El campo debe ser un número"]);
             // Campo numérico o de fecha que se envía vacío
-            m.SetValueMustNotBeNullAccessor(valor => "Este campo es requerido");
-            m.SetAttemptedValueIsInvalidAccessor((valor, campo) => $"El valor '{valor}' no es válido para {campo}");
-            m.SetNonPropertyAttemptedValueIsInvalidAccessor(valor => $"El valor '{valor}' no es válido");
-            m.SetUnknownValueIsInvalidAccessor(campo => $"El valor indicado no es válido para {campo}");
-            m.SetNonPropertyUnknownValueIsInvalidAccessor(() => "El valor indicado no es válido");
-            m.SetValueIsInvalidAccessor(valor => $"El valor '{valor}' no es válido");
-            m.SetMissingBindRequiredValueAccessor(campo => $"Falta un valor para {campo}");
-            m.SetMissingKeyOrValueAccessor(() => "Falta un valor requerido");
-            m.SetMissingRequestBodyRequiredValueAccessor(() => "La solicitud no tiene datos");
+            m.SetValueMustNotBeNullAccessor(valor => textos["Este campo es requerido"]);
+            m.SetAttemptedValueIsInvalidAccessor((valor, campo) => textos["El valor '{0}' no es válido para {1}", valor, campo]);
+            m.SetNonPropertyAttemptedValueIsInvalidAccessor(valor => textos["El valor '{0}' no es válido", valor]);
+            m.SetUnknownValueIsInvalidAccessor(campo => textos["El valor indicado no es válido para {0}", campo]);
+            m.SetNonPropertyUnknownValueIsInvalidAccessor(() => textos["El valor indicado no es válido"]);
+            m.SetValueIsInvalidAccessor(valor => textos["El valor '{0}' no es válido", valor]);
+            m.SetMissingBindRequiredValueAccessor(campo => textos["Falta un valor para {0}", campo]);
+            m.SetMissingKeyOrValueAccessor(() => textos["Falta un valor requerido"]);
+            m.SetMissingRequestBodyRequiredValueAccessor(() => textos["La solicitud no tiene datos"]);
 
             options.ModelMetadataDetailsProviders.Add(new MensajesValidacionEspanolProvider());
         }

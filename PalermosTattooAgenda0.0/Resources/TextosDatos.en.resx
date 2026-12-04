@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Pendiente" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="Confirmada" xml:space="preserve">
+    <value>Confirmed</value>
+  </data>
+  <data name="Reprogramada" xml:space="preserve">
+    <value>Rescheduled</value>
+  </data>
+  <data name="Completada" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="Cancelada" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="No asistió" xml:space="preserve">
+    <value>No-show</value>
+  </data>
+  <data name="Proforma" xml:space="preserve">
+    <value>Proforma</value>
+  </data>
+  <data name="Lunes" xml:space="preserve">
+    <value>Monday</value>
+  </data>
+  <data name="Martes" xml:space="preserve">
+    <value>Tuesday</value>
+  </data>
+  <data name="Miércoles" xml:space="preserve">
+    <value>Wednesday</value>
+  </data>
+  <data name="Jueves" xml:space="preserve">
+    <value>Thursday</value>
+  </data>
+  <data name="Viernes" xml:space="preserve">
+    <value>Friday</value>
+  </data>
+  <data name="Sábado" xml:space="preserve">
+    <value>Saturday</value>
+  </data>
+  <data name="Domingo" xml:space="preserve">
+    <value>Sunday</value>
+  </data>
+  <data name="Baja" xml:space="preserve">
+    <value>Low</value>
+  </data>
+  <data name="Media" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Alta" xml:space="preserve">
+    <value>High</value>
+  </data>
+  <data name="Blackwork" xml:space="preserve">
+    <value>Blackwork</value>
+  </data>
+  <data name="Fine line" xml:space="preserve">
+    <value>Fine line</value>
+  </data>
+  <data name="Realismo a color" xml:space="preserve">
+    <value>Color realism</value>
+  </data>
+  <data name="Tradicional" xml:space="preserve">
+    <value>Traditional</value>
+  </data>
+  <data name="Personalizado" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="Retoque" xml:space="preserve">
+    <value>Touch-up</value>
+  </data>
+  <data name="Cuidado post-tatuaje" xml:space="preserve">
+    <value>Tattoo aftercare</value>
+  </data>
+  <data name="Anestésicos tópicos" xml:space="preserve">
+    <value>Topical anesthetics</value>
+  </data>
+  <data name="Mercadería del estudio" xml:space="preserve">
+    <value>Studio merchandise</value>
+  </data>
+  <data name="Prints y pinturas" xml:space="preserve">
+    <value>Prints and paintings</value>
+  </data>
+  <data name="Cliente" xml:space="preserve">
+    <value>Client</value>
+  </data>
+  <data name="Encargado" xml:space="preserve">
+    <value>Manager</value>
+  </data>
+  <data name="Administrador" xml:space="preserve">
+    <value>Administrator</value>
+  </data>
+</root>

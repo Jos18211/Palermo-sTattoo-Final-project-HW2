@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Factura" xml:space="preserve">
+    <value>Factura</value>
+  </data>
+  <data name="Facturas" xml:space="preserve">
+    <value>Facturas</value>
+  </data>
+  <data name="Nueva" xml:space="preserve">
+    <value>Nueva factura</value>
+  </data>
+  <data name="FacturarProforma" xml:space="preserve">
+    <value>Facturar proforma</value>
+  </data>
+  <data name="NombreCliente" xml:space="preserve">
+    <value>Nombre del cliente</value>
+  </data>
+  <data name="Encargado" xml:space="preserve">
+    <value>Encargado</value>
+  </data>
+  <data name="AgregarProductoServicio" xml:space="preserve">
+    <value>Agregar producto / servicio</value>
+  </data>
+  <data name="Guardar" xml:space="preserve">
+    <value>Guardar factura</value>
+  </data>
+  <data name="ProductosServicios" xml:space="preserve">
+    <value>Productos / Servicios</value>
+  </data>
+  <data name="ProductoServicio" xml:space="preserve">
+    <value>Producto / Servicio</value>
+  </data>
+  <data name="Producto" xml:space="preserve">
+    <value>Producto</value>
+  </data>
+  <data name="CantidadStock" xml:space="preserve">
+    <value>Cantidad en stock</value>
+  </data>
+  <data name="Existencias" xml:space="preserve">
+    <value>Existencias</value>
+  </data>
+  <data name="Tarifa" xml:space="preserve">
+    <value>Tarifa</value>
+  </data>
+  <data name="IngreseProducto" xml:space="preserve">
+    <value>¡Ingrese el código del producto!</value>
+  </data>
+  <data name="IngreseCantidad" xml:space="preserve">
+    <value>¡Ingrese la cantidad del producto!</value>
+  </data>
+  <data name="CantidadMayorCero" xml:space="preserve">
+    <value>¡La cantidad debe ser mayor a cero!</value>
+  </data>
+  <data name="InventarioInsuficiente" xml:space="preserve">
+    <value>¡Inventario insuficiente!</value>
+  </data>
+  <data name="SeleccioneServicio" xml:space="preserve">
+    <value>¡Seleccione un servicio!</value>
+  </data>
+  <data name="CantidadNumeroMayorCero" xml:space="preserve">
+    <value>¡La cantidad debe ser un número mayor a cero!</value>
+  </data>
+  <data name="CantidadEntera" xml:space="preserve">
+    <value>¡La cantidad debe ser un número entero!</value>
+  </data>
+  <data name="Registrada" xml:space="preserve">
+    <value>Factura registrada</value>
+  </data>
+  <data name="TituloDetalle" xml:space="preserve">
+    <value>Detalle de factura</value>
+  </data>
+  <data name="Facturado" xml:space="preserve">
+    <value>Facturado</value>
+  </data>
+  <data name="Facturar" xml:space="preserve">
+    <value>Facturar</value>
+  </data>
+  <data name="Identificacion" xml:space="preserve">
+    <value>Identificación</value>
+  </data>
+  <data name="IVA" xml:space="preserve">
+    <value>IVA</value>
+  </data>
+  <data name="Impuesto" xml:space="preserve">
+    <value>Impuesto</value>
+  </data>
+  <data name="Codigo" xml:space="preserve">
+    <value>Código</value>
+  </data>
+  <data name="NombreProducto" xml:space="preserve">
+    <value>Nombre del producto</value>
+  </data>
+  <data name="AgregarProducto" xml:space="preserve">
+    <value>Agregar producto</value>
+  </data>
+  <data name="AgregarServicio" xml:space="preserve">
+    <value>Agregar servicio</value>
+  </data>
+  <data name="NoExiste" xml:space="preserve">
+    <value>Factura no existente</value>
+  </data>
+  <data name="ClienteNoExiste" xml:space="preserve">
+    <value>Cliente no existe</value>
+  </data>
+  <data name="EncargadoSinArtista" xml:space="preserve">
+    <value>El encargado no tiene artista asignado</value>
+  </data>
+  <data name="SinDatos" xml:space="preserve">
+    <value>No hay datos por facturar</value>
+  </data>
+  <data name="ProformaNoExiste" xml:space="preserve">
+    <value>La proforma no existe o ya fue facturada</value>
+  </data>
+  <data name="ClienteNoCorresponde" xml:space="preserve">
+    <value>El cliente no corresponde al de la proforma</value>
+  </data>
+  <data name="ProductoNoDisponible" xml:space="preserve">
+    <value>El producto no está disponible</value>
+  </data>
+  <data name="SinInventario" xml:space="preserve">
+    <value>¡No hay inventario suficiente!</value>
+  </data>
+  <data name="ServicioNoDisponible" xml:space="preserve">
+    <value>El servicio no está disponible con este artista</value>
+  </data>
+  <data name="CantidadMayor" xml:space="preserve">
+    <value>La cantidad debe ser mayor a cero</value>
+  </data>
+  <data name="CantidadNegativa" xml:space="preserve">
+    <value>La cantidad no puede ser negativa</value>
+  </data>
+</root>

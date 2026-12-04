@@ -1,9 +1,11 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 using PalermoAgenda.Application.Services.Implementations;
 using PalermoAgenda.Application.Services.Interfaces;
 using PalermoAgenda.Application.DTOs;
 using PalermosTattooAgenda0.Web.Util;
+using PalermosTattooAgenda0.Web.Resources;
 
 namespace PalermosTattooAgenda0.Web.Controllers
 {
@@ -16,12 +18,14 @@ namespace PalermosTattooAgenda0.Web.Controllers
         private readonly IServiceHorario _serviceHorario;
         private readonly IServiceBloqueo _serviceBloqueo;
         private readonly IServiceTokenCita _serviceToken;
+        private readonly IStringLocalizer<TextosCita> _textos;
 
         // Se define en un solo lugar: Util/EncargadoActual.cs
         private const int IdEncargado = EncargadoActual.Id;
         public CitaController(IServiceCita serviceCita, IServiceUsuario serviceUsuario,
                               IServiceArtista serviceArtista, IServiceServicio serviceServicio,
-                              IServiceHorario serviceHorario, IServiceBloqueo serviceBloqueo, IServiceTokenCita serviceToken)
+                              IServiceHorario serviceHorario, IServiceBloqueo serviceBloqueo, IServiceTokenCita serviceToken,
+            IStringLocalizer<TextosCita> textos)
         {
             _serviceCita = serviceCita;
             _serviceUsuario = serviceUsuario;
@@ -30,6 +34,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
             _serviceHorario = serviceHorario;
             _serviceBloqueo = serviceBloqueo;
             _serviceToken = serviceToken;
+            _textos = textos;
         }   
         public async Task<ActionResult> Index()
         {
@@ -49,7 +54,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
                 var @object = await _serviceCita.FindByIdAsync(id.Value,IdEncargado);
                 if (@object == null)
                 {
-                    throw new Exception("Cita no existente");
+                    throw new Exception(_textos["NoExiste"].Value);
                 }
                 return View(@object);
             }
@@ -104,7 +109,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
 
             // IdCliente exist? (si viene en 0 ya lo valida el [Range] del DTO)
             if (dto.IdCliente > 0 && await _serviceUsuario.FindByIdAsync(dto.IdCliente) == null)
-                ModelState.AddModelError(string.Empty, "El cliente no existe");
+                ModelState.AddModelError(string.Empty, _textos["ClienteNoExiste"].Value);
 
             // Reglas de negocio: horario, bloqueos y sobreposición (capa de servicio)
             if (ModelState.IsValid)
@@ -124,7 +129,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
             }
 
             var idCita = await _serviceCita.AddAsync(dto);
-            return Json(new { mensaje = $"Reserva #{idCita} registrada. Se generó su factura proforma." });
+            return Json(new { mensaje = _textos["Registrada", idCita].Value });
         }
 
         // GET: Cita/Confirmar?token=... (enlace del correo: solo muestra el detalle)
@@ -146,7 +151,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
             if (id != null)
             {
                 var error = await _serviceCita.ConfirmarAsync(id.Value);
-                TempData["Confirmacion"] = error ?? "¡Gracias! Su reserva quedó confirmada.";
+                TempData["Confirmacion"] = error ?? _textos["Confirmada"].Value;
             }
             return RedirectToAction("Confirmar", new { token });
         }

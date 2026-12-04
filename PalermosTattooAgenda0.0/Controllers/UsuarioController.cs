@@ -1,17 +1,22 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 using PalermoAgenda.Application.Services.Implementations;
 using PalermoAgenda.Application.Services.Interfaces;
+using PalermosTattooAgenda0.Web.Resources;
 
 namespace PalermosTattooAgenda0.Web.Controllers
 {
     public class UsuarioController : Controller
     {
         private readonly IServiceUsuario _serviceUsuario;
+        private readonly IStringLocalizer<TextosUsuario> _textos;
 
-        public UsuarioController(IServiceUsuario serviceUsuario)
+        public UsuarioController(IServiceUsuario serviceUsuario,
+            IStringLocalizer<TextosUsuario> textos)
         {
             _serviceUsuario = serviceUsuario;
+            _textos = textos;
         }
 
         // GET: ArtistaController
@@ -23,8 +28,8 @@ namespace PalermosTattooAgenda0.Web.Controllers
             {
                 ViewBag.NotificationMessage = TempData["Mensaje"];
             }
-            ViewData["Title"] = "Usuario";
-            ViewBag.Titulo = "Lista Usuarios";
+            ViewData["Title"] = _textos["Titulo"].Value;
+            ViewBag.Titulo = _textos["Lista"].Value;
             var collection = await _serviceUsuario.ListAsync();
             return View(collection);
         }
@@ -32,7 +37,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
         public ActionResult Enviar()
         {
             //Procesamiento
-            TempData["Mensaje"] = Util.SweetAlertHelper.Mensaje("Enviar", "Mensaje enviado", Util.SweetAlertMessageType.success);
+            TempData["Mensaje"] = Util.SweetAlertHelper.Mensaje(_textos["Enviar"].Value, _textos["MensajeEnviado"].Value, Util.SweetAlertMessageType.success);
             //return View();
             return RedirectToAction("Index");
         }
@@ -47,7 +52,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
             var @object = await _serviceUsuario.FindByIdAsync(id.Value);
             if (@object == null)
             {
-                throw new Exception("Usuario no existente");
+                throw new Exception(_textos["NoExiste"].Value);
             }
             return View(@object);
         }

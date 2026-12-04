@@ -1,4 +1,6 @@
 ﻿using AutoMapper;
+using Microsoft.Extensions.Localization;
+using PalermoAgenda.Application.Resources;
 using PalermoAgenda.Application.DTOs;
 using PalermoAgenda.Application.Services.Interfaces;
 using PalermoAgenda.Infraestructure.Models;
@@ -11,15 +13,17 @@ namespace PalermoAgenda.Application.Services.Implementations
         private readonly IRepositoryHorario _repository;
         private readonly IRepositoryBloqueo _repositoryBloqueo;
         private readonly IMapper _mapper;
+        private readonly IStringLocalizer<TextosAgenda> _textos;
 
         public ServiceHorario(
             IRepositoryHorario repository,
             IRepositoryBloqueo repositoryBloqueo,
-            IMapper mapper)
+            IMapper mapper, IStringLocalizer<TextosAgenda> textos)
         {
             _repository = repository;
             _repositoryBloqueo = repositoryBloqueo;
             _mapper = mapper;
+            _textos = textos;
         }
 
         public async Task<ICollection<HorarioDTO>>
@@ -59,7 +63,7 @@ namespace PalermoAgenda.Application.Services.Implementations
         public async Task<string?> ValidarAsync(HorarioDTO dto)
         {
             // 1. Fecha vigente y rango de horas válido
-            var error = ValidacionAgenda.ValidarFechaYRango(dto.Fecha, dto.HoraInicio, dto.HoraFin);
+            var error = ValidacionAgenda.ValidarFechaYRango(_textos, dto.Fecha, dto.HoraInicio, dto.HoraFin);
             if (error != null) return error;
 
             // 2. Sobreposición horario con horario (misma sucursal y fecha)
@@ -67,8 +71,7 @@ namespace PalermoAgenda.Application.Services.Implementations
             var choqueHorario = horarios.FirstOrDefault(h =>
                 ValidacionAgenda.SeSobreponen(dto.HoraInicio, dto.HoraFin, h.HoraInicio, h.HoraFin));
             if (choqueHorario != null)
-                return $"Sobreposición de horarios: el artista ya tiene un horario de " +
-                       $"{ValidacionAgenda.Rango(choqueHorario.HoraInicio, choqueHorario.HoraFin)} ese día";
+                return _textos["SobreposicionHorarios", ValidacionAgenda.Rango(_textos, choqueHorario.HoraInicio, choqueHorario.HoraFin)].Value;
 
             // 3. Sobreposición horario con bloqueo (misma sucursal y fecha)
             var bloqueos = await _repositoryBloqueo.ListByArtistaFechaAsync(dto.IdArtista, dto.Fecha);
@@ -77,8 +80,8 @@ namespace PalermoAgenda.Application.Services.Implementations
                 var (inicio, fin) = ValidacionAgenda.RangoBloqueo(b.TodoElDia, b.HoraInicio, b.HoraFin);
                 if (ValidacionAgenda.SeSobreponen(dto.HoraInicio, dto.HoraFin, inicio, fin))
                 {
-                    var detalle = b.TodoElDia ? "un bloqueo de todo el día" : $"un bloqueo de {ValidacionAgenda.Rango(inicio, fin)}";
-                    return $"Sobreposición de horario con bloqueo: el artista tiene {detalle} ese día";
+                    var detalle = b.TodoElDia ? _textos["UnBloqueoTodoElDia"].Value : _textos["UnBloqueoDe", ValidacionAgenda.Rango(_textos, inicio, fin)].Value;
+                    return _textos["SobreposicionHorarioBloqueo", detalle].Value;
                 }
             }
             return null;

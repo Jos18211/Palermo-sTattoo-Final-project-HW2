@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Titulo" xml:space="preserve">
+    <value>Schedules and blocks</value>
+  </data>
+  <data name="TituloPorArtista" xml:space="preserve">
+    <value>Schedules and blocks by artist</value>
+  </data>
+  <data name="NuevoHorario" xml:space="preserve">
+    <value>New schedule</value>
+  </data>
+  <data name="NuevoBloqueo" xml:space="preserve">
+    <value>New block</value>
+  </data>
+  <data name="RegistrarHorario" xml:space="preserve">
+    <value>Save schedule</value>
+  </data>
+  <data name="RegistrarBloqueo" xml:space="preserve">
+    <value>Save block</value>
+  </data>
+  <data name="DetalleHorario" xml:space="preserve">
+    <value>Schedule details</value>
+  </data>
+  <data name="DetalleBloqueo" xml:space="preserve">
+    <value>Block details</value>
+  </data>
+  <data name="Duracion" xml:space="preserve">
+    <value>Duration</value>
+  </data>
+  <data name="HorasDuracion" xml:space="preserve">
+    <value>hours</value>
+  </data>
+  <data name="SeleccioneParaVer" xml:space="preserve">
+    <value>Select an artist to see their schedules and blocks.</value>
+  </data>
+  <data name="Horarios" xml:space="preserve">
+    <value>Schedules</value>
+  </data>
+  <data name="Bloqueos" xml:space="preserve">
+    <value>Blocks</value>
+  </data>
+  <data name="SinHorarios" xml:space="preserve">
+    <value>The artist has no schedules.</value>
+  </data>
+  <data name="SinBloqueos" xml:space="preserve">
+    <value>The artist has no blocks.</value>
+  </data>
+  <data name="Horas" xml:space="preserve">
+    <value>Hours</value>
+  </data>
+  <data name="Motivo" xml:space="preserve">
+    <value>Reason</value>
+  </data>
+  <data name="TodoElDia" xml:space="preserve">
+    <value>All day</value>
+  </data>
+  <data name="Horario" xml:space="preserve">
+    <value>Schedule</value>
+  </data>
+  <data name="Bloqueo" xml:space="preserve">
+    <value>Block</value>
+  </data>
+  <data name="CrearHorario" xml:space="preserve">
+    <value>Create schedule</value>
+  </data>
+  <data name="CrearBloqueo" xml:space="preserve">
+    <value>Create block</value>
+  </data>
+  <data name="HorarioRegistrado" xml:space="preserve">
+    <value>Schedule saved</value>
+  </data>
+  <data name="BloqueoRegistrado" xml:space="preserve">
+    <value>Block saved</value>
+  </data>
+</root>

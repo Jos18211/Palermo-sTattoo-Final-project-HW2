@@ -1,10 +1,12 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using PalermoAgenda.Application.DTOs;
 using PalermoAgenda.Application.Services.Interfaces;
 using PalermosTattooAgenda0.Web.Util;
 using System.Text.Json;
+using PalermosTattooAgenda0.Web.Resources;
 
 namespace PalermosTattooAgenda0.Web.Controllers
 {
@@ -15,14 +17,17 @@ namespace PalermosTattooAgenda0.Web.Controllers
         private readonly IServiceUsuario _serviceUsuario;
         private readonly IServiceArtista _serviceArtista;
         private readonly IServiceServicio _serviceServicio;
+        private readonly IStringLocalizer<TextosFactura> _textos;
         // El encargado se establece en código, no en la interfaz (Util/EncargadoActual.cs)
         private const int IdEncargado = EncargadoActual.Id;
         public FacturaController(IServiceProducto serviceProducto,
                              IServiceFactura serviceFactura,
                              IServiceUsuario serviceUsuario, IServiceArtista serviceArtista,
-                             IServiceServicio serviceServicio)
+                             IServiceServicio serviceServicio,
+            IStringLocalizer<TextosFactura> textos)
         {
             _serviceServicio = serviceServicio;
+            _textos = textos;
             _serviceProducto = serviceProducto;
             _serviceFactura = serviceFactura;
             _serviceUsuario = serviceUsuario;
@@ -47,7 +52,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
                 var encargado = await _serviceUsuario.FindByIdAsync(IdEncargado);
                 if (@object == null || @object.IdArtista != encargado.IdArtista)
                 {
-                    throw new Exception("Factura no existente");
+                    throw new Exception(_textos["NoExiste"].Value);
                 }
                 return View(@object);
             }
@@ -122,7 +127,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
                 if (cliente == null)
                 {
                     TempData.Keep();
-                    return BadRequest("Cliente no existe");
+                    return BadRequest(_textos["ClienteNoExiste"].Value);
                 }
                 // La sucursal siempre es la del encargado
                 var encargado = await _serviceUsuario.FindByIdAsync(IdEncargado);
@@ -130,19 +135,19 @@ namespace PalermosTattooAgenda0.Web.Controllers
                 if (factura.IdArtista <= 0)
                 {
                     TempData.Keep();
-                    return BadRequest("El encargado no tiene artista asignado");
+                    return BadRequest(_textos["EncargadoSinArtista"].Value);
                 }
                 json = (string)TempData["CartShopping"]!;
                 if (string.IsNullOrEmpty(json))
                 {
                     TempData.Keep();
-                    return BadRequest("No hay datos por facturar");
+                    return BadRequest(_textos["SinDatos"].Value);
                 }
                 var lista = JsonSerializer.Deserialize<List<FacturaDetalleDTO>>(json!)!;
                 if (lista.Count == 0)
                 {
                     TempData.Keep();
-                    return BadRequest("No hay datos por facturar");
+                    return BadRequest(_textos["SinDatos"].Value);
                 }
                 //Agregar datos faltantes a la orden
                 factura.IdFactura = 0;
@@ -161,12 +166,12 @@ namespace PalermosTattooAgenda0.Web.Controllers
                     if (proforma == null || proforma.Estado != "Proforma" || proforma.IdArtista != factura.IdArtista)
                     {
                         TempData.Keep();
-                        return BadRequest("La proforma no existe o ya fue facturada");
+                        return BadRequest(_textos["ProformaNoExiste"].Value);
                     }
                     if (proforma.IdCliente != factura.IdCliente)
                     {
                         TempData.Keep();
-                        return BadRequest("El cliente no corresponde al de la proforma");
+                        return BadRequest(_textos["ClienteNoCorresponde"].Value);
                     }
                     factura.IdFactura = proforma.IdFactura;
                     factura.IdCita = proforma.IdCita;
@@ -196,7 +201,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
             if (Producto == null || !Producto.Estado)
                 {
                     TempData.Keep();
-                    return BadRequest("El producto no está disponible");
+                    return BadRequest(_textos["ProductoNoDisponible"].Value);
                 }
             FacturaDetalleDTO item = new FacturaDetalleDTO();
             //Cantidad de item a guardar
@@ -216,7 +221,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
             if (detalle.Cantidad > Producto.Stock)
             {
                 TempData.Keep();
-                return BadRequest("¡No hay inventario suficiente!");
+                return BadRequest(_textos["SinInventario"].Value);
             }
             else
             {
@@ -310,7 +315,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
             if (cantidad <= 0)
             {
                 TempData.Keep();
-                return BadRequest("La cantidad debe ser mayor a cero");
+                return BadRequest(_textos["CantidadMayor"].Value);
             }
             // Solo servicios que ofrece la sucursal del encargado
             var encargado = await _serviceUsuario.FindByIdAsync(IdEncargado);
@@ -319,7 +324,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
             if (servicio == null)
             {
                 TempData.Keep();
-                return BadRequest("El servicio no está disponible con este artista");
+                return BadRequest(_textos["ServicioNoDisponible"].Value);
             }
             if (TempData["CartShopping"] != null)
             {
@@ -376,7 +381,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
             if (cantidad < 0)
             {
                 TempData.Keep();
-                return BadRequest("La cantidad no puede ser negativa");
+                return BadRequest(_textos["CantidadNegativa"].Value);
             }
             if (TempData["CartShopping"] != null)
             {
@@ -400,7 +405,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
                         if (producto == null || cantidad > producto.Stock)
                         {
                             TempData.Keep();
-                            return BadRequest("¡No hay inventario suficiente!");
+                            return BadRequest(_textos["SinInventario"].Value);
                         }
                     }
                     item.Cantidad = cantidad;

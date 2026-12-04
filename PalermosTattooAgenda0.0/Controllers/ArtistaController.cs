@@ -1,11 +1,12 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using PalermoAgenda.Application.DTOs;
 using PalermoAgenda.Application.Services.Implementations;
 using PalermoAgenda.Application.Services.Interfaces;
 using X.PagedList.Extensions;
-
+using PalermosTattooAgenda0.Web.Resources;
 
 namespace PalermosTattooAgenda0.Web.Controllers
 {
@@ -14,12 +15,15 @@ namespace PalermosTattooAgenda0.Web.Controllers
         private readonly IServiceArtista _serviceArtista;
         private readonly IServiceUsuario _serviceUsuario;
         private readonly IWebHostEnvironment _env;
+        private readonly IStringLocalizer<TextosArtista> _textos;
 
-        public ArtistaController(IServiceArtista serviceArtista, IServiceUsuario serviceUsuario, IWebHostEnvironment env)
+        public ArtistaController(IServiceArtista serviceArtista, IServiceUsuario serviceUsuario, IWebHostEnvironment env,
+            IStringLocalizer<TextosArtista> textos)
         {
             _serviceArtista = serviceArtista;
             _serviceUsuario = serviceUsuario;
             _env = env;
+            _textos = textos;
         }
 
         // Encargados que se pueden asignar: los libres y, al editar, los que ya tiene la sucursal
@@ -38,8 +42,8 @@ namespace PalermosTattooAgenda0.Web.Controllers
             {
                 ViewBag.NotificationMessage = TempData["Mensaje"];
             }
-            ViewData["Title"] = "Artistas";
-            ViewBag.Titulo = "Lista Artistas";
+            ViewData["Title"] = _textos["Artistas"].Value;
+            ViewBag.Titulo = _textos["Catalogo"].Value;
             var collection = await _serviceArtista.ListAsync();
             return View(collection);
         }
@@ -56,7 +60,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
                 var @object = await _serviceArtista.FindByIdAsync(id.Value);
                 if (@object == null)
                 {
-                    throw new Exception("Artista no existente");
+                    throw new Exception(_textos["NoExiste"].Value);
                 }
                 return View(@object);
             }
@@ -104,11 +108,11 @@ namespace PalermosTattooAgenda0.Web.Controllers
             }
             if (!string.IsNullOrWhiteSpace(dto.Email) && await _serviceArtista.ExisteEmailAsync(dto.Email, 0))
             {
-                ModelState.AddModelError("Email", "Ya existe un artista con ese email");
+                ModelState.AddModelError("Email", _textos["EmailExiste"].Value);
             }
             if (dto.SelectedEncargados == null || dto.SelectedEncargados.Length == 0)
             {
-                ModelState.AddModelError("SelectedEncargados", "Seleccione al menos un encargado");
+                ModelState.AddModelError("SelectedEncargados", _textos["SeleccioneEncargado"].Value);
             }
             if (!ModelState.IsValid)
             {
@@ -117,7 +121,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
                 string errors = string.Join("; ", ModelState.Values
                                    .SelectMany(x => x.Errors)
                                    .Select(x => x.ErrorMessage));
-                ViewBag.NotificationMessage = Util.SweetAlertHelper.Mensaje("Artista", errors, Util.SweetAlertMessageType.error);
+                ViewBag.NotificationMessage = Util.SweetAlertHelper.Mensaje(_textos["Titulo"].Value, errors, Util.SweetAlertMessageType.error);
                 await CargarEncargados(null, dto.SelectedEncargados);
                 return View(dto);
             }
@@ -126,8 +130,8 @@ namespace PalermosTattooAgenda0.Web.Controllers
             //    "Crear Libro",
             //    "Libro creado", Util.SweetAlertMessageType.success);
             TempData["Mensaje"] = Util.SweetAlertHelper.Mensaje(
-                "Crear Artista",
-                "Artista creado", Util.SweetAlertMessageType.success);
+                _textos["Crear"].Value,
+                _textos["Creado"].Value, Util.SweetAlertMessageType.success);
             return RedirectToAction("IndexAdmin");
         }
         // GET: LibroController/Edit/5
@@ -170,11 +174,11 @@ namespace PalermosTattooAgenda0.Web.Controllers
             }
             if (!string.IsNullOrWhiteSpace(dto.Email) && await _serviceArtista.ExisteEmailAsync(dto.Email, id))
             {
-                ModelState.AddModelError("Email", "Ya existe un artista con ese email");
+                ModelState.AddModelError("Email", _textos["EmailExiste"].Value);
             }
             if (dto.SelectedEncargados == null || dto.SelectedEncargados.Length == 0)
             {
-                ModelState.AddModelError("SelectedEncargados", "Seleccione al menos un encargado");
+                ModelState.AddModelError("SelectedEncargados", _textos["SeleccioneEncargado"].Value);
             }
 
             if (!ModelState.IsValid)
@@ -184,7 +188,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
                 string errors = string.Join("; ", ModelState.Values
                                    .SelectMany(x => x.Errors)
                                    .Select(x => x.ErrorMessage));
-                ViewBag.NotificationMessage = Util.SweetAlertHelper.Mensaje("Artista", errors, Util.SweetAlertMessageType.error);
+                ViewBag.NotificationMessage = Util.SweetAlertHelper.Mensaje(_textos["Titulo"].Value, errors, Util.SweetAlertMessageType.error);
                 await CargarEncargados(id, dto.SelectedEncargados);
                 return View(dto);
             }
@@ -192,8 +196,8 @@ namespace PalermosTattooAgenda0.Web.Controllers
             {
                 await _serviceArtista.UpdateAsync(id, dto);
                 TempData["Mensaje"] = Util.SweetAlertHelper.Mensaje(
-                "Editar Artista",
-                "Artista actualizado", Util.SweetAlertMessageType.success);
+                _textos["Editar"].Value,
+                _textos["Actualizado"].Value, Util.SweetAlertMessageType.success);
                 return RedirectToAction("IndexAdmin");
             }
         }
@@ -205,8 +209,8 @@ namespace PalermosTattooAgenda0.Web.Controllers
         {
             await _serviceArtista.DeleteAsync(id);
             TempData["Mensaje"] = Util.SweetAlertHelper.Mensaje(
-                "Inavilitar Artista",
-                "Artista desactivado", Util.SweetAlertMessageType.success);
+                _textos["Inactivar"].Value,
+                _textos["Desactivado"].Value, Util.SweetAlertMessageType.success);
             return RedirectToAction("IndexAdmin");
         }
 

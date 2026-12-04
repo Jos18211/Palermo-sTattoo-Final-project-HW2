@@ -1,13 +1,13 @@
 ﻿@model PalermoAgenda.Application.DTOs.UsuarioDTO
 
 @{
-    ViewData["Title"] = "Detalle de Usuarios";
+    ViewData["Title"] = Textos["TituloDetalle"].Value;
 }
 
-<h1>Detalle del usuario"</h1>
+<h1>@Textos["TituloDetalle"]</h1>
 
     <div class="col">
-        <h4>Usuarios</h4>
+        <h4>@Textos["Usuarios"]</h4>
         <hr />
         <dl class="row">
         
@@ -21,7 +21,7 @@
             @Html.DisplayNameFor(model => model.IdRol)
         </dt>
         <dd class="col-sm-8">
-            @Html.DisplayFor(model => model.IdRolNavigation.Descripcion)
+            @Datos[Model.IdRolNavigation?.Descripcion ?? ""]
         </dd>
         <dt class="col-sm-4">
             @Html.DisplayNameFor(model => model.Telefono)
@@ -53,12 +53,12 @@
 
     </div>
 
-<div class="btn-group" role="group" aria-label="Acciones">
+<div class="btn-group" role="group" aria-label="@Comun["Acciones"]">
     <a href="@Url.Action("Edit", new { id = Model.IdUsuario })" class="btn btn-secondary">
-        <i class="bi bi-pencil-fill"></i> Editar
+        <i class="bi bi-pencil-fill"></i> @Comun["Editar"]
     </a>
     <a asp-action="Index" class="btn btn-info">
         <i class="bi bi-arrow-return-left"></i>
-        Regresar al listado
+        @Comun["RegresarListado"]
     </a>
 </div>

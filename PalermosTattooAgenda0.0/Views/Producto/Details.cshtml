@@ -1,10 +1,10 @@
 ﻿@model PalermoAgenda.Application.DTOs.ProductoDTO
 
 @{
-    ViewData["Title"] = "Detalle de producto";
+    ViewData["Title"] = Textos["TituloDetalle"].Value;
 }
 
-<h1>Detalle</h1>
+<h1>@Comun["Detalle"]</h1>
 <div class="row">
     <div class="col">
         @if (Model.Imagen != null)
@@ -13,18 +13,18 @@
                  style="max-width:460px;"
                  role="img"
                  src="data:image/jpeg;charset=utf-8;base64,@Convert.ToBase64String(Model.Imagen)"
-                 alt="Imagen" />
+                 alt="@Comun["Imagen"]" />
         }
     </div>
     <div class="col">
-        <h4>Producto</h4>
+        <h4>@Textos["Titulo"]</h4>
         <hr />
         <dl class="row">
             <dt class="col-sm-4">
-                Categoría
+                @Textos["Categoria"]
             </dt>
             <dd class="col-sm-8">
-                @Model.IdCategoriaProductoNavigation.Nombre
+                @Datos[Model.IdCategoriaProductoNavigation.Nombre]
             </dd>
             <dt class="col-sm-4">
                 @Html.DisplayNameFor(model => model.Descripcion)
@@ -60,11 +60,11 @@
                 @Html.DisplayNameFor(model => model.Stock)
             </dt>
             <dd class="col-sm-8">
-                @Model.Stock unidades
+                @Model.Stock @Textos["Unidades"]
             </dd>
-            <dt class="col-sm-4">Estado</dt>
+            <dt class="col-sm-4">@Comun["Estado"]</dt>
             <dd class="col-sm-8">
-                <span class="badge @(Model.Estado ? "bg-success" : "bg-secondary")">@(Model.Estado ? "Activo" : "Inactivo")</span>
+                <span class="badge @(Model.Estado ? "bg-success" : "bg-secondary")">@(Model.Estado ? Comun["Activo"] : Comun["Inactivo"])</span>
             </dd>
         </dl>
       
@@ -76,15 +76,15 @@
     // Se llega desde el mantenimiento (IndexAdmin) o desde el catálogo (Index)
     bool desdeAdmin = Context.Request.Query["origen"] == "admin";
 }
-<div class="d-flex gap-2" role="group" aria-label="Acciones">
+<div class="d-flex gap-2" role="group" aria-label="@Comun["Acciones"]">
     @if (desdeAdmin)
     {
         <a href="@Url.Action("Edit", new { id = Model.IdProducto })" class="btn btn-secondary">
-            <i class="bi bi-pencil-fill"></i> Editar
+            <i class="bi bi-pencil-fill"></i> @Comun["Editar"]
         </a>
     }
     <a asp-action="@(desdeAdmin ? "IndexAdmin" : "Index")" class="btn btn-info">
         <i class="bi bi-arrow-return-left"></i>
-        @(desdeAdmin ? "Regresar al mantenimiento" : "Regresar al catálogo")
+        @(desdeAdmin ? Comun["RegresarMantenimiento"] : Comun["RegresarCatalogo"])
     </a>
 </div>

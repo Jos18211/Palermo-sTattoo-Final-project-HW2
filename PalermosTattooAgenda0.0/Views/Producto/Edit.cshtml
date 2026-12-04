@@ -1,14 +1,14 @@
 ﻿@model PalermoAgenda.Application.DTOs.ProductoDTO
 
 @{
-    ViewData["Title"] = "Editar Producto";
+    ViewData["Title"] = Textos["Editar"].Value;
 }
 
 <div class="row justify-content-center">
     <div class="col-xl-10">
         <div class="card card-detalle shadow-sm form-mant">
             <div class="card-header">
-                <h4 class="mb-0"><i class="bi bi-pencil-square"></i> Editar producto</h4>
+                <h4 class="mb-0"><i class="bi bi-pencil-square"></i> @Textos["Editar"]</h4>
             </div>
             <div class="card-body">
                 <form asp-action="Edit" asp-antiforgery="true" enctype="multipart/form-data">
@@ -27,7 +27,7 @@
                                 <div class="col-md-5">
                                     <label asp-for="IdCategoriaProducto" class="form-label"></label>
                                     <select asp-for="IdCategoriaProducto" asp-items="ViewBag.ListCategorias" class="form-select">
-                                        <option value="">-- Seleccione una categoría --</option>
+                                        <option value="">@Textos["SeleccioneCategoria"]</option>
                                     </select>
                                     <span asp-validation-for="IdCategoriaProducto" class="text-danger small"></span>
                                 </div>
@@ -58,14 +58,14 @@
                                     <label asp-for="Stock" class="form-label"></label>
                                     <div class="input-group">
                                         <input asp-for="Stock" class="form-control" />
-                                        <span class="input-group-text">unid.</span>
+                                        <span class="input-group-text">@Textos["Unid"]</span>
                                     </div>
                                     <span asp-validation-for="Stock" class="text-danger small"></span>
                                 </div>
                                 <div class="col-12">
                                     <div class="form-check form-switch">
                                         <input asp-for="Estado" class="form-check-input" role="switch" />
-                                        <label asp-for="Estado" class="form-check-label">Activo</label>
+                                        <label asp-for="Estado" class="form-check-label">@Comun["Activo"]</label>
                                     </div>
                                 </div>
                             </div>
@@ -73,21 +73,21 @@
 
                         <!-- Imagen -->
                         <div class="col-lg-4">
-                            <label for="imageFile" class="form-label">Imagen</label>
-                            <img id="preview" class="img-preview mb-2" alt="Vista previa"
+                            <label for="imageFile" class="form-label">@Comun["Imagen"]</label>
+                            <img id="preview" class="img-preview mb-2" alt="@Comun["VistaPrevia"]"
                                  src="@(Model.Imagen != null && Model.Imagen.Length > 0 ? "data:image/jpeg;base64," + Convert.ToBase64String(Model.Imagen) : Url.Content("~/images/nophoto.png"))" />
                             <input type="file" id="imageFile" name="imageFile" class="form-control" accept="image/*" />
-                            <small class="text-muted">Si no selecciona otra imagen se conserva la actual.</small>
+                            <small class="text-muted">@Comun["ImagenConservar"]</small>
                         </div>
                     </div>
 
                     <hr />
                     <div class="d-flex justify-content-end gap-2">
                         <a asp-action="IndexAdmin" class="btn btn-secondary">
-                            <i class="bi bi-arrow-return-left"></i> Regresar
+                            <i class="bi bi-arrow-return-left"></i> @Comun["Regresar"]
                         </a>
                         <button type="submit" class="btn btn-primary">
-                            <i class="bi bi-check-lg"></i> Guardar cambios
+                            <i class="bi bi-check-lg"></i> @Comun["GuardarCambios"]
                         </button>
                     </div>
                 </form>

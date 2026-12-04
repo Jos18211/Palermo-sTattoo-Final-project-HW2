@@ -2,13 +2,13 @@
 @using X.PagedList;
 @using X.PagedList.Mvc.Core;
 @{
-    ViewData["Title"] = "Mantenimiento Artistas";
+    ViewData["Title"] = Textos["Mantenimiento"].Value;
 }
 
-<h1>Mantenimiento Artistas</h1>
+<h1>@Textos["Mantenimiento"]</h1>
 
 <p>
-    <a class="btn btn-primary" asp-action="Create">Crear</a>
+    <a class="btn btn-primary" asp-action="Create">@Comun["Crear"]</a>
 </p>
 <table class="table table-bordered table-hover">
     <thead>
@@ -41,25 +41,25 @@
                     @Html.DisplayFor(modelItem => item.Telefono)
                 </td>
                 <td>
-                    <div class="d-flex flex-wrap gap-1" role="group" aria-label="Acciones">
+                    <div class="d-flex flex-wrap gap-1" role="group" aria-label="@Comun["Acciones"]">
                         <a href="@Url.Action("Edit", new { id = item.IdArtista })" class="btn btn-secondary">
-                            <i class="bi bi-pencil-fill"></i> Editar
+                            <i class="bi bi-pencil-fill"></i> @Comun["Editar"]
                         </a>
                         <a href="@Url.Action("Details", new { id = item.IdArtista, origen = "admin" })" class="btn btn-info">
-                            <i class="bi bi-zoom-in"></i> Detalle
+                            <i class="bi bi-zoom-in"></i> @Comun["Detalle"]
                         </a>
                         @if (item.Estado)
                         {
                             <form asp-action="Delete" asp-route-id="@item.IdArtista" method="post" class="d-inline form-Inactivar">
                                 <button type="submit" class="btn btn-danger">
-                                    <i class="bi bi-trash-fill"></i> Inactivar
+                                    <i class="bi bi-trash-fill"></i> @Comun["Inactivar"]
                                 </button>
                             </form>
                         }
                         else
                         {
-                            <button type="button" class="btn btn-secondary" disabled title="Puede reactivarlo desde Editar">
-                                <i class="bi bi-slash-circle"></i> Inactivo
+                            <button type="button" class="btn btn-secondary" disabled title="@Comun["PuedeReactivar"]">
+                                <i class="bi bi-slash-circle"></i> @Comun["Inactivo"]
                             </button>
                         }
                     </div>
@@ -94,12 +94,12 @@
             form.addEventListener("submit", e => {
                 e.preventDefault();
                 Swal.fire({
-                    title: "¿Inactivar Artista?",
-                    text: "Dejará de mostrarse en el catálogo. Puede reactivarlo desde Editar.",
+                    title: @Json.Serialize(Textos["PreguntaInactivar"].Value),
+                    text: @Json.Serialize(Comun["AvisoInactivar"].Value),
                     icon: "warning",
                     showCancelButton: true,
-                    cancelButtonText: "Cancelar",
-                    confirmButtonText: "Sí, Inactivar"
+                    cancelButtonText: @Json.Serialize(Comun["Cancelar"].Value),
+                    confirmButtonText: @Json.Serialize(Comun["SiInactivar"].Value)
                     
 
                 }).then(r => { if (r.isConfirmed) form.submit(); });

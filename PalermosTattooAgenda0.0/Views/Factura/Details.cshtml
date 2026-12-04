@@ -1,53 +1,53 @@
 ﻿@model PalermoAgenda.Application.DTOs.FacturaDTO
 @{
-    ViewBag.Title = "Detalle Factura";
+    ViewBag.Title = Textos["TituloDetalle"].Value;
     var cli = Model.IdClienteNavigation;
     var art = Model.IdArtistaNavigation;
 }
 <div class="d-flex flex-wrap
             justify-content-between
             align-items-center">
-    <h1>Factura #@Model.IdFactura</h1>
+    <h1>@Textos["Factura"] #@Model.IdFactura</h1>
     <!-- En la BD el estado es Firme; al usuario se le muestra Facturado -->
     <span class="badge  fs-6 @(Model.Estado == "Proforma" ? "bg-warning text-dark" : "bg-success")">
-        @(Model.Estado == "Proforma" ? "Proforma" : "Facturado")
+        @(Model.Estado == "Proforma" ? Datos["Proforma"] : Textos["Facturado"])
     </span>
 </div>
 <p class="text-muted">
-    Fecha: @Model.FechaFactura.ToString("dd-MM-yyyy")
+    @Comun["Fecha"]: @Model.FechaFactura.ToString(Comun["FormatoFecha"])
 </p>
 <div class="row g-3">
     <div class="col-lg-4 d-flex flex-column gap-3">
         <div class="card card-detalle">
             <div class="card-header">
-                <i class="bi bi-person"></i> Cliente
+                <i class="bi bi-person"></i> @Comun["Cliente"]
             </div>
             <div class="card-body">
                 <div class="dato">
-                    <small>Nombre</small>@cli.Nombre
+                    <small>@Comun["Nombre"]</small>@cli.Nombre
                 </div>
                 <div class="dato">
-                    <small>Identificación</small>
+                    <small>@Textos["Identificacion"]</small>
                     @cli.Identificacion
                 </div>
             </div>
         </div>
         <div class="card card-detalle">
             <div class="card-header">
-                <i class="bi bi-brush"></i> Artista
+                <i class="bi bi-brush"></i> @Comun["Artista"]
             </div>
             <div class="card-body">
                 <div class="dato">
-                    <small>Nombre</small>@art.Nombre
+                    <small>@Comun["Nombre"]</small>@art.Nombre
                 </div>
                 <div class="dato">
-                    <small>Teléfono</small>@art.Telefono
+                    <small>@Comun["Telefono"]</small>@art.Telefono
                 </div>
                 <div class="dato">
-                    <small>Dirección</small>@art.Direccion
+                    <small>@Comun["Direccion"]</small>@art.Direccion
                 </div>
                 <div class="dato">
-                    <small>Correo</small>@art.Email
+                    <small>@Comun["Correo"]</small>@art.Email
                 </div>
             </div>
         </div>
@@ -55,16 +55,16 @@
     <div class="col-lg-8">
         <div class="card card-detalle">
             <div class="card-header">
-                <i class="bi bi-receipt"></i> Detalle
+                <i class="bi bi-receipt"></i> @Comun["Detalle"]
             </div>
             <div class="card-body p-0">
                 <table class="table mb-0">
                     <thead>
                         <tr>
-                            <th>Producto / Servicio</th>
-                            <th class="text-end">Cantidad</th>
-                            <th class="text-end">Precio</th>
-                            <th class="text-end">Subtotal</th>
+                            <th>@Textos["ProductoServicio"]</th>
+                            <th class="text-end">@Comun["Cantidad"]</th>
+                            <th class="text-end">@Comun["Precio"]</th>
+                            <th class="text-end">@Comun["Subtotal"]</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -88,7 +88,7 @@
                     <tfoot>
                         <tr>
                             <td colspan="3" class="text-end">
-                                Subtotal
+                                @Comun["Subtotal"]
                             </td>
                             <td class="text-end">
                                 &#8353;@Model.Subtotal.ToString("N2")
@@ -96,7 +96,7 @@
                         </tr>
                         <tr>
                             <td colspan="3" class="text-end">
-                                IVA
+                                @Textos["IVA"]
                                 @Model.PorcentajeImpuesto.ToString("0.##")%
                             </td>
                             <td class="text-end">
@@ -104,7 +104,7 @@
                             </td>
                         </tr>
                         <tr class="fs-5 fw-bold">
-                            <td colspan="3" class="text-end">Total</td>
+                            <td colspan="3" class="text-end">@Comun["Total"]</td>
                             <td class="text-end text-primary">
                                 &#8353;@Model.Total.ToString("N2")
                             </td>
@@ -117,5 +117,5 @@
 </div>
 
 <a class="btn btn-secondary mt-3" asp-action="Index">
-    <i class="bi bi-arrow-left"></i> Regresar al listado
+    <i class="bi bi-arrow-left"></i> @Comun["RegresarListado"]
 </a>

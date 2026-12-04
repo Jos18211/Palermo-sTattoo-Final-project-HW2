@@ -1,6 +1,6 @@
 ﻿@model PalermoAgenda.Application.DTOs.CitaDTO
 @{
-    ViewData["Title"] = "Registrar reserva";
+    ViewData["Title"] = Textos["Registrar"].Value;
     var servicios = (IEnumerable<PalermoAgenda.Application.DTOs.ServicioDTO>)ViewBag.Servicios;
     var horarios = (IEnumerable<PalermoAgenda.Application.DTOs.HorarioDTO>)ViewBag.Horarios;
     var bloqueos = (IEnumerable<PalermoAgenda.Application.DTOs.BloqueoDTO>)ViewBag.Bloqueos;
@@ -11,7 +11,7 @@
         z-index: 1100;
     }
 </style>
-<h1>Registrar reserva</h1>
+<h1>@Textos["Registrar"]</h1>
 <hr />
 <div class="row g-4">
     <div class="col-lg-7">
@@ -26,7 +26,7 @@
             @* La sucursal es la del encargado: se muestra pero no se puede cambiar *@
             <input type="hidden" asp-for="IdArtista" />
             <div class="mb-3">
-                <label class="form-label">Artista</label>
+                <label class="form-label">@Comun["Artista"]</label>
                 <input class="form-control" value="@ViewBag.NombreSucursal" readonly />
             </div>
 
@@ -34,7 +34,7 @@
                 <label asp-for="IdCliente" class="form-label"></label>
                 @* Mismo autocompletado de cliente que en la factura *@
                 <input id="ClienteBuscar" type="text" autocomplete="off" class="form-control"
-                       placeholder="Escriba el nombre del cliente" value="@ViewBag.ClienteNombre" />
+                       placeholder="@Textos["EscribaCliente"]" value="@ViewBag.ClienteNombre" />
                 <input asp-for="IdCliente" type="hidden" />
                 <span asp-validation-for="IdCliente" class="text-danger"></span>
                 <!-- Datos del cliente seleccionado -->
@@ -45,7 +45,7 @@
             <div class="mb-3">
                 <label asp-for="IdServicio" class="form-label"></label>
                 <select asp-for="IdServicio" class="form-select">
-                    <option value="0" data-duracion="0" data-precio="0">-- Seleccione un servicio --</option>
+                    <option value="0" data-duracion="0" data-precio="0">@Comun["SeleccioneServicio"]</option>
                     @foreach (var s in servicios)
                     {
                         <option value="@s.IdServicio" data-duracion="@s.DuracionMinutos"
@@ -77,69 +77,69 @@
                 </div>
             </div>
 
-            <h5 class="mt-2">Preguntas previas</h5>
+            <h5 class="mt-2">@Textos["PreguntasPrevias"]</h5>
             <div class="mb-3">
-                <label asp-for="ZonaCuerpo" class="form-label">1. ¿En qué zona del cuerpo será el tatuaje?</label>
-                <input asp-for="ZonaCuerpo" class="form-control" placeholder="Ej: antebrazo derecho" />
+                <label asp-for="ZonaCuerpo" class="form-label">@Textos["PreguntaZona"]</label>
+                <input asp-for="ZonaCuerpo" class="form-control" placeholder="@Textos["EjemploZona"]" />
                 <span asp-validation-for="ZonaCuerpo" class="text-danger"></span>
             </div>
 
             <div class="mb-3">
-                <label class="form-label d-block">2. ¿Tiene alguna alergia?</label>
+                <label class="form-label d-block">@Textos["PreguntaAlergias"]</label>
                 <div class="form-check form-switch">
                     <input asp-for="TieneAlergias" class="form-check-input" />
-                    <label asp-for="TieneAlergias" class="form-check-label">Sí, tiene alergias</label>
+                    <label asp-for="TieneAlergias" class="form-check-label">@Textos["SiAlergias"]</label>
                 </div>
             </div>
             <div class="mb-3" id="grupoAlergias">
                 <label asp-for="DetalleAlergias" class="form-label"></label>
-                <input asp-for="DetalleAlergias" class="form-control" placeholder="Ej: látex, níquel" />
+                <input asp-for="DetalleAlergias" class="form-control" placeholder="@Textos["EjemploAlergias"]" />
                 <span asp-validation-for="DetalleAlergias" class="text-danger"></span>
             </div>
 
             <div class="mb-3">
-                <label asp-for="ReferenciaDiseno" class="form-label">3. ¿Tiene una referencia del diseño?</label>
+                <label asp-for="ReferenciaDiseno" class="form-label">@Textos["PreguntaReferencia"]</label>
                 <textarea asp-for="ReferenciaDiseno" class="form-control" rows="3"
-                          placeholder="Describa la idea o pegue el enlace de una imagen de referencia"></textarea>
+                          placeholder="@Textos["DescribaReferencia"]"></textarea>
                 <span asp-validation-for="ReferenciaDiseno" class="text-danger"></span>
             </div>
 
             <div class="mb-3">
-                <label class="form-label">Estado</label>
-                <div><span class="badge" style="background-color:#F0AD4E">Pendiente</span></div>
-                <div class="form-text">Al registrar la reserva se genera automáticamente su factura proforma.</div>
+                <label class="form-label">@Comun["Estado"]</label>
+                <div><span class="badge" style="background-color:#F0AD4E">@Datos["Pendiente"]</span></div>
+                <div class="form-text">@Textos["AvisoProforma"]</div>
             </div>
 
-            <button type="submit" class="btn btn-primary">Registrar reserva</button>
-            <a asp-action="Index" class="btn btn-secondary">Regresar</a>
+            <button type="submit" class="btn btn-primary">@Textos["Registrar"]</button>
+            <a asp-action="Index" class="btn btn-secondary">@Comun["Regresar"]</a>
         </form>
     </div>
 
     <div class="col-lg-5">
         <div class="card card-detalle mb-3">
-            <div class="card-header"><i class="bi bi-clock"></i> Horarios de atención</div>
+            <div class="card-header"><i class="bi bi-clock"></i> @Textos["HorariosAtencion"]</div>
             <div class="card-body">
                 @if (!horarios.Any())
                 {
-                    <p class="text-muted mb-0">El artista no tiene horarios registrados.</p>
+                    <p class="text-muted mb-0">@Textos["SinHorarios"]</p>
                 }
                 else
                 {
                     <ul class="list-unstyled mb-0">
                         @foreach (var h in horarios)
                         {
-                            <li>@h.Fecha.ToString("dd-MM-yyyy"): @h.HoraInicio.ToString("HH:mm") a @h.HoraFin.ToString("HH:mm")</li>
+                            <li>@h.Fecha.ToString(Comun["FormatoFecha"]): @h.HoraInicio.ToString("HH:mm") - @h.HoraFin.ToString("HH:mm")</li>
                         }
                     </ul>
                 }
             </div>
         </div>
         <div class="card card-detalle">
-            <div class="card-header"><i class="bi bi-slash-circle"></i> Bloqueos</div>
+            <div class="card-header"><i class="bi bi-slash-circle"></i> @Textos["Bloqueos"]</div>
             <div class="card-body">
                 @if (!bloqueos.Any())
                 {
-                    <p class="text-muted mb-0">Sin bloqueos próximos.</p>
+                    <p class="text-muted mb-0">@Textos["SinBloqueos"]</p>
                 }
                 else
                 {
@@ -147,8 +147,8 @@
                         @foreach (var b in bloqueos)
                         {
                             <li>
-                                @b.Fecha.ToString("dd-MM-yyyy"):
-                                @(b.TodoElDia ? "todo el día" : $"{b.HoraInicio:HH\\:mm} a {b.HoraFin:HH\\:mm}")
+                                @b.Fecha.ToString(Comun["FormatoFecha"]):
+                                @(b.TodoElDia ? Textos["TodoElDia"].Value : $"{b.HoraInicio:HH\\:mm} - {b.HoraFin:HH\\:mm}")
                                 @if (!string.IsNullOrEmpty(b.Motivo))
                                 {
                                     <span class="text-muted">(@b.Motivo)</span>
@@ -173,8 +173,8 @@
             const inicio = $('#HoraInicio').val();
 
             if (duracion > 0) {
-                $('#infoServicio').text('Duración: ' + duracion + ' min · Precio: ₡' +
-                    precio.toLocaleString('es-CR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+                $('#infoServicio').text(@Json.Serialize(Textos["Duracion"].Value) + ': ' + duracion + ' min · ' + @Json.Serialize(Comun["Precio"].Value) + ': ₡' +
+                    precio.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
             } else {
                 $('#infoServicio').text('');
             }
@@ -184,7 +184,7 @@
                 const total = parseInt(partes[0]) * 60 + parseInt(partes[1]) + duracion;
                 const hh = String(Math.floor(total / 60)).padStart(2, '0');
                 const mm = String(total % 60).padStart(2, '0');
-                $('#horaFinCalculada').val(total >= 24 * 60 ? 'Después de medianoche' : hh + ':' + mm);
+                $('#horaFinCalculada').val(total >= 24 * 60 ? @Json.Serialize(Textos["DespuesMedianoche"].Value) : hh + ':' + mm);
             } else {
                 $('#horaFinCalculada').val('');
             }
@@ -213,7 +213,7 @@
                         }));
                     },
                     error: function (xhr, status, error) {
-                        Swal.fire({ title: "Error", text: "Error: " + error + ", No Error: " + xhr.status, icon: "error" });
+                        Swal.fire({ title: "Error", text: (@Json.Serialize(Comun["ErrorServidor"].Value)).replace("{0}", error).replace("{1}", xhr.status), icon: "error" });
                     },
                 });
             },
@@ -237,11 +237,11 @@
         /**************************/
         function onFailure(response) {
             // Errores de validación o de reglas de negocio: se quedan los datos en el formulario
-            Swal.fire({ title: "Reserva", text: response.responseText, icon: "error" });
+            Swal.fire({ title: @Json.Serialize(Textos["Reserva"].Value), text: response.responseText, icon: "error" });
         }
         function onSuccess(response) {
             // Se espera a que el usuario vea la notificación antes de volver al historial
-            Swal.fire({ title: "Registrar reserva", text: response.mensaje, icon: "success" })
+            Swal.fire({ title: @Json.Serialize(Textos["Registrar"].Value), text: response.mensaje, icon: "success" })
                 .then(function () {
                     window.location.href = '@Url.Action("Index", "Cita")';
                 });

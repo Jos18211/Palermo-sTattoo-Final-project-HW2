@@ -3,8 +3,8 @@
 <h1>@ViewBag.Titulo</h1>
 
 <p class="d-flex gap-2">
-    <a class="btn btn-primary" asp-action="Create"><i class="bi bi-plus-lg"></i> Nuevo Usuario</a>
-    <a class="btn btn-secondary" asp-action="Enviar"><i class="bi bi-send"></i> Enviar</a>
+    <a class="btn btn-primary" asp-action="Create"><i class="bi bi-plus-lg"></i> @Textos["Nuevo"]</a>
+    <a class="btn btn-secondary" asp-action="Enviar"><i class="bi bi-send"></i> @Textos["Enviar"]</a>
 </p>
 
 
@@ -33,13 +33,13 @@
                 <td>
                     <div class="btn-group btn-group-sm">
                         <a class="btn btn-secondary" asp-action="Edit"
-                           asp-route-id="@item.IdArtista">Editar</a>
+                           asp-route-id="@item.IdArtista">@Comun["Editar"]</a>
                         <a href="@Url.Action("Details", new { id = item.IdUsuario })" class="btn btn-info">
-                            <i class="bi bi-zoom-in"></i> Detalle
+                            <i class="bi bi-zoom-in"></i> @Comun["Detalle"]
                         </a>
 
                         <a class="btn btn-danger" asp-action="Delete"
-                           asp-route-id="@item.IdArtista">Eliminar</a>
+                           asp-route-id="@item.IdArtista">@Comun["Eliminar"]</a>
                     </div>
                 </td>
             </tr>

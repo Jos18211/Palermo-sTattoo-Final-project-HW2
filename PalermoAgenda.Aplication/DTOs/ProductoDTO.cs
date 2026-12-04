@@ -34,6 +34,7 @@ namespace PalermoAgenda.Application.DTOs
         [Range(1,99999999, ErrorMessage = "{0} debe ser mayor a cero")]
         public decimal Precio { get; set; }
 
+        [Display(Name = "Marca")]
         [Required(ErrorMessage = "{0} es requerido")]
         [StringLength(50)]
         public string Marca { get; set; } = null!;

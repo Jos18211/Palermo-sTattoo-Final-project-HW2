@@ -2,7 +2,7 @@
 @using PalermoAgenda.Application.DTOs
 @model PalermoAgenda.Application.DTOs.FacturaDTO
 @{
-    ViewData["Title"] = "Factura";
+    ViewData["Title"] = Textos["Factura"].Value;
     // true cuando se está facturando una proforma (acción Facturar)
     bool esProforma = ViewBag.Proforma == true;
 }
@@ -27,11 +27,11 @@
             <div class="col">
                 @if (esProforma)
                 {
-                    <span class="badge bg-warning text-dark fs-6">Facturar proforma #@Model.IdFactura</span>
+                    <span class="badge bg-warning text-dark fs-6">@Textos["FacturarProforma"] #@Model.IdFactura</span>
                 }
                 else
                 {
-                    <button class="btn btn-info" style="margin-left: 1em" type="button" onclick="onClearForm()">Nueva Factura</button>
+                    <button class="btn btn-info" style="margin-left: 1em" type="button" onclick="onClearForm()">@Textos["Nueva"]</button>
                 }
             </div>
         </div>
@@ -47,7 +47,7 @@
                         </div>
                         <div class="form-group">
                             <label asp-for="FechaFactura" class="control-label fw-normal"></label>
-                            <input asp-for="FechaFactura" type="text" class="form-control form-control-sm" value="@DateTime.Today.ToString("dd-MM-yyyy")" readonly />
+                            <input asp-for="FechaFactura" type="text" class="form-control form-control-sm" value="@DateTime.Today.ToString(Comun["FormatoFecha"])" readonly />
                             <span asp-validation-for="FechaFactura" class="text-danger"></span>
                         </div>
                         <div class="form-group">
@@ -59,7 +59,7 @@
                             }
                             else
                             {
-                                <input id="ClienteBuscar" type="text" autocomplete="off" class="form-control form-control-sm" placeholder="Nombre del cliente" />
+                                <input id="ClienteBuscar" type="text" autocomplete="off" class="form-control form-control-sm" placeholder="@Textos["NombreCliente"]" />
                             }
                             <input asp-for="IdCliente" type="hidden" />
                             <span asp-validation-for="IdCliente" class="text-danger"></span>
@@ -68,15 +68,15 @@
                             <small id="ClienteEmail" class="d-block text-muted">@(esProforma ? Model.IdClienteNavigation.Email : "")</small>
                         </div>
                         <div class="form-group">
-                            <label class="control-label">Artista</label>
+                            <label class="control-label">@Comun["Artista"]</label>
                             <input class="form-control form-control-sm" value="@ViewBag.NombreSucursal" readonly />
                             <input asp-for="IdArtista" type="hidden" />
                         </div>
                         <div class="form-group">
-                            <label class="control-label">Encargado</label>
+                            <label class="control-label">@Textos["Encargado"]</label>
                             <input class="form-control form-control-sm" value="@ViewBag.NombreEncargado" readonly />
                         </div>
-                        <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#myModal" onclick="">Agregar Producto / Servicio</button>
+                        <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#myModal" onclick="">@Textos["AgregarProductoServicio"]</button>
                     </div>
                     <div class="col-md-10">
                         <!-- Detail View -->
@@ -90,14 +90,14 @@
         </div>
         <div class="card-footer ">
             <div class="col float-end">
-                <input type="submit" value="Guardar Factura" class="btn btn-primary" />
+                <input type="submit" value="@Textos["Guardar"]" class="btn btn-primary" />
             </div>
         </div>
     </div>
     <br />
 </form>
 <div>
-    <a asp-action="Index">Regresar al listado</a>
+    <a asp-action="Index">@Comun["RegresarListado"]</a>
 </div>
 
 <!-------------------------------------- Modal ----------------------------->
@@ -105,8 +105,8 @@
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h1 class="modal-title fs-5" id="exampleModalLabel">Productos / Servicios</h1>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <h1 class="modal-title fs-5" id="exampleModalLabel">@Textos["ProductosServicios"]</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Comun["Cerrar"]"></button>
             </div>
             <div class="modal-body">
                 <!-- Etiqueta mostrar donde se inyecta el partialview-->
@@ -114,7 +114,7 @@
                 @await Html.PartialAsync("_AddProducto", new PalermosTattooAgenda0.Web.ViewModels.ViewModelInput())
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Comun["Cerrar"]</button>
             </div>
         </div>
     </div>
@@ -152,7 +152,7 @@
                         // xhr.requestText
                         // debugger;
                         console.log(error)
-                        Swal.fire({ title: "Error", text: "Error: " + error + ", No Error: " + xhr.status, icon: "error" });
+                        Swal.fire({ title: "Error", text: (@Json.Serialize(Comun["ErrorServidor"].Value)).replace("{0}", error).replace("{1}", xhr.status), icon: "error" });
                     },
                 });
             },
@@ -161,9 +161,9 @@
                 console.log(ui.item)
                 $("#IdProductoModal").val(ui.item.data.idProducto);
                 $("#ProductoBuscar").val(ui.item.data.nombre)
-                $("#ProductoSelect").html("Producto: " + ui.item.data.nombre)
-                $("#PrecioSelect").html("Precio: ₡" + ui.item.data.precio)
-                $("#CantidadSelect").html("Cantidad stock: " + ui.item.data.stock)
+                $("#ProductoSelect").html(@Json.Serialize(Textos["Producto"].Value) + ": " + ui.item.data.nombre)
+                $("#PrecioSelect").html(@Json.Serialize(Comun["Precio"].Value) + ": ₡" + ui.item.data.precio)
+                $("#CantidadSelect").html(@Json.Serialize(Textos["CantidadStock"].Value) + ": " + ui.item.data.stock)
                 $("#Precio").val(ui.item.data.precio)
                 $("#CantidadModal").focus();
                 $("#ImgProducto").attr("src", "data:image/jpeg;charset=utf-8;base64," + ui.item.data.imagen);
@@ -191,7 +191,7 @@
                     },
                     error: function (xhr, status, error) {
                         console.log(error)
-                        Swal.fire({ title: "Error", text: "Error: " + error + ", No Error: " + xhr.status, icon: "error" });
+                        Swal.fire({ title: "Error", text: (@Json.Serialize(Comun["ErrorServidor"].Value)).replace("{0}", error).replace("{1}", xhr.status), icon: "error" });
                     },
                 });
             },
@@ -226,32 +226,32 @@
             let cantidadEnInventarioModal = document.getElementById("CantidadEnInventarioModal").value;
             if ($.isNumeric(idProductoModal) == false) {
                 Swal.fire({
-                    title: "¡Error!",
-                    text: "¡Ingrese el código del producto!",
+                    title: @Json.Serialize(Comun["Error"].Value),
+                    text: @Json.Serialize(Textos["IngreseProducto"].Value),
                     icon: "error"
                 });
                 return;
             }
             if ($.isNumeric(cantidadModal) == false) {
                 Swal.fire({
-                    title: "¡Error!",
-                    text: "¡Ingrese la cantidad del producto!",
+                    title: @Json.Serialize(Comun["Error"].Value),
+                    text: @Json.Serialize(Textos["IngreseCantidad"].Value),
                     icon: "error"
                 });
                 return;
             }
             if (parseInt(cantidadModal) <= 0) {
                 Swal.fire({
-                    title: "¡Error!",
-                    text: "¡La cantidad debe ser mayor a cero!",
+                    title: @Json.Serialize(Comun["Error"].Value),
+                    text: @Json.Serialize(Textos["CantidadMayorCero"].Value),
                     icon: "error"
                 });
                 return;
             }
             if (parseInt(cantidadModal) > parseInt(cantidadEnInventarioModal)) {
                 Swal.fire({
-                    title: "¡Error!",
-                    text: "¡Inventario insuficiente!",
+                    title: @Json.Serialize(Comun["Error"].Value),
+                    text: @Json.Serialize(Textos["InventarioInsuficiente"].Value),
                     icon: "error"
                 });
                 return;
@@ -319,23 +319,23 @@
         /**************************/
         function selectServicio() {
             let precio = $("#IdServicioModal option:selected").data("precio");
-            $("#PrecioServicioSelect").html(precio ? "Tarifa: ₡" + precio : "Tarifa: -");
+            $("#PrecioServicioSelect").html(@Json.Serialize(Textos["Tarifa"].Value) + (precio ? ": ₡" + precio : ": -"));
         }
         function addServicio() {
             let idServicio = $("#IdServicioModal").val();
             let cantidad = $("#CantidadServicioModal").val();
             if (idServicio == "") {
-                Swal.fire({ title: "¡Error!", text: "¡Seleccione un servicio!", icon: "error" });
+                Swal.fire({ title: @Json.Serialize(Comun["Error"].Value), text: @Json.Serialize(Textos["SeleccioneServicio"].Value), icon: "error" });
                 return;
             }
             if (!/^\d+$/.test(cantidad) || parseInt(cantidad) <= 0) {
-                Swal.fire({ title: "¡Error!", text: "¡La cantidad debe ser un número mayor a cero!", icon: "error" });
+                Swal.fire({ title: @Json.Serialize(Comun["Error"].Value), text: @Json.Serialize(Textos["CantidadNumeroMayorCero"].Value), icon: "error" });
                 return;
             }
             actualizarDetalle('@Url.Action("AddServicio", "Factura")' + "?id=" + idServicio + "&cantidad=" + cantidad);
             $("#IdServicioModal").val("");
             $("#CantidadServicioModal").val(1);
-            $("#PrecioServicioSelect").html("Tarifa: -");
+            $("#PrecioServicioSelect").html(@Json.Serialize(Textos["Tarifa"].Value) + ": -");
         }
         function deleteServicio(id) {
             actualizarDetalle('@Url.Action("DeleteServicio", "Factura")' + "?idServicio=" + id);
@@ -348,7 +348,7 @@
             // Solo se aceptan números enteros
             if (!/^\d+$/.test(cantidad)) {
                 input.value = anterior;
-                Swal.fire({ title: "¡Error!", text: "¡La cantidad debe ser un número entero!", icon: "error" });
+                Swal.fire({ title: @Json.Serialize(Comun["Error"].Value), text: @Json.Serialize(Textos["CantidadEntera"].Value), icon: "error" });
                 return;
             }
             let url = '@Url.Action("CambiarCantidad", "Factura")' + "?cantidad=" + cantidad;
@@ -378,7 +378,7 @@
         function onFailure(response) {
             console.log("onFailure")
             Swal.fire({
-                title: "¡Error!",
+                title: @Json.Serialize(Comun["Error"].Value),
                 text: response.responseText,
                 icon: "error"
             });
@@ -391,7 +391,7 @@
             // Se espera a que el usuario vea la notificación antes de continuar
             Swal.fire({
                 icon: "success",
-                title: "Factura registrada",
+                title: @Json.Serialize(Textos["Registrada"].Value),
                 showConfirmButton: true,
                 timer: 15000
             }).then(function () {

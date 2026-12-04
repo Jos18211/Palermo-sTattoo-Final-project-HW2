@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNetCore.Localization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.DataAnnotations;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 using PalermoAgenda.Application.Config;
 using PalermoAgenda.Application.Profiles;
 using PalermoAgenda.Application.Services.Implementations;
@@ -9,6 +11,7 @@ using PalermoAgenda.Infraestructure.Data;
 using PalermoAgenda.Infraestructure.Repository.Implementations;
 using PalermoAgenda.Infraestructure.Repository.Interfaces;
 using PalermosTattooAgenda0.Web.Middleware;
+using PalermosTattooAgenda0.Web.Resources;
 using PalermosTattooAgenda0.Web.Services;
 using PalermosTattooAgenda0.Web.Validations;
 using Serilog;
@@ -21,8 +24,15 @@ using Hangfire;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-// Mensajes de validación en español (atributos sin mensaje, requerido implícito y conversión de datos)
-builder.Services.AddControllersWithViews(options => MensajesValidacionEspanolProvider.Configurar(options));
+// Mensajes de validación (atributos sin mensaje, requerido implícito y conversión de datos)
+// Internacionalización: los textos se leen de los archivos .resx (carpeta Resources)
+builder.Services.AddLocalization();
+builder.Services.AddControllersWithViews()
+    // Etiquetas [Display] y mensajes de validación de los DTO según el idioma activo
+    .AddDataAnnotationsLocalization(options =>
+        options.DataAnnotationLocalizerProvider = (tipo, factory) => factory.Create(typeof(TextosValidacion)));
+builder.Services.AddOptions<MvcOptions>()
+    .Configure<IStringLocalizer<TextosValidacion>>((options, textos) => MensajesValidacionEspanolProvider.Configurar(options, textos));
 // Validación en el navegador del atributo CustomDateValidation
 builder.Services.AddSingleton<IValidationAttributeAdapterProvider, CustomValidationAttributeAdapterProvider>();
 //***********************
@@ -140,11 +150,16 @@ app.UseStaticFiles();
 var cultura = new CultureInfo("es-CR");
 cultura.NumberFormat.NumberDecimalSeparator = ".";
 cultura.NumberFormat.NumberGroupSeparator = ",";
+var culturas = new[] { cultura, new CultureInfo("en-US") };
 app.UseRequestLocalization(new RequestLocalizationOptions
 {
     DefaultRequestCulture = new RequestCulture(cultura),
-    SupportedCultures = new[] { cultura },
-    SupportedUICultures = new[] { cultura }
+    // Formatos de fecha y número
+    SupportedCultures = culturas,
+    // Archivos .resx que se usan
+    SupportedUICultures = culturas,
+    // El idioma depende solo de la cookie; sin cookie se usa español
+    RequestCultureProviders = new List<IRequestCultureProvider> { new CookieRequestCultureProvider() }
 });
 
 app.UseRouting();

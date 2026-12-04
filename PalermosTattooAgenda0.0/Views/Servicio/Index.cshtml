@@ -1,22 +1,22 @@
 ﻿@model IEnumerable<PalermoAgenda.Application.DTOs.ServicioDTO>
 @{
-    ViewData["Title"] = "Servicios";
+    ViewData["Title"] = Textos["Servicios"].Value;
 }
 
-<h1>Catálogo de servicios</h1>
+<h1>@Textos["Catalogo"]</h1>
 
 <!-- Filtro por categoría (del lab, pero horizontal) -->
 <div class="d-flex flex-wrap gap-2 mb-4">
     <button type="button" class="btn btn-outline-primary btn-estilo active"
             onclick="buscarxEstilo('', this)">
-        Todos
+        @Comun["Todos"]
     </button>
     @foreach (var estilo in (List<string>)ViewBag.Estilos)
     {
 
         <button type="button" class="btn btn-outline-primary btn-estilo"
                 onclick="buscarxEstilo('@estilo', this)">
-            @estilo
+            @Datos[estilo]
         </button>
     }
 </div>

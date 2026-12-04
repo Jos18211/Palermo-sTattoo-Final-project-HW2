@@ -1,8 +1,10 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using PalermoAgenda.Application.DTOs;
 using PalermoAgenda.Application.Services.Interfaces;
 using PalermosTattooAgenda0.Web.Util;
+using PalermosTattooAgenda0.Web.Resources;
 
 namespace PalermosTattooAgenda0.Web.Controllers
 {
@@ -12,14 +14,17 @@ namespace PalermosTattooAgenda0.Web.Controllers
         private readonly IServiceHorario _serviceHorario;
         private readonly IServiceBloqueo _serviceBloqueo;
         private readonly IServiceArtista _serviceArtista;
+        private readonly IStringLocalizer<TextosHorario> _textos;
 
         public HorarioController(IServiceHorario serviceHorario,
                                  IServiceBloqueo serviceBloqueo,
-                                 IServiceArtista serviceArtista)
+                                 IServiceArtista serviceArtista,
+            IStringLocalizer<TextosHorario> textos)
         {
             _serviceHorario = serviceHorario;
             _serviceBloqueo = serviceBloqueo;
             _serviceArtista = serviceArtista;
+            _textos = textos;
         }
 
         private async Task CargarSucursales(int? seleccionada)
@@ -93,13 +98,13 @@ namespace PalermosTattooAgenda0.Web.Controllers
                 string errors = string.Join("; ", ModelState.Values
                                    .SelectMany(x => x.Errors)
                                    .Select(x => x.ErrorMessage));
-                ViewBag.NotificationMessage = SweetAlertHelper.Mensaje("Horario", errors, SweetAlertMessageType.error);
+                ViewBag.NotificationMessage = SweetAlertHelper.Mensaje(_textos["Horario"].Value, errors, SweetAlertMessageType.error);
                 await CargarSucursales(dto.IdArtista);
                 return View(dto);
             }
 
             await _serviceHorario.AddAsync(dto);
-            TempData["Mensaje"] = SweetAlertHelper.Mensaje("Crear Horario", "Horario registrado", SweetAlertMessageType.success);
+            TempData["Mensaje"] = SweetAlertHelper.Mensaje(_textos["CrearHorario"].Value, _textos["HorarioRegistrado"].Value, SweetAlertMessageType.success);
             return RedirectToAction(nameof(Index), new { idArtista = dto.IdArtista });
         }
 
@@ -131,13 +136,13 @@ namespace PalermosTattooAgenda0.Web.Controllers
                 string errors = string.Join("; ", ModelState.Values
                                    .SelectMany(x => x.Errors)
                                    .Select(x => x.ErrorMessage));
-                ViewBag.NotificationMessage = SweetAlertHelper.Mensaje("Bloqueo", errors, SweetAlertMessageType.error);
+                ViewBag.NotificationMessage = SweetAlertHelper.Mensaje(_textos["Bloqueo"].Value, errors, SweetAlertMessageType.error);
                 await CargarSucursales(dto.IdArtista);
                 return View(dto);
             }
 
             await _serviceBloqueo.AddAsync(dto);
-            TempData["Mensaje"] = SweetAlertHelper.Mensaje("Crear Bloqueo", "Bloqueo registrado", SweetAlertMessageType.success);
+            TempData["Mensaje"] = SweetAlertHelper.Mensaje(_textos["CrearBloqueo"].Value, _textos["BloqueoRegistrado"].Value, SweetAlertMessageType.success);
             return RedirectToAction(nameof(Index), new { idArtista = dto.IdArtista });
         }
     }

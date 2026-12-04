@@ -1,19 +1,19 @@
 @model PalermoAgenda.Application.DTOs.BloqueoDTO
 @{
-    ViewData["Title"] = "Detalle de bloqueo";
+    ViewData["Title"] = Textos["DetalleBloqueo"].Value;
 }
 
-<h1>Detalle de bloqueo</h1>
+<h1>@Textos["DetalleBloqueo"]</h1>
 <hr />
 <dl class="row">
     <dt class="col-sm-3">@Html.DisplayNameFor(m => m.NombreSucursal)</dt>
     <dd class="col-sm-9">@Model.NombreSucursal</dd>
 
     <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Fecha)</dt>
-    <dd class="col-sm-9">@Model.Fecha.ToString("dddd dd/MM/yyyy")</dd>
+    <dd class="col-sm-9">@Model.Fecha.ToString(Comun["FormatoFechaLarga"])</dd>
 
     <dt class="col-sm-3">@Html.DisplayNameFor(m => m.TodoElDia)</dt>
-    <dd class="col-sm-9">@(Model.TodoElDia ? "Sí" : "No")</dd>
+    <dd class="col-sm-9">@(Model.TodoElDia ? Comun["Si"] : Comun["No"])</dd>
 
     @if (!Model.TodoElDia)
     {
@@ -28,4 +28,4 @@
     <dd class="col-sm-9">@Model.Motivo</dd>
 </dl>
 
-<a asp-action="Index" asp-route-idArtista="@Model.IdArtista" class="btn btn-secondary">Regresar</a>
+<a asp-action="Index" asp-route-idArtista="@Model.IdArtista" class="btn btn-secondary">@Comun["Regresar"]</a>

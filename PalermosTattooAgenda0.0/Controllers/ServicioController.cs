@@ -1,10 +1,11 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using PalermoAgenda.Application.DTOs;
 using PalermoAgenda.Application.Services.Implementations;
 using PalermoAgenda.Application.Services.Interfaces;
 using X.PagedList.Extensions;
-
+using PalermosTattooAgenda0.Web.Resources;
 
 namespace PalermosTattooAgenda0.Web.Controllers
 {
@@ -12,10 +13,15 @@ namespace PalermosTattooAgenda0.Web.Controllers
     {
         private readonly IServiceServicio _serviceServicio;
         private readonly IWebHostEnvironment _env;
-        public ServicioController(IServiceServicio serviceServicio, IWebHostEnvironment env)
+        private readonly IStringLocalizer<TextosServicio> _textos;
+        private readonly IStringLocalizer<TextosDatos> _datos;
+        public ServicioController(IServiceServicio serviceServicio, IWebHostEnvironment env,
+            IStringLocalizer<TextosServicio> textos, IStringLocalizer<TextosDatos> datos)
         {
             _serviceServicio = serviceServicio;
             _env = env;
+            _textos = textos;
+            _datos = datos;
         }
 
         // GET: Servicio
@@ -38,17 +44,21 @@ namespace PalermosTattooAgenda0.Web.Controllers
                 .FindByIdAsync(id.Value);
             if (@object == null)
             {
-                throw new Exception("Servicio no existente");
+                throw new Exception(_textos["NoExiste"].Value);
             }
             return View(@object);
         }
+        // Se guarda el valor en español; solo se traduce el texto que se muestra
+        private List<SelectListItem> ListaTraducida(string[] valores, string? seleccionado)
+            => valores.Select(v => new SelectListItem(_datos[v].Value, v, v == seleccionado)).ToList();
+
         private void CargarListas(string? estilo = null, string? complejidad = null)
         {
             var estilos = new[] { "Blackwork", "Fine line", "Realismo a color",
                           "Tradicional", "Personalizado", "Retoque" };
             var complejidades = new[] { "Baja", "Media", "Alta" };
-            ViewBag.ListEstilos = new SelectList(estilos, estilo);
-            ViewBag.ListComplejidad = new SelectList(complejidades, complejidad);
+            ViewBag.ListEstilos = ListaTraducida(estilos, estilo);
+            ViewBag.ListComplejidad = ListaTraducida(complejidades, complejidad);
         }
 
 
@@ -106,7 +116,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
                 string errors = string.Join("; ", ModelState.Values
                                    .SelectMany(x => x.Errors)
                                    .Select(x => x.ErrorMessage));
-                ViewBag.NotificationMessage = Util.SweetAlertHelper.Mensaje("Servicio", errors, Util.SweetAlertMessageType.error);
+                ViewBag.NotificationMessage = Util.SweetAlertHelper.Mensaje(_textos["Titulo"].Value, errors, Util.SweetAlertMessageType.error);
                 // Response errores
 
                 CargarListas(dto.Estilo, dto.Complejidad);
@@ -118,8 +128,8 @@ namespace PalermosTattooAgenda0.Web.Controllers
             //    "Crear Libro",
             //    "Libro creado", Util.SweetAlertMessageType.success);
             TempData["Mensaje"] = Util.SweetAlertHelper.Mensaje(
-                "Crear Servicio",
-                "Servicio creado", Util.SweetAlertMessageType.success);
+                _textos["Crear"].Value,
+                _textos["Creado"].Value, Util.SweetAlertMessageType.success);
             return RedirectToAction("IndexAdmin");
         }
         // GET: LibroController/Edit/5
@@ -173,7 +183,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
                 string errors = string.Join("; ", ModelState.Values
                                    .SelectMany(x => x.Errors)
                                    .Select(x => x.ErrorMessage));
-                ViewBag.NotificationMessage = Util.SweetAlertHelper.Mensaje("Servicio", errors, Util.SweetAlertMessageType.error);
+                ViewBag.NotificationMessage = Util.SweetAlertHelper.Mensaje(_textos["Titulo"].Value, errors, Util.SweetAlertMessageType.error);
 
                CargarListas(dto.Estilo, dto.Complejidad);
 
@@ -184,8 +194,8 @@ namespace PalermosTattooAgenda0.Web.Controllers
             {
                 await _serviceServicio.UpdateAsync(id, dto);
                 TempData["Mensaje"] = Util.SweetAlertHelper.Mensaje(
-                "Editar Servicio",
-                "Servicio actualizado", Util.SweetAlertMessageType.success);
+                _textos["Editar"].Value,
+                _textos["Actualizado"].Value, Util.SweetAlertMessageType.success);
                 return RedirectToAction("IndexAdmin");
             }
         }
@@ -197,8 +207,8 @@ namespace PalermosTattooAgenda0.Web.Controllers
         {
             await _serviceServicio.DeleteAsync(id);
             TempData["Mensaje"] = Util.SweetAlertHelper.Mensaje(
-                "Eliminar Servicio",
-                "Servicio desactivado", Util.SweetAlertMessageType.success);
+                _textos["Inactivar"].Value,
+                _textos["Desactivado"].Value, Util.SweetAlertMessageType.success);
             return RedirectToAction("IndexAdmin");
         }
         public async Task<IActionResult> GetServicioByName(string filtro)

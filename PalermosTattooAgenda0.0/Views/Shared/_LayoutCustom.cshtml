@@ -1,5 +1,6 @@
-﻿<!DOCTYPE html>
-<html>
+﻿@inject IStringLocalizer<TextosMenu> Menu
+<!DOCTYPE html>
+<html lang="@CultureInfo.CurrentUICulture.TwoLetterISOLanguageName">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -21,34 +22,34 @@
                     <ul class="nav nav-pills flex-column mb-sm-auto mb-0 align-items-center align-items-sm-start" id="menu">
                         <li>
                             <a href="#submenuMantenimiento" data-bs-toggle="collapse" class="nav-link text-white px-0 align-middle">
-                                <i class="fs-4 bi-wrench"></i> <span class="ms-1 d-none d-sm-inline">Mantenimientos</span>
+                                <i class="fs-4 bi-wrench"></i> <span class="ms-1 d-none d-sm-inline">@Menu["Mantenimientos"]</span>
                             </a>
                             <ul class="collapse show nav flex-column ms-1" id="submenuMantenimiento" data-bs-parent="#menu">
                                 <li>
-                                    <a asp-controller="Artista" asp-action="Index" class="nav-link px-0"><span class="d-none d-sm-inline"></span>  Artistas </a>
+                                    <a asp-controller="Artista" asp-action="Index" class="nav-link px-0"><span class="d-none d-sm-inline"></span>  @Menu["Artistas"] </a>
                                 </li>
                                 <li>
-                                    <a asp-controller="Servicio" asp-action="Index" class="nav-link px-0"><span class="d-none d-sm-inline"></span> Servicios </a>
+                                    <a asp-controller="Servicio" asp-action="Index" class="nav-link px-0"><span class="d-none d-sm-inline"></span> @Menu["Servicios"] </a>
                                 </li>
                             </ul>
                         </li>
                         <li>
                             <a href="#submenuProcesos" data-bs-toggle="collapse" class="nav-link text-white px-0 align-middle">
-                                <i class="fs-4 fs-4 bi-gear-fill"></i> <span class="ms-1 d-none d-sm-inline">Proceso</span>
+                                <i class="fs-4 fs-4 bi-gear-fill"></i> <span class="ms-1 d-none d-sm-inline">@Menu["Proceso"]</span>
                             </a>
                             <ul class="collapse show nav flex-column ms-1" id="submenuProcesos" data-bs-parent="#menu">
                                 <li class="w-100">
-                                    <a asp-controller="Cita" asp-action="Index" class="nav-link px-0"><span class="d-none d-sm-inline"></span> Citas </a>
+                                    <a asp-controller="Cita" asp-action="Index" class="nav-link px-0"><span class="d-none d-sm-inline"></span> @Menu["Reservas"] </a>
                                 </li>
                             </ul>
                         </li>
                         <li>
                             <a href="#submenuSeguridad" data-bs-toggle="collapse" class="nav-link text-white px-0 align-middle">
-                                <i class="fs-4 fs-4 bi-people"></i> <span class="ms-1 d-none d-sm-inline">Seguridad</span>
+                                <i class="fs-4 fs-4 bi-people"></i> <span class="ms-1 d-none d-sm-inline">@Menu["Seguridad"]</span>
                             </a>
                             <ul class="collapse show nav flex-column ms-1" id="submenuSeguridad" data-bs-parent="#menu">
                                 <li class="w-100">
-                                    <a href="@Url.Action("Index", "Usuario")" class="nav-link px-0"> <span class="d-none d-sm-inline"></span>Usuario </a>
+                                    <a href="@Url.Action("Index", "Usuario")" class="nav-link px-0"> <span class="d-none d-sm-inline"></span>@Menu["Usuarios"] </a>
                                 </li>
                             </ul>
                         </li>
@@ -57,10 +58,10 @@
                     <div class="dropdown pb-4">
                         <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" id="dropdownUser1" data-bs-toggle="dropdown" aria-expanded="false">
                             <img class="rounded-circle mx-2 mt-1" src="~/images/profile.png" alt=@User.Identity!.Name width="32px" height="32px" />
-                            <span class="d-none d-sm-inline mx-1">Usuario</span>
+                            <span class="d-none d-sm-inline mx-1">@Menu["Usuarios"]</span>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-dark text-small shadow" aria-labelledby="dropdownUser1">
-                            <li><a class="dropdown-item">Salir</a></li>
+                            <li><a class="dropdown-item">@Menu["Salir"]</a></li>
                         </ul>
                     </div>
                 </div>

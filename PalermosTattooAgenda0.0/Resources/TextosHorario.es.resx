@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Titulo" xml:space="preserve">
+    <value>Horarios y bloqueos</value>
+  </data>
+  <data name="TituloPorArtista" xml:space="preserve">
+    <value>Horarios y bloqueos por artista</value>
+  </data>
+  <data name="NuevoHorario" xml:space="preserve">
+    <value>Nuevo horario</value>
+  </data>
+  <data name="NuevoBloqueo" xml:space="preserve">
+    <value>Nuevo bloqueo</value>
+  </data>
+  <data name="RegistrarHorario" xml:space="preserve">
+    <value>Registrar horario</value>
+  </data>
+  <data name="RegistrarBloqueo" xml:space="preserve">
+    <value>Registrar bloqueo</value>
+  </data>
+  <data name="DetalleHorario" xml:space="preserve">
+    <value>Detalle de horario</value>
+  </data>
+  <data name="DetalleBloqueo" xml:space="preserve">
+    <value>Detalle de bloqueo</value>
+  </data>
+  <data name="Duracion" xml:space="preserve">
+    <value>Duración</value>
+  </data>
+  <data name="HorasDuracion" xml:space="preserve">
+    <value>horas</value>
+  </data>
+  <data name="SeleccioneParaVer" xml:space="preserve">
+    <value>Seleccione un artista para ver sus horarios y bloqueos.</value>
+  </data>
+  <data name="Horarios" xml:space="preserve">
+    <value>Horarios</value>
+  </data>
+  <data name="Bloqueos" xml:space="preserve">
+    <value>Bloqueos</value>
+  </data>
+  <data name="SinHorarios" xml:space="preserve">
+    <value>El artista no tiene horarios registrados.</value>
+  </data>
+  <data name="SinBloqueos" xml:space="preserve">
+    <value>El artista no tiene bloqueos registrados.</value>
+  </data>
+  <data name="Horas" xml:space="preserve">
+    <value>Horas</value>
+  </data>
+  <data name="Motivo" xml:space="preserve">
+    <value>Motivo</value>
+  </data>
+  <data name="TodoElDia" xml:space="preserve">
+    <value>Todo el día</value>
+  </data>
+  <data name="Horario" xml:space="preserve">
+    <value>Horario</value>
+  </data>
+  <data name="Bloqueo" xml:space="preserve">
+    <value>Bloqueo</value>
+  </data>
+  <data name="CrearHorario" xml:space="preserve">
+    <value>Crear horario</value>
+  </data>
+  <data name="CrearBloqueo" xml:space="preserve">
+    <value>Crear bloqueo</value>
+  </data>
+  <data name="HorarioRegistrado" xml:space="preserve">
+    <value>Horario registrado</value>
+  </data>
+  <data name="BloqueoRegistrado" xml:space="preserve">
+    <value>Bloqueo registrado</value>
+  </data>
+</root>

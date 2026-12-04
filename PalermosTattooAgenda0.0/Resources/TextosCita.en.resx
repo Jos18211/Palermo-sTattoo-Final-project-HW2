@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Reservas" xml:space="preserve">
+    <value>Bookings</value>
+  </data>
+  <data name="Reserva" xml:space="preserve">
+    <value>Booking</value>
+  </data>
+  <data name="Registrar" xml:space="preserve">
+    <value>New booking</value>
+  </data>
+  <data name="TituloDetalle" xml:space="preserve">
+    <value>Booking details</value>
+  </data>
+  <data name="EscribaCliente" xml:space="preserve">
+    <value>Type the client name</value>
+  </data>
+  <data name="PreguntasPrevias" xml:space="preserve">
+    <value>Preliminary questions</value>
+  </data>
+  <data name="PreguntaZona" xml:space="preserve">
+    <value>1. Where on the body will the tattoo be?</value>
+  </data>
+  <data name="EjemploZona" xml:space="preserve">
+    <value>E.g. right forearm</value>
+  </data>
+  <data name="PreguntaAlergias" xml:space="preserve">
+    <value>2. Do you have any allergies?</value>
+  </data>
+  <data name="SiAlergias" xml:space="preserve">
+    <value>Yes, has allergies</value>
+  </data>
+  <data name="EjemploAlergias" xml:space="preserve">
+    <value>E.g. latex, nickel</value>
+  </data>
+  <data name="PreguntaReferencia" xml:space="preserve">
+    <value>3. Do you have a design reference?</value>
+  </data>
+  <data name="DescribaReferencia" xml:space="preserve">
+    <value>Describe the idea or paste the link to a reference image</value>
+  </data>
+  <data name="AvisoProforma" xml:space="preserve">
+    <value>Its proforma invoice is generated automatically when the booking is saved.</value>
+  </data>
+  <data name="HorariosAtencion" xml:space="preserve">
+    <value>Opening hours</value>
+  </data>
+  <data name="SinHorarios" xml:space="preserve">
+    <value>The artist has no schedules.</value>
+  </data>
+  <data name="Bloqueos" xml:space="preserve">
+    <value>Blocks</value>
+  </data>
+  <data name="SinBloqueos" xml:space="preserve">
+    <value>No upcoming blocks.</value>
+  </data>
+  <data name="TodoElDia" xml:space="preserve">
+    <value>all day</value>
+  </data>
+  <data name="Duracion" xml:space="preserve">
+    <value>Duration</value>
+  </data>
+  <data name="DespuesMedianoche" xml:space="preserve">
+    <value>After midnight</value>
+  </data>
+  <data name="CreadaEl" xml:space="preserve">
+    <value>Created on</value>
+  </data>
+  <data name="Cita" xml:space="preserve">
+    <value>Appointment</value>
+  </data>
+  <data name="Estilo" xml:space="preserve">
+    <value>Style</value>
+  </data>
+  <data name="SinReferencia" xml:space="preserve">
+    <value>No, it will be designed during the consultation</value>
+  </data>
+  <data name="TituloConfirmar" xml:space="preserve">
+    <value>Confirm booking</value>
+  </data>
+  <data name="EnlaceInvalido" xml:space="preserve">
+    <value>The link is not valid.</value>
+  </data>
+  <data name="ZonaCuerpo" xml:space="preserve">
+    <value>Body area</value>
+  </data>
+  <data name="Alergias" xml:space="preserve">
+    <value>Allergies</value>
+  </data>
+  <data name="Referencia" xml:space="preserve">
+    <value>Reference</value>
+  </data>
+  <data name="IVA" xml:space="preserve">
+    <value>VAT</value>
+  </data>
+  <data name="ConfirmarCita" xml:space="preserve">
+    <value>Confirm my appointment</value>
+  </data>
+  <data name="NoExiste" xml:space="preserve">
+    <value>Appointment not found</value>
+  </data>
+  <data name="ClienteNoExiste" xml:space="preserve">
+    <value>The client does not exist</value>
+  </data>
+  <data name="Registrada" xml:space="preserve">
+    <value>Booking #{0} saved. Its proforma invoice was generated.</value>
+  </data>
+  <data name="Confirmada" xml:space="preserve">
+    <value>Thank you! Your booking is confirmed.</value>
+  </data>
+</root>

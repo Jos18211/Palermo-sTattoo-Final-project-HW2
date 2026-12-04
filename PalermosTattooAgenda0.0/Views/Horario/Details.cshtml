@@ -1,20 +1,20 @@
 @model PalermoAgenda.Application.DTOs.HorarioDTO
 @{
-    ViewData["Title"] = "Detalle de horario";
+    ViewData["Title"] = Textos["DetalleHorario"].Value;
     string[] dias = { "", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo" };
 }
 
-<h1>Detalle de horario</h1>
+<h1>@Textos["DetalleHorario"]</h1>
 <hr />
 <dl class="row">
     <dt class="col-sm-3">@Html.DisplayNameFor(m => m.NombreSucursal)</dt>
     <dd class="col-sm-9">@Model.NombreSucursal</dd>
 
     <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Fecha)</dt>
-    <dd class="col-sm-9">@Model.Fecha.ToString("dd/MM/yyyy")</dd>
+    <dd class="col-sm-9">@Model.Fecha.ToString(Comun["FormatoFecha"])</dd>
 
     <dt class="col-sm-3">@Html.DisplayNameFor(m => m.DiaSemana)</dt>
-    <dd class="col-sm-9">@(Model.DiaSemana is >= 1 and <= 7 ? dias[Model.DiaSemana] : "")</dd>
+    <dd class="col-sm-9">@(Model.DiaSemana is >= 1 and <= 7 ? Datos[dias[Model.DiaSemana]] : "")</dd>
 
     <dt class="col-sm-3">@Html.DisplayNameFor(m => m.HoraInicio)</dt>
     <dd class="col-sm-9">@Model.HoraInicio.ToString("HH:mm")</dd>
@@ -22,8 +22,8 @@
     <dt class="col-sm-3">@Html.DisplayNameFor(m => m.HoraFin)</dt>
     <dd class="col-sm-9">@Model.HoraFin.ToString("HH:mm")</dd>
 
-    <dt class="col-sm-3">Duración</dt>
-    <dd class="col-sm-9">@((Model.HoraFin - Model.HoraInicio).TotalHours.ToString("0.#")) horas</dd>
+    <dt class="col-sm-3">@Textos["Duracion"]</dt>
+    <dd class="col-sm-9">@((Model.HoraFin - Model.HoraInicio).TotalHours.ToString("0.#")) @Textos["HorasDuracion"]</dd>
 </dl>
 
-<a asp-action="Index" asp-route-idArtista="@Model.IdArtista" class="btn btn-secondary">Regresar</a>
+<a asp-action="Index" asp-route-idArtista="@Model.IdArtista" class="btn btn-secondary">@Comun["Regresar"]</a>

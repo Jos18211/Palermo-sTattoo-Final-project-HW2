@@ -5,7 +5,7 @@
         <div class="form-group">
 
          
-            <input id="ProductoBuscar" type="text" autocomplete="off" class="form-control form-control-sm" placeholder="Nombre del producto" />
+            <input id="ProductoBuscar" type="text" autocomplete="off" class="form-control form-control-sm" placeholder="@Textos["NombreProducto"]" />
             <input type="hidden" id="IdProductoModal" />
             <span asp-validation-for="IdProducto" class="text-danger"></span>
             <!--Hidden field with stock-->
@@ -23,15 +23,15 @@
         </div>
         <br />
         <!--Call JavaScript addLibro -->
-        <button type="button" class="btn btn-success" onclick="addProducto()">Agregar producto</button>
+        <button type="button" class="btn btn-success" onclick="addProducto()">@Textos["AgregarProducto"]</button>
     </div>
     <div class="col-md-4 text-center">
         <img src="/Images/nophoto.png" class="img-responsive" style="height:80%;width:80%" id="ImgProducto">
     </div>
     <div class="col-md-4 text-left">
-        <p id="ProductoSelect" name="ProductoSelect" class="form-label fw-bold">Producto: -</p>
-        <p id="PrecioSelect" name="PrecioSelect" class="form-label fw-bold">Precio: -</p>
-        <p id="CantidadSelect" name="CantidadSelect" class="form-label fw-bold">Existencias: -</p>
+        <p id="ProductoSelect" name="ProductoSelect" class="form-label fw-bold">@Textos["Producto"]: -</p>
+        <p id="PrecioSelect" name="PrecioSelect" class="form-label fw-bold">@Comun["Precio"]: -</p>
+        <p id="CantidadSelect" name="CantidadSelect" class="form-label fw-bold">@Textos["Existencias"]: -</p>
     </div>
 </div>
 <hr />
@@ -39,9 +39,9 @@
 <div class="row" id="MyAddServicio">
     <div class="col-md-6">
         <div class="form-group">
-            <label class="control-label">Servicio</label>
+            <label class="control-label">@Comun["Servicio"]</label>
             <select id="IdServicioModal" class="form-select form-select-sm" onchange="selectServicio()">
-                <option value="" data-precio="">-- Seleccione un servicio --</option>
+                <option value="" data-precio="">@Comun["SeleccioneServicio"]</option>
                 @if (ViewBag.Servicios != null)
                 {
                     foreach (var s in (IEnumerable<PalermoAgenda.Application.DTOs.ServicioDTO>)ViewBag.Servicios)
@@ -52,14 +52,14 @@
             </select>
         </div>
         <div class="form-group">
-            <label class="control-label">Cantidad</label>
+            <label class="control-label">@Comun["Cantidad"]</label>
             <input id="CantidadServicioModal" type="number" min="1" value="1" class="form-control form-control-sm" />
         </div>
         <br />
-        <button type="button" class="btn btn-success" onclick="addServicio()">Agregar Servicio</button>
+        <button type="button" class="btn btn-success" onclick="addServicio()">@Textos["AgregarServicio"]</button>
     </div>
     <div class="col-md-6 text-left">
-        <p id="PrecioServicioSelect" class="form-label fw-bold">Tarifa: -</p>
+        <p id="PrecioServicioSelect" class="form-label fw-bold">@Textos["Tarifa"]: -</p>
     </div>
 </div>
 

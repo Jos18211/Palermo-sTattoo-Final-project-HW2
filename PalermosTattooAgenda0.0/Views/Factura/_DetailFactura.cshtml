@@ -2,7 +2,7 @@
 <div id="myCard">
     <div class="card">
         <div class="card-header">
-            Detalle
+            @Comun["Detalle"]
         </div>
         <div class="card-body">
             <div class="table-responsive">
@@ -10,10 +10,10 @@
                     <thead>
                         <tr>
                             <th>
-                                Código
+                                @Textos["Codigo"]
                             </th>
                             <th>
-                                Producto / Servicio
+                                @Textos["ProductoServicio"]
                             </th>
                             <th>
                                 @Html.DisplayNameFor(model => model.Cantidad)
@@ -25,7 +25,7 @@
                                 @Html.DisplayNameFor(model => model.Subtotal)
                             </th>
                             <th>
-                                IVA 13%
+                                @Textos["IVA"] 13%
                             </th>
                             <th></th>
                         </tr>
@@ -60,11 +60,11 @@
                                         <td align="right">
                                             @if (item.IdProducto != null)
                                             {
-                                                <button type="button" class="btn btn-danger" onclick="deleteLibro(@item.IdProducto)">Eliminar</button>
+                                                <button type="button" class="btn btn-danger" onclick="deleteLibro(@item.IdProducto)">@Comun["Eliminar"]</button>
                                             }
                                             else
                                             {
-                                                <button type="button" class="btn btn-danger" onclick="deleteServicio(@item.IdServicio)">Eliminar</button>
+                                                <button type="button" class="btn btn-danger" onclick="deleteServicio(@item.IdServicio)">@Comun["Eliminar"]</button>
                                             }
                                         </td>
                                     </tr>
@@ -73,17 +73,17 @@
                             var subtotal = Model?.Sum(p => p.Subtotal) ?? 0;
                             var impuesto = Model?.Sum(p => p.Impuesto) ?? 0;
                             <tr>
-                                <td colspan="5" align="right">Subtotal</td>
+                                <td colspan="5" align="right">@Comun["Subtotal"]</td>
                                 <td align="right">&#8353;@subtotal.ToString("N2")</td>
                                 <td></td>
                             </tr>
                             <tr>
-                                <td colspan="5" align="right">Impuesto (IVA 13%)</td>
+                                <td colspan="5" align="right">@Textos["Impuesto"] (@Textos["IVA"] 13%)</td>
                                 <td align="right">&#8353;@impuesto.ToString("N2")</td>
                                 <td></td>
                             </tr>
                             <tr class="fw-bold">
-                                <td colspan="5" align="right">Total </td>
+                                <td colspan="5" align="right">@Comun["Total"]</td>
                                 <td align="right">&#8353;@((subtotal + impuesto).ToString("N2"))</td>
                                 <td align="right">
                                 </td>

@@ -1,3 +1,25 @@
-﻿<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+﻿@inject IStringLocalizer<TextosValidacion> Validacion
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
 <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+<script>
+    // Mensajes de jQuery Validation en el idioma activo (los usa validaciones.js)
+    window.textosValidacion = {
+        required: @Json.Serialize(Validacion["Este campo es requerido."].Value),
+        remote: @Json.Serialize(Validacion["Por favor, corrija este campo."].Value),
+        email: @Json.Serialize(Validacion["Ingrese un correo electrónico válido."].Value),
+        url: @Json.Serialize(Validacion["Ingrese una dirección web válida."].Value),
+        date: @Json.Serialize(Validacion["Ingrese una fecha válida."].Value),
+        dateISO: @Json.Serialize(Validacion["Ingrese una fecha válida (AAAA-MM-DD)."].Value),
+        number: @Json.Serialize(Validacion["Ingrese un número válido."].Value),
+        digits: @Json.Serialize(Validacion["Ingrese solo dígitos."].Value),
+        equalTo: @Json.Serialize(Validacion["Ingrese el mismo valor de nuevo."].Value),
+        maxlength: @Json.Serialize(Validacion["No puede tener más de {0} caracteres."].Value),
+        minlength: @Json.Serialize(Validacion["Debe tener al menos {0} caracteres."].Value),
+        rangelength: @Json.Serialize(Validacion["Debe tener entre {0} y {1} caracteres."].Value),
+        range: @Json.Serialize(Validacion["Ingrese un valor entre {0} y {1}."].Value),
+        max: @Json.Serialize(Validacion["Ingrese un valor menor o igual a {0}."].Value),
+        min: @Json.Serialize(Validacion["Ingrese un valor mayor o igual a {0}."].Value),
+        step: @Json.Serialize(Validacion["Ingrese un múltiplo de {0}."].Value)
+    };
+</script>
 <script src="~/js/validaciones.js" asp-append-version="true"></script>

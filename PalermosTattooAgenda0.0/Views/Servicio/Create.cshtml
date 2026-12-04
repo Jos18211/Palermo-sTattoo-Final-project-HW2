@@ -1,14 +1,14 @@
 ﻿@model PalermoAgenda.Application.DTOs.ServicioDTO
 
 @{
-    ViewData["Title"] = "Crear Servicio";
+    ViewData["Title"] = Textos["Crear"].Value;
 }
 
 <div class="row justify-content-center">
     <div class="col-xl-10">
         <div class="card card-detalle shadow-sm form-mant">
             <div class="card-header">
-                <h4 class="mb-0"><i class="bi bi-plus-circle"></i> Crear servicio</h4>
+                <h4 class="mb-0"><i class="bi bi-plus-circle"></i> @Textos["Crear"]</h4>
             </div>
             <div class="card-body">
                 <form asp-action="Create" asp-antiforgery="true" enctype="multipart/form-data">
@@ -31,14 +31,14 @@
                                 <div class="col-md-6">
                                     <label asp-for="Estilo" class="form-label"></label>
                                     <select asp-for="Estilo" asp-items="ViewBag.ListEstilos" class="form-select">
-                                        <option value="">-- Seleccione un estilo --</option>
+                                        <option value="">@Textos["SeleccioneEstilo"]</option>
                                     </select>
                                     <span asp-validation-for="Estilo" class="text-danger small"></span>
                                 </div>
                                 <div class="col-md-6">
                                     <label asp-for="Complejidad" class="form-label"></label>
                                     <select asp-for="Complejidad" asp-items="ViewBag.ListComplejidad" class="form-select">
-                                        <option value="">-- Seleccione la complejidad --</option>
+                                        <option value="">@Textos["SeleccioneComplejidad"]</option>
                                     </select>
                                     <span asp-validation-for="Complejidad" class="text-danger small"></span>
                                 </div>
@@ -61,7 +61,7 @@
                                 <div class="col-12">
                                     <div class="form-check form-switch">
                                         <input asp-for="Estado" class="form-check-input" role="switch" />
-                                        <label asp-for="Estado" class="form-check-label">Activo</label>
+                                        <label asp-for="Estado" class="form-check-label">@Comun["Activo"]</label>
                                     </div>
                                 </div>
                             </div>
@@ -69,20 +69,20 @@
 
                         <!-- Imagen -->
                         <div class="col-lg-4">
-                            <label for="imageFile" class="form-label">Imagen</label>
-                            <img id="preview" src="~/images/nophoto.png" class="img-preview mb-2" alt="Vista previa" />
+                            <label for="imageFile" class="form-label">@Comun["Imagen"]</label>
+                            <img id="preview" src="~/images/nophoto.png" class="img-preview mb-2" alt="@Comun["VistaPrevia"]" />
                             <input type="file" id="imageFile" name="imageFile" class="form-control" accept="image/*" />
-                            <small class="text-muted">Si no carga una imagen se usará la predeterminada.</small>
+                            <small class="text-muted">@Comun["ImagenPredeterminada"]</small>
                         </div>
                     </div>
 
                     <hr />
                     <div class="d-flex justify-content-end gap-2">
                         <a asp-action="IndexAdmin" class="btn btn-secondary">
-                            <i class="bi bi-arrow-return-left"></i> Regresar
+                            <i class="bi bi-arrow-return-left"></i> @Comun["Regresar"]
                         </a>
                         <button type="submit" class="btn btn-primary">
-                            <i class="bi bi-check-lg"></i> Crear
+                            <i class="bi bi-check-lg"></i> @Comun["Crear"]
                         </button>
                     </div>
                 </form>

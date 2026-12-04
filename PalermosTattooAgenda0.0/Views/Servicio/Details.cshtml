@@ -1,6 +1,6 @@
 ﻿@model PalermoAgenda.Application.DTOs.ServicioDTO
 @{
-    ViewData["Title"] = "Detalle del servicio";
+    ViewData["Title"] = Textos["TituloDetalle"].Value;
 }
 
 <div class="row g-4 mt-2">
@@ -25,25 +25,25 @@
     <div class="col-md-7">
         <h1>@Model.Nombre</h1>
         <span class="badge bg-secondary mb-3">
-            @Model.Estilo
+            @Datos[Model.Estilo]
         </span>
         <p>@Model.Descripcion</p>
         <dl class="row">
-            <dt class="col-sm-4">Precio</dt>
+            <dt class="col-sm-4">@Comun["Precio"]</dt>
             <dd class="col-sm-8 fw-bold text-primary">
                 &#8353;@Model.Precio.ToString("N0")
             </dd>
-            <dt class="col-sm-4">Duración</dt>
+            <dt class="col-sm-4">@Textos["Duracion"]</dt>
             <dd class="col-sm-8">
-                @Model.DuracionMinutos minutos
+                @Model.DuracionMinutos @Comun["Minutos"]
             </dd>
-            <dt class="col-sm-4">Complejidad</dt>
-            <dd class="col-sm-8">@Model.Complejidad</dd>
-            <dt class="col-sm-4">Estado</dt>
+            <dt class="col-sm-4">@Textos["Complejidad"]</dt>
+            <dd class="col-sm-8">@Datos[Model.Complejidad]</dd>
+            <dt class="col-sm-4">@Comun["Estado"]</dt>
             <dd class="col-sm-8">
-                <span class="badge @(Model.Estado ? "bg-success" : "bg-secondary")">@(Model.Estado ? "Activo" : "Inactivo")</span>
+                <span class="badge @(Model.Estado ? "bg-success" : "bg-secondary")">@(Model.Estado ? Comun["Activo"] : Comun["Inactivo"])</span>
             </dd>
-            <dt class="col-sm-4">Artistas</dt>
+            <dt class="col-sm-4">@Textos["Artistas"]</dt>
             <dd class="col-sm-8">
                 @foreach (var a in Model.IdArtista)
                 {
@@ -61,11 +61,11 @@
             @if (desdeAdmin)
             {
                 <a asp-action="Edit" asp-route-id="@Model.IdServicio" class="btn btn-secondary">
-                    <i class="bi bi-pencil-fill"></i> Editar
+                    <i class="bi bi-pencil-fill"></i> @Comun["Editar"]
                 </a>
             }
             <a class="btn btn-secondary" asp-action="@(desdeAdmin ? "IndexAdmin" : "Index")">
-                <i class="bi bi-arrow-left"></i> @(desdeAdmin ? "Regresar al mantenimiento" : "Regresar al catálogo")
+                <i class="bi bi-arrow-left"></i> @(desdeAdmin ? Comun["RegresarMantenimiento"] : Comun["RegresarCatalogo"])
             </a>
         </div>
     </div>

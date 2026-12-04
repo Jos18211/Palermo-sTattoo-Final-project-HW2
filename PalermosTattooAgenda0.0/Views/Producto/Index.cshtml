@@ -1,21 +1,21 @@
 ﻿@model IEnumerable<PalermoAgenda.Application.DTOs.ProductoDTO>
 @{
-    ViewData["Title"] = "Productos";
+    ViewData["Title"] = Textos["Productos"].Value;
 }
 
-<h1>Catálogo de productos</h1>
+<h1>@Textos["Catalogo"]</h1>
 
 <!-- Filtro por categoría -->
 <div class="d-flex flex-wrap gap-2 mb-4">
     <button type="button" class="btn btn-outline-primary btn-categoria active"
             onclick="buscarxCategoria(0, this)">
-        Todos
+        @Comun["Todos"]
     </button>
     @foreach (var item in (IEnumerable<PalermoAgenda.Application.DTOs.CategoriaDTO>)ViewBag.ListCategorias)
     {
         <button type="button" class="btn btn-outline-primary btn-categoria"
                 onclick="buscarxCategoria(@item.IdCategoriaProducto, this)">
-            @item.Nombre
+            @Datos[item.Nombre]
         </button>
     }
 </div>
