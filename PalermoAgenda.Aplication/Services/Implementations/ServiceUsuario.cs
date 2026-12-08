@@ -83,7 +83,30 @@ namespace PalermoAgenda.Application.Services.Implementations
             var entity = _mapper.Map<Usuario>(dto);
             return await _repository.AddAsync(entity);
         }
-       
+
+        // Mi perfil: solo se cambian los datos personales.
+        // Email, identificación, rol, artista y contraseña no se tocan aquí.
+        public async Task ActualizarPerfilAsync(UsuarioDTO dto)
+        {
+            var entity = await _repository.FindByIdAsync(dto.IdUsuario); // FindAsync: la entidad queda rastreada
+            entity.Nombre = dto.Nombre;
+            entity.Telefono = dto.Telefono;
+            entity.Direccion = dto.Direccion;
+            entity.FechaNacimiento = dto.FechaNacimiento;
+            await _repository.UpdateAsync();
+        }
+
+        // Devuelve false si la contraseña actual no coincide
+        public async Task<bool> CambiarPasswordAsync(int idUsuario, string actual, string nueva)
+        {
+            var entity = await _repository.FindByIdAsync(idUsuario);
+            if (entity == null || entity.PasswordHash != Seguridad.HashPassword(actual))
+                return false;
+            entity.PasswordHash = Seguridad.HashPassword(nueva);
+            await _repository.UpdateAsync();
+            return true;
+        }
+
     }
 }
 

@@ -11,7 +11,9 @@ using System.Security.Claims;
 
 namespace PalermosTattooAgenda0.Web.Controllers
 {
-    [Authorize(Roles = "Administrador,Encargado")]
+    // Cualquier usuario con sesión: el cliente ve sus reservas, el encargado las de su artista
+    // y el administrador todas. Registrar queda solo para el encargado (ver Create).
+    [Authorize]
     public class CitaController : Controller
     {
         private readonly IServiceCita _serviceCita;
@@ -23,8 +25,10 @@ namespace PalermosTattooAgenda0.Web.Controllers
         private readonly IServiceTokenCita _serviceToken;
         private readonly IStringLocalizer<TextosCita> _textos;
 
-        // Se define en un solo lugar: Util/EncargadoActual.cs
+        // El encargado es el usuario que inició sesión (claim guardado en LoginController)
         private int IdEncargado => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        // Mismo claim; con este nombre se lee mejor cuando quien consulta es el cliente
+        private int IdUsuario => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         public CitaController(IServiceCita serviceCita, IServiceUsuario serviceUsuario,
                               IServiceArtista serviceArtista, IServiceServicio serviceServicio,
                               IServiceHorario serviceHorario, IServiceBloqueo serviceBloqueo, IServiceTokenCita serviceToken,
@@ -43,9 +47,13 @@ namespace PalermosTattooAgenda0.Web.Controllers
         {
             if (TempData.ContainsKey("Mensaje"))
                 ViewBag.NotificationMessage = TempData["Mensaje"];
-            var collection = User.IsInRole("Administrador")
-                  ? await _serviceCita.ListAsync()
-                  : await _serviceCita.ListByEncargadoAsync(IdEncargado);
+            ICollection<CitaDTO> collection;
+            if (User.IsInRole("Administrador"))
+                collection = await _serviceCita.ListAsync();                     // todas
+            else if (User.IsInRole("Encargado"))
+                collection = await _serviceCita.ListByEncargadoAsync(IdEncargado); // las de su artista
+            else
+                collection = await _serviceCita.ListByClienteAsync(IdUsuario);     // solo las suyas
             return View(collection);
         }
         public async Task<IActionResult> Details(int? id)
@@ -56,9 +64,18 @@ namespace PalermosTattooAgenda0.Web.Controllers
                 {
                     return RedirectToAction("Index");
                 }
-                var @object = User.IsInRole("Administrador")
-                     ? await _serviceCita.FindDetalleAsync(id.Value)
-                     : await _serviceCita.FindByIdAsync(id.Value, IdEncargado);
+                CitaDTO? @object;
+                if (User.IsInRole("Administrador"))
+                    @object = await _serviceCita.FindDetalleAsync(id.Value);
+                else if (User.IsInRole("Encargado"))
+                    @object = await _serviceCita.FindByIdAsync(id.Value, IdEncargado);
+                else
+                {
+                    // El cliente solo puede abrir sus propias citas (también escribiendo la URL)
+                    @object = await _serviceCita.FindDetalleAsync(id.Value);
+                    if (@object != null && @object.IdCliente != IdUsuario)
+                        @object = null;
+                }
                 if (@object == null)
                 {
                     throw new Exception(_textos["NoExiste"].Value);

@@ -11,6 +11,7 @@ namespace PalermoAgenda.Infraestructure.Repository.Interfaces
     {
         Task<ICollection<Cita>> ListAsync();
         Task<ICollection<Cita>> ListByEncargadoAsync(int idEncargado);
+        Task<ICollection<Cita>> ListByClienteAsync(int idCliente);
         Task<ICollection<Cita>> ListByArtistaAsync(int idArtista);
 
         Task<ICollection<Cita>> ListByArtistaFechaAsync(int idArtista, DateOnly fecha);

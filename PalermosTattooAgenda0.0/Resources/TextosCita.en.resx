@@ -120,4 +120,8 @@
   <data name="Confirmada" xml:space="preserve">
     <value>Thank you! Your booking is confirmed.</value>
   </data>
+
+  <data name="MisReservas" xml:space="preserve">
+    <value>My bookings</value>
+  </data>
 </root>

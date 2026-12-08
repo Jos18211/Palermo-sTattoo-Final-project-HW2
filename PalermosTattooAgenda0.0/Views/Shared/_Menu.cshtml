@@ -14,14 +14,15 @@
                 <li class="nav-item">
                     <a class="nav-link" asp-area="" asp-controller="Servicio" asp-action="Index">@Menu["Servicios"]</a>
                 </li>
-                @* Por ahora solo Admin y Encargado: Cita y Factura todavía no filtran por cliente *@
-                @if (User.IsInRole("Administrador") || User.IsInRole("Encargado"))
+                @* Con sesión: el cliente ve solo lo suyo ("Mis ..."), encargado y admin el listado del negocio *@
+                @if (User.Identity!.IsAuthenticated)
                 {
+                    var esCliente = User.IsInRole("Cliente");
                     <li class="nav-item">
-                        <a class="nav-link" asp-area="" asp-controller="Factura" asp-action="Index">@Menu["Facturas"]</a>
+                        <a class="nav-link" asp-area="" asp-controller="Factura" asp-action="Index">@(esCliente ? Menu["MisFacturas"] : Menu["Facturas"])</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" asp-area="" asp-controller="Cita" asp-action="Index">@Menu["Reservas"]</a>
+                        <a class="nav-link" asp-area="" asp-controller="Cita" asp-action="Index">@(esCliente ? Menu["MisReservas"] : Menu["Reservas"])</a>
                     </li>
                 }
                 <li class="nav-item">
@@ -63,6 +64,8 @@
                             <i class="bi bi-person-circle"></i> @User.Identity.Name
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" asp-controller="Perfil" asp-action="Index"><i class="bi bi-person-gear"></i> @Menu["MiPerfil"]</a></li>
+                            <li><hr class="dropdown-divider" /></li>
                             <li><a class="dropdown-item" asp-controller="Login" asp-action="LogOff"><i class="bi bi-box-arrow-right"></i> @Menu["Salir"]</a></li>
                         </ul>
                     </li>

@@ -12,7 +12,9 @@ using System.Text.Json;
 
 namespace PalermosTattooAgenda0.Web.Controllers
 {
-    [Authorize(Roles = "Administrador,Encargado")]
+    // Cualquier usuario con sesión: el cliente ve sus facturas, el encargado las de su artista
+    // y el administrador todas. Facturar y el carrito quedan solo para el encargado.
+    [Authorize]
     public class FacturaController : Controller
     {
         private readonly IServiceProducto _serviceProducto;
@@ -21,8 +23,10 @@ namespace PalermosTattooAgenda0.Web.Controllers
         private readonly IServiceArtista _serviceArtista;
         private readonly IServiceServicio _serviceServicio;
         private readonly IStringLocalizer<TextosFactura> _textos;
-        // El encargado se establece en código, no en la interfaz (Util/EncargadoActual.cs)
+        // El encargado es el usuario que inició sesión (claim guardado en LoginController)
         private int IdEncargado => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        // Mismo claim; con este nombre se lee mejor cuando quien consulta es el cliente
+        private int IdUsuario => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         public FacturaController(IServiceProducto serviceProducto,
                              IServiceFactura serviceFactura,
                              IServiceUsuario serviceUsuario, IServiceArtista serviceArtista,
@@ -39,9 +43,13 @@ namespace PalermosTattooAgenda0.Web.Controllers
         // GET: FacturaController
         public async Task<ActionResult> Index()
         {
-            var collection = User.IsInRole("Administrador")
-                ? await _serviceFactura.ListAsync()
-                : await _serviceFactura.ListByEncargadoAsync(IdEncargado);
+            ICollection<FacturaDTO> collection;
+            if (User.IsInRole("Administrador"))
+                collection = await _serviceFactura.ListAsync();                     // todas
+            else if (User.IsInRole("Encargado"))
+                collection = await _serviceFactura.ListByEncargadoAsync(IdEncargado); // las de su artista
+            else
+                collection = await _serviceFactura.ListByClienteAsync(IdUsuario);     // solo las suyas
             return View(collection);
         }
         public async Task<IActionResult> Details(int? id)
@@ -58,8 +66,13 @@ namespace PalermosTattooAgenda0.Web.Controllers
                 {
                     throw new Exception(_textos["NoExiste"].Value);
                 }
+                // El cliente solo ve las suyas (también escribiendo la URL)
+                if (User.IsInRole("Cliente") && @object.IdCliente != IdUsuario)
+                {
+                    throw new Exception(_textos["NoExiste"].Value);
+                }
                 // El encargado solo ve las de su artista; el administrador ve todas
-                if (!User.IsInRole("Administrador"))
+                if (User.IsInRole("Encargado"))
                 {
                     var encargado = await _serviceUsuario.FindByIdAsync(IdEncargado);
                     if (@object.IdArtista != encargado.IdArtista)
@@ -282,6 +295,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
 
 
         // GET: FacturaController/Edit/5
+        [Authorize(Roles = "Encargado")]
         public ActionResult Edit(int id)
         {
             return View();
@@ -290,6 +304,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
         // POST: FacturaController/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Encargado")]
         public ActionResult Edit(int id, IFormCollection collection)
         {
             try
@@ -444,6 +459,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
 // POST: FacturaController/Delete/5
 [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Encargado")]
         public ActionResult Delete(int id, IFormCollection collection)
         {
             try

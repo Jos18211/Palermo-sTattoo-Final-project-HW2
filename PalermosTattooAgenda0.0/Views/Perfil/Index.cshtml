@@ -1,0 +1,62 @@
+@model PalermoAgenda.Application.DTOs.UsuarioDTO
+@using System.Security.Claims
+@{
+    ViewData["Title"] = Textos["MiPerfil"].Value;
+    // El rol se toma de la sesión (la consulta del usuario no trae la tabla Rol)
+    var rol = User.FindFirstValue(ClaimTypes.Role) ?? "";
+}
+
+<h1>@Textos["MiPerfil"]</h1>
+
+<div class="row g-3">
+    <div class="col-lg-6">
+        <div class="card card-detalle h-100">
+            <div class="card-header">
+                <i class="bi bi-person"></i> @Textos["DatosPersonales"]
+            </div>
+            <div class="card-body">
+                <div class="dato">
+                    <small>@Comun["Nombre"]</small>@Model.Nombre
+                </div>
+                <div class="dato">
+                    <small>@Comun["Telefono"]</small>@Model.Telefono
+                </div>
+                <div class="dato">
+                    <small>@Comun["Direccion"]</small>@Model.Direccion
+                </div>
+                <div class="dato">
+                    <small>@Html.DisplayNameFor(model => model.FechaNacimiento)</small>
+                    @Model.FechaNacimiento.ToString(Comun["FormatoFecha"])
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card card-detalle h-100">
+            <div class="card-header">
+                <i class="bi bi-person-badge"></i> @Textos["Cuenta"]
+            </div>
+            <div class="card-body">
+                <div class="dato">
+                    <small>@Comun["Correo"]</small>@Model.Email
+                </div>
+                <div class="dato">
+                    <small>@Textos["Rol"]</small>@Datos[rol]
+                </div>
+                <div class="dato">
+                    <small>@Textos["MiembroDesde"]</small>
+                    @Model.FechaRegistro.ToString(Comun["FormatoFecha"])
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="btn-group mt-3" role="group" aria-label="@Comun["Acciones"]">
+    <a asp-action="Edit" class="btn btn-secondary">
+        <i class="bi bi-pencil-fill"></i> @Textos["EditarPerfil"]
+    </a>
+    <a asp-action="CambiarPassword" class="btn btn-info">
+        <i class="bi bi-key"></i> @Textos["CambiarPassword"]
+    </a>
+</div>

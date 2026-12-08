@@ -62,6 +62,13 @@ namespace PalermoAgenda.Application.Services.Implementations
             return collection;
         }
 
+        public async Task<ICollection<FacturaDTO>> ListByClienteAsync(int idCliente)
+        {
+            var list = await _repositoryFactura.FacturaByClientId(idCliente);
+            var collection = _mapper.Map<ICollection<FacturaDTO>>(list);
+            return collection;
+        }
+
         public async Task FacturarProformaAsync(FacturaDTO dto)
         {
             var @object = _mapper.Map<Factura>(dto);

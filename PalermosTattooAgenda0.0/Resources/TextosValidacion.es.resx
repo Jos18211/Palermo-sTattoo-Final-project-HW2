@@ -453,4 +453,11 @@
   <data name="Las contraseñas no coinciden" xml:space="preserve">
     <value>Las contraseñas no coinciden</value>
   </data>
+
+  <data name="Contraseña actual" xml:space="preserve">
+    <value>Contraseña actual</value>
+  </data>
+  <data name="Nueva contraseña" xml:space="preserve">
+    <value>Nueva contraseña</value>
+  </data>
 </root>

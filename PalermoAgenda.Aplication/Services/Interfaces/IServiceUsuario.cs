@@ -18,5 +18,7 @@ namespace PalermoAgenda.Application.Services.Interfaces
         Task<bool> ExisteEmailAsync(string email);
         Task<bool> ExisteIdentificacionAsync(string identificacion);
         Task<int> RegistrarClienteAsync(UsuarioDTO dto, string password);
+        Task ActualizarPerfilAsync(UsuarioDTO dto);
+        Task<bool> CambiarPasswordAsync(int idUsuario, string actual, string nueva);
     }
 }

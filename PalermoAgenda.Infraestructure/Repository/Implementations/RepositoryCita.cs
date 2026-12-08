@@ -37,6 +37,21 @@ namespace PalermoAgenda.Infraestructure.Repository.Implementations
             return collection;
         }
 
+        // Historial del cliente: solo sus propias citas
+        public async Task<ICollection<Cita>> ListByClienteAsync(int idCliente)
+        {
+            var collection = await _context.Set<Cita>()
+                                            .Include(x => x.IdServicioNavigation)
+                                            .Include(x => x.IdEstadoCitaNavigation)
+                                            .Include(x => x.IdClienteNavigation)
+                                            .Include(x => x.IdArtistaNavigation)
+                                            .Where(x => x.IdCliente == idCliente)
+                                            .OrderByDescending(x => x.Fecha).ThenByDescending(x => x.HoraInicio)
+                                            .AsNoTracking()
+                                            .ToListAsync();
+            return collection;
+        }
+
         public async Task<ICollection<Cita>> ListByEncargadoAsync(int idEncargado)
         {
             var collection = await _context.Set<Cita>()

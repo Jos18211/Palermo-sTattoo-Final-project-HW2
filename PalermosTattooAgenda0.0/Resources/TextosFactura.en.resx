@@ -141,4 +141,8 @@
   <data name="CantidadNegativa" xml:space="preserve">
     <value>The quantity cannot be negative</value>
   </data>
+
+  <data name="MisFacturas" xml:space="preserve">
+    <value>My invoices</value>
+  </data>
 </root>

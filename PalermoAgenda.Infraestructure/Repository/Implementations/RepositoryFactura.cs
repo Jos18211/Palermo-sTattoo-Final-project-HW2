@@ -91,9 +91,15 @@ namespace PalermoAgenda.Infraestructure.Repository.Implementations
         }
         public async Task<ICollection<Factura>> FacturaByClientId(int id)
         {
+            // Historial del cliente: solo sus facturas, la más reciente primero
             var response = await _context.Set<Factura>()
                            .Include(p => p.FacturaDetalle)
-                           .Where(p => p.IdCliente == id).ToListAsync();
+                           .Include(p => p.IdClienteNavigation)
+                           .Where(p => p.IdCliente == id)
+                           .OrderByDescending(p => p.FechaFactura)
+                           .ThenByDescending(p => p.IdFactura)
+                           .AsNoTracking()
+                           .ToListAsync();
 
             return response;
 

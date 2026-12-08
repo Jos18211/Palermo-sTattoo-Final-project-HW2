@@ -43,6 +43,12 @@ namespace PalermoAgenda.Application.Services.Implementations
             var collection = _mapper.Map<ICollection<CitaDTO>>(list);
             return collection;
         }
+        public async Task<ICollection<CitaDTO>> ListByClienteAsync(int idCliente)
+        {
+            var list = await _repository.ListByClienteAsync(idCliente);
+            var collection = _mapper.Map<ICollection<CitaDTO>>(list);
+            return collection;
+        }
         public async Task<CitaDTO> FindByIdAsync(int id, int idEncargado)
         {
             var @object = await _repository.FindByIdAsync(id, idEncargado);

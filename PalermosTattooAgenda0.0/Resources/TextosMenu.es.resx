@@ -165,4 +165,14 @@
   <data name="IniciarSesion" xml:space="preserve">
     <value>Iniciar sesión</value>
   </data>
+
+  <data name="MiPerfil" xml:space="preserve">
+    <value>Mi perfil</value>
+  </data>
+  <data name="MisReservas" xml:space="preserve">
+    <value>Mis reservas</value>
+  </data>
+  <data name="MisFacturas" xml:space="preserve">
+    <value>Mis facturas</value>
+  </data>
 </root>
