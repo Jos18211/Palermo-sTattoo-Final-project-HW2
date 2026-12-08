@@ -8,5 +8,9 @@ namespace PalermoAgenda.Infraestructure.Repository.Interfaces
         Task<ICollection<FacturaDetalle>> ListVentasProductoAsync(DateTime desde, DateTime hasta, int? idArtista);
         Task<ICollection<Factura>> ListFacturasFirmeAsync(DateTime desde, DateTime hasta, int? idArtista);
         Task<ICollection<Cita>> ListCitasPerdidasAsync(DateOnly desde, DateOnly hasta, int? idArtista);
+        Task<ICollection<Artista>> ListArtistasActivosAsync();
+        Task<ICollection<FacturaDetalle>> ListVentasServicioAsync();
+        Task<ICollection<Cita>> ListCitasConEstadoAsync(int? idArtista);
+        Task<ICollection<EstadoCita>> ListEstadosAsync();
     }
 }

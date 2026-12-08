@@ -49,6 +49,64 @@ namespace PalermoAgenda.Application.Services.Implementations
                 .ToDictionary(g => g.Key, g => g.Sum(d => d.Cantidad));
         }
 
+        // ---------- Resumen del dashboard ----------
+
+        // Citas de hoy por artista (sin canceladas); los artistas sin citas aparecen en 0
+        public async Task<GraficoDTO> CitasHoyPorArtistaAsync()
+        {
+            var hoy = DateOnly.FromDateTime(DateTime.Today);
+            var citas = await _repository.ListCitasAsync(hoy, hoy, null);
+            var artistas = await _repository.ListArtistasActivosAsync();
+            return new GraficoDTO
+            {
+                Etiquetas = artistas.Select(a => a.Nombre).ToList(),
+                Series = { new SerieGraficoDTO { Nombre = "Reservas",
+                    Valores = artistas.Select(a => (decimal)citas.Count(c => c.IdArtista == a.IdArtista)).ToList() } }
+            };
+        }
+
+        // Los N servicios más vendidos en facturas en firme, en todos los artistas
+        public async Task<GraficoDTO> TopServiciosAsync(int cantidad)
+        {
+            var detalles = await _repository.ListVentasServicioAsync();
+            var top = detalles
+                .GroupBy(d => d.IdServicioNavigation!.Nombre)
+                .Select(g => new { Nombre = g.Key, Unidades = g.Sum(d => d.Cantidad) })
+                .OrderByDescending(x => x.Unidades).ThenBy(x => x.Nombre)
+                .Take(cantidad)
+                .ToList();
+            return new GraficoDTO
+            {
+                Etiquetas = top.Select(x => x.Nombre).ToList(),
+                Series = { new SerieGraficoDTO { Nombre = "Unidades", Valores = top.Select(x => (decimal)x.Unidades).ToList() } }
+            };
+        }
+
+        // Los N productos más vendidos (mismo cálculo que Ventas por producto, en todo el historial)
+        public async Task<GraficoDTO> TopProductosAsync(int cantidad)
+        {
+            var todos = await VentasPorProductoAsync(new DateOnly(2000, 1, 1), new DateOnly(2100, 1, 1), null);
+            return new GraficoDTO
+            {
+                Etiquetas = todos.Etiquetas.Take(cantidad).ToList(),
+                Series = { new SerieGraficoDTO { Nombre = "Unidades", Valores = todos.Series[0].Valores.Take(cantidad).ToList() } }
+            };
+        }
+
+        // Total de citas por estado (todas las fechas); cada barra con el color del estado
+        public async Task<GraficoDTO> CitasPorEstadoAsync(int? idArtista)
+        {
+            var citas = await _repository.ListCitasConEstadoAsync(idArtista);
+            var estados = await _repository.ListEstadosAsync();
+            return new GraficoDTO
+            {
+                Etiquetas = estados.Select(e => e.Nombre).ToList(),
+                Colores = estados.Select(e => e.Color).ToList(),
+                Series = { new SerieGraficoDTO { Nombre = "Reservas",
+                    Valores = estados.Select(e => (decimal)citas.Count(c => c.IdEstadoCita == e.IdEstadoCita)).ToList() } }
+            };
+        }
+
         public async Task<GraficoDTO> ReservasPorServicioAsync(DateOnly desde, DateOnly hasta, int? idArtista)
         {
             var citas = await _repository.ListCitasAsync(desde, hasta, idArtista);

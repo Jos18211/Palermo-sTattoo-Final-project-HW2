@@ -102,4 +102,37 @@
   <data name="NoAsistio" xml:space="preserve">
     <value>No asistió</value>
   </data>
+  <data name="Resumen" xml:space="preserve">
+    <value>Resumen</value>
+  </data>
+  <data name="CitasHoy" xml:space="preserve">
+    <value>Citas de hoy por artista</value>
+  </data>
+  <data name="CitasHoyNota" xml:space="preserve">
+    <value>Reservas del {0}, sin las canceladas</value>
+  </data>
+  <data name="TopServicios" xml:space="preserve">
+    <value>Top 3 servicios más vendidos</value>
+  </data>
+  <data name="TopServiciosNota" xml:space="preserve">
+    <value>Todos los artistas, facturas en firme</value>
+  </data>
+  <data name="TopProductos" xml:space="preserve">
+    <value>Top 3 productos más vendidos</value>
+  </data>
+  <data name="TopProductosNota" xml:space="preserve">
+    <value>Todos los artistas, facturas en firme</value>
+  </data>
+  <data name="CitasPorEstado" xml:space="preserve">
+    <value>Citas por estado</value>
+  </data>
+  <data name="CitasPorEstadoNota" xml:space="preserve">
+    <value>Total de reservas de su artista en cada estado</value>
+  </data>
+  <data name="DetalleReportes" xml:space="preserve">
+    <value>Reportes del período</value>
+  </data>
+  <data name="SinCitasHoy" xml:space="preserve">
+    <value>No hay citas registradas para hoy en ningún artista.</value>
+  </data>
 </root>

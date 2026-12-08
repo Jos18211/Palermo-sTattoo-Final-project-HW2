@@ -102,4 +102,37 @@
   <data name="NoAsistio" xml:space="preserve">
     <value>No-show</value>
   </data>
+  <data name="Resumen" xml:space="preserve">
+    <value>Summary</value>
+  </data>
+  <data name="CitasHoy" xml:space="preserve">
+    <value>Today's bookings by artist</value>
+  </data>
+  <data name="CitasHoyNota" xml:space="preserve">
+    <value>Bookings on {0}, excluding cancelled</value>
+  </data>
+  <data name="TopServicios" xml:space="preserve">
+    <value>Top 3 best-selling services</value>
+  </data>
+  <data name="TopServiciosNota" xml:space="preserve">
+    <value>All artists, final invoices</value>
+  </data>
+  <data name="TopProductos" xml:space="preserve">
+    <value>Top 3 best-selling products</value>
+  </data>
+  <data name="TopProductosNota" xml:space="preserve">
+    <value>All artists, final invoices</value>
+  </data>
+  <data name="CitasPorEstado" xml:space="preserve">
+    <value>Bookings by status</value>
+  </data>
+  <data name="CitasPorEstadoNota" xml:space="preserve">
+    <value>Total bookings of your artist in each status</value>
+  </data>
+  <data name="DetalleReportes" xml:space="preserve">
+    <value>Reports for the period</value>
+  </data>
+  <data name="SinCitasHoy" xml:space="preserve">
+    <value>No bookings for today for any artist.</value>
+  </data>
 </root>

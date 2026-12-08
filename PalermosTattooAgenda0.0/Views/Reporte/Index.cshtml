@@ -10,6 +10,11 @@
     GraficoDTO ingresos = ViewBag.IngresosPorMes;
     GraficoDTO metodos = ViewBag.MetodosPago;
     GraficoDTO perdidas = ViewBag.PerdidasPorArtista;
+    GraficoDTO? citasHoy = ViewBag.CitasHoy;
+    GraficoDTO? topServicios = ViewBag.TopServicios;
+    GraficoDTO? topProductos = ViewBag.TopProductos;
+    GraficoDTO? citasPorEstado = ViewBag.CitasPorEstado;
+    var vacio = new GraficoDTO { Series = { new SerieGraficoDTO { Nombre = "Reservas" } } };
     // Métodos de pago: se traducen con los textos de datos (Efectivo, Tarjeta...) o del módulo (SinRegistrar)
     string Metodo(string m) => Datos[m].ResourceNotFound ? Textos[m].Value : Datos[m].Value;
     var hayIngresos = ingresos.Series[0].Valores.Any(x => x > 0);
@@ -19,6 +24,13 @@
     object ParaGrafico(GraficoDTO g) => new
     {
         etiquetas = g.Etiquetas,
+        series = g.Series.Select(s => new { nombre = Textos[s.Nombre].Value, valores = s.Valores })
+    };
+    // Estados de cita: el nombre se traduce con los textos de datos y cada barra lleva el color del estado
+    object ParaGraficoEstados(GraficoDTO g) => new
+    {
+        etiquetas = g.Etiquetas.Select(e => Datos[e].Value),
+        colores = g.Colores,
         series = g.Series.Select(s => new { nombre = Textos[s.Nombre].Value, valores = s.Valores })
     };
     object ParaGraficoMetodos(GraficoDTO g) => new
@@ -49,6 +61,90 @@
     }
 </form>
 
+<!-- Resumen del dashboard (rúbrica): administrador = hoy y los más vendidos; encargado = citas por estado -->
+<h4 class="mb-2"><i class="bi bi-speedometer2"></i> @Textos["Resumen"]</h4>
+<div class="row g-3 mb-4">
+@if (User.IsInRole("Administrador"))
+{
+    <div class="col-lg-4">
+        <div class="card card-detalle h-100">
+            <div class="card-header">
+                <i class="bi bi-calendar-day"></i> @Textos["CitasHoy"]
+                <small class="text-muted d-block">@Textos["CitasHoyNota", DateTime.Today.ToString(Comun["FormatoFecha"].Value)]</small>
+            </div>
+            <div class="card-body">
+                @if (citasHoy!.Series[0].Valores.All(v => v == 0))
+                {
+                    <p class="text-muted">@Textos["SinCitasHoy"]</p>
+                }
+                else
+                {
+                    <canvas id="graficoCitasHoy"></canvas>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card card-detalle h-100">
+            <div class="card-header">
+                <i class="bi bi-trophy"></i> @Textos["TopServicios"]
+                <small class="text-muted d-block">@Textos["TopServiciosNota"]</small>
+            </div>
+            <div class="card-body">
+                @if (topServicios!.Etiquetas.Count == 0)
+                {
+                    <p class="text-muted">@Textos["SinDatos"]</p>
+                }
+                else
+                {
+                    <canvas id="graficoTopServicios"></canvas>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card card-detalle h-100">
+            <div class="card-header">
+                <i class="bi bi-award"></i> @Textos["TopProductos"]
+                <small class="text-muted d-block">@Textos["TopProductosNota"]</small>
+            </div>
+            <div class="card-body">
+                @if (topProductos!.Etiquetas.Count == 0)
+                {
+                    <p class="text-muted">@Textos["SinDatos"]</p>
+                }
+                else
+                {
+                    <canvas id="graficoTopProductos"></canvas>
+                }
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="col-lg-6">
+        <div class="card card-detalle h-100">
+            <div class="card-header">
+                <i class="bi bi-flag"></i> @Textos["CitasPorEstado"]
+                <small class="text-muted d-block">@Textos["CitasPorEstadoNota"]</small>
+            </div>
+            <div class="card-body">
+                @if (citasPorEstado!.Series[0].Valores.All(v => v == 0))
+                {
+                    <p class="text-muted">@Textos["SinDatos"]</p>
+                }
+                else
+                {
+                    <canvas id="graficoCitasEstado"></canvas>
+                }
+            </div>
+        </div>
+    </div>
+}
+</div>
+
+<h4 class="mb-2"><i class="bi bi-bar-chart-line"></i> @Textos["DetalleReportes"]</h4>
 <div class="row g-3">
     <!-- Ingresos por mes (línea, ancho completo) -->
     <div class="col-12">
@@ -235,6 +331,10 @@
         const ingresos = @Json.Serialize(ParaGrafico(ingresos));
         const metodos = @Json.Serialize(ParaGraficoMetodos(metodos));
         const perdidas = @Json.Serialize(ParaGrafico(perdidas));
+        const citasHoy = @Json.Serialize(ParaGrafico(citasHoy ?? vacio));
+        const topServicios = @Json.Serialize(ParaGrafico(topServicios ?? vacio));
+        const topProductos = @Json.Serialize(ParaGrafico(topProductos ?? vacio));
+        const citasPorEstado = @Json.Serialize(ParaGraficoEstados(citasPorEstado ?? vacio));
         const colones = n => '₡' + Number(n).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
         // Barras con una sola serie: cada barra de un color
@@ -249,7 +349,9 @@
                     datasets: [{
                         label: serie.nombre,
                         data: serie.valores,
-                        backgroundColor: datos.etiquetas.map((_, i) => colores[i % colores.length])
+                        backgroundColor: datos.colores && datos.colores.length
+                            ? datos.colores
+                            : datos.etiquetas.map((_, i) => colores[i % colores.length])
                     }]
                 },
                 options: {
@@ -340,5 +442,9 @@
         barras('graficoPorServicio', porServicio, false);
         dona('graficoPorArtista', porArtista);
         apiladas('graficoServiciosArtista', serviciosArtista);
+        barras('graficoCitasHoy', citasHoy, false);
+        dona('graficoTopServicios', topServicios);
+        dona('graficoTopProductos', topProductos);
+        barras('graficoCitasEstado', citasPorEstado, false);
     </script>
 }

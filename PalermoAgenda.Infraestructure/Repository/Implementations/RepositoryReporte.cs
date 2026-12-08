@@ -18,6 +18,43 @@ namespace PalermoAgenda.Infraestructure.Repository.Implementations
             _context = context;
         }
 
+        // Artistas activos, para que el gráfico del día muestre también los que tienen 0 citas
+        public async Task<ICollection<Artista>> ListArtistasActivosAsync()
+        {
+            return await _context.Set<Artista>()
+                .Where(x => x.Estado)
+                .OrderBy(x => x.Nombre)
+                .AsNoTracking()
+                .ToListAsync();
+        }
+
+        // Líneas de servicio de todas las facturas en firme (servicios más vendidos)
+        public async Task<ICollection<FacturaDetalle>> ListVentasServicioAsync()
+        {
+            return await _context.Set<FacturaDetalle>()
+                .Include(x => x.IdServicioNavigation)
+                .Where(x => x.IdServicio != null && x.IdFacturaNavigation.Estado == "Firme")
+                .AsNoTracking()
+                .ToListAsync();
+        }
+
+        // Todas las reservas (de cualquier estado) del negocio o de un artista
+        public async Task<ICollection<Cita>> ListCitasConEstadoAsync(int? idArtista)
+        {
+            return await _context.Set<Cita>()
+                .Where(x => idArtista == null || x.IdArtista == idArtista)
+                .AsNoTracking()
+                .ToListAsync();
+        }
+
+        public async Task<ICollection<EstadoCita>> ListEstadosAsync()
+        {
+            return await _context.Set<EstadoCita>()
+                .OrderBy(x => x.IdEstadoCita)
+                .AsNoTracking()
+                .ToListAsync();
+        }
+
         // Reservas del período, sin las canceladas
         public async Task<ICollection<Cita>> ListCitasAsync(DateOnly desde, DateOnly hasta, int? idArtista)
         {

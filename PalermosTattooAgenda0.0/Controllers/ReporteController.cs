@@ -47,6 +47,19 @@ namespace PalermosTattooAgenda0.Web.Controllers
             ViewBag.IngresosPorMes = await _serviceReporte.IngresosPorMesAsync(inicio, fin, idArtista);
             ViewBag.MetodosPago = await _serviceReporte.MetodosPagoAsync(inicio, fin, idArtista);
             ViewBag.PerdidasPorArtista = await _serviceReporte.PerdidasPorArtistaAsync(inicio, fin, idArtista);
+
+            // Resumen del dashboard: el administrador ve el negocio de hoy y los más vendidos;
+            // el encargado, las citas por estado de su artista
+            if (User.IsInRole("Administrador"))
+            {
+                ViewBag.CitasHoy = await _serviceReporte.CitasHoyPorArtistaAsync();
+                ViewBag.TopServicios = await _serviceReporte.TopServiciosAsync(3);
+                ViewBag.TopProductos = await _serviceReporte.TopProductosAsync(3);
+            }
+            else
+            {
+                ViewBag.CitasPorEstado = await _serviceReporte.CitasPorEstadoAsync(idArtista);
+            }
             return View();
         }
     }
