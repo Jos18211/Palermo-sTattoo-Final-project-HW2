@@ -20,5 +20,7 @@ namespace PalermoAgenda.Application.Services.Interfaces
         Task<int> RegistrarClienteAsync(UsuarioDTO dto, string password);
         Task ActualizarPerfilAsync(UsuarioDTO dto);
         Task<bool> CambiarPasswordAsync(int idUsuario, string actual, string nueva);
+        Task<int> CrearEncargadoAsync(UsuarioDTO dto, string password);
+        Task ActualizarUsuarioAsync(UsuarioDTO dto);
     }
 }

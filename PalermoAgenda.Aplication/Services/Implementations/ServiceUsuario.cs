@@ -107,6 +107,32 @@ namespace PalermoAgenda.Application.Services.Implementations
             return true;
         }
 
+        // Solo el administrador: crea un encargado (rol 2) asignado a un artista
+        public async Task<int> CrearEncargadoAsync(UsuarioDTO dto, string password)
+        {
+            dto.PasswordHash = Seguridad.HashPassword(password);
+            dto.IdRol = 2;              // 2 = Encargado
+            dto.Estado = true;          // CK_Usuario_EncargadoArtista: IdArtista es obligatorio
+            dto.FechaRegistro = DateTime.Now;
+            var entity = _mapper.Map<Usuario>(dto);
+            return await _repository.AddAsync(entity);
+        }
+
+        // Solo el administrador: datos personales, estado y, si es encargado, su artista.
+        // El rol, el email, la identificación y la contraseña no se cambian aquí.
+        public async Task ActualizarUsuarioAsync(UsuarioDTO dto)
+        {
+            var entity = await _repository.FindByIdAsync(dto.IdUsuario);
+            entity.Nombre = dto.Nombre;
+            entity.Telefono = dto.Telefono;
+            entity.Direccion = dto.Direccion;
+            entity.FechaNacimiento = dto.FechaNacimiento;
+            entity.Estado = dto.Estado;
+            if (entity.IdRol == 2 && dto.IdArtista != null)
+                entity.IdArtista = dto.IdArtista;
+            await _repository.UpdateAsync();
+        }
+
     }
 }
 

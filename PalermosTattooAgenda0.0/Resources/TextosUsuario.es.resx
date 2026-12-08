@@ -36,4 +36,44 @@
   <data name="NoExiste" xml:space="preserve">
     <value>Usuario no existente</value>
   </data>
+
+  <data name="NuevoEncargado" xml:space="preserve">
+    <value>Nuevo encargado</value>
+  </data>
+  <data name="EditarUsuario" xml:space="preserve">
+    <value>Editar usuario</value>
+  </data>
+  <data name="EncargadoCreado" xml:space="preserve">
+    <value>El encargado {0} fue creado.</value>
+  </data>
+  <data name="UsuarioActualizado" xml:space="preserve">
+    <value>Los datos de {0} fueron actualizados.</value>
+  </data>
+  <data name="EmailRepetido" xml:space="preserve">
+    <value>Ya existe una cuenta con este correo.</value>
+  </data>
+  <data name="IdentificacionRepetida" xml:space="preserve">
+    <value>Ya existe una cuenta con esta identificación.</value>
+  </data>
+  <data name="MayorEdad" xml:space="preserve">
+    <value>Debe ser mayor de 18 años.</value>
+  </data>
+  <data name="SeleccioneArtista" xml:space="preserve">
+    <value>Seleccione el artista del encargado.</value>
+  </data>
+  <data name="NoInactivarseASiMismo" xml:space="preserve">
+    <value>No puede inactivar su propia cuenta.</value>
+  </data>
+  <data name="BuscarUsuario" xml:space="preserve">
+    <value>Buscar por nombre o correo</value>
+  </data>
+  <data name="TodosRoles" xml:space="preserve">
+    <value>Todos los roles</value>
+  </data>
+  <data name="EncargadoInfo" xml:space="preserve">
+    <value>El encargado queda asignado al artista seleccionado y solo verá sus reservas y facturas.</value>
+  </data>
+  <data name="SoloLectura" xml:space="preserve">
+    <value>El correo, la identificación y el rol no se pueden cambiar.</value>
+  </data>
 </root>

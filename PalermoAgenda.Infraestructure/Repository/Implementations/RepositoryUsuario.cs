@@ -70,6 +70,8 @@ namespace PalermoAgenda.Infraestructure.Repository.Implementations
         {
             var collection = await _context.Set<Usuario>()
                                           .Include(p => p.IdRolNavigation)
+                                          .OrderBy(p => p.Nombre)
+                                          .AsNoTracking()
                                           .ToListAsync();
             return collection;
         }

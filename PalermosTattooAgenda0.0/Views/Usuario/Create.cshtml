@@ -1,0 +1,80 @@
+@model PalermosTattooAgenda0.Web.ViewModels.ViewModelEncargado
+@{
+    ViewData["Title"] = Textos["NuevoEncargado"].Value;
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-10 col-lg-8">
+        <div class="card card-detalle shadow-sm form-mant">
+            <div class="card-header">
+                <h4 class="mb-0"><i class="bi bi-person-plus"></i> @Textos["NuevoEncargado"]</h4>
+            </div>
+            <div class="card-body">
+                <p class="text-muted small">@Textos["EncargadoInfo"]</p>
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="IdArtista" class="form-label"></label>
+                            <select asp-for="IdArtista" asp-items="ViewBag.ListArtistas" class="form-select">
+                                <option value="">@Comun["SeleccioneArtista"]</option>
+                            </select>
+                            <span asp-validation-for="IdArtista" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Identificacion" class="form-label"></label>
+                            <input asp-for="Identificacion" class="form-control" placeholder="0-0000-0000" />
+                            <span asp-validation-for="Identificacion" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Nombre" class="form-label"></label>
+                            <input asp-for="Nombre" class="form-control" />
+                            <span asp-validation-for="Nombre" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Email" class="form-label"></label>
+                            <input asp-for="Email" class="form-control" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Telefono" class="form-label"></label>
+                            <input asp-for="Telefono" class="form-control" placeholder="8888-8888" />
+                            <span asp-validation-for="Telefono" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="FechaNacimiento" class="form-label"></label>
+                            <input asp-for="FechaNacimiento" class="form-control" type="date" />
+                            <span asp-validation-for="FechaNacimiento" class="text-danger small"></span>
+                        </div>
+                        <div class="col-12 mb-3">
+                            <label asp-for="Direccion" class="form-label"></label>
+                            <input asp-for="Direccion" class="form-control" />
+                            <span asp-validation-for="Direccion" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Password" class="form-label"></label>
+                            <input asp-for="Password" class="form-control" autocomplete="new-password" />
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="ConfirmarPassword" class="form-label"></label>
+                            <input asp-for="ConfirmarPassword" class="form-control" autocomplete="new-password" />
+                            <span asp-validation-for="ConfirmarPassword" class="text-danger small"></span>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-lg"></i> @Comun["Crear"]
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="bi bi-arrow-return-left"></i> @Comun["Cancelar"]
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

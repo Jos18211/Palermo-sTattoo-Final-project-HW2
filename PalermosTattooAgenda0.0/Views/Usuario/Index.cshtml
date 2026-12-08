@@ -1,45 +1,68 @@
 ﻿@model IEnumerable<PalermoAgenda.Application.DTOs.UsuarioDTO>
+@{
+    var artistas = ViewBag.Artistas as Dictionary<int, string> ?? new Dictionary<int, string>();
+}
 
 <h1>@ViewBag.Titulo</h1>
 
 <p class="d-flex gap-2">
-    <a class="btn btn-primary" asp-action="Create"><i class="bi bi-plus-lg"></i> @Textos["Nuevo"]</a>
+    <a class="btn btn-primary" asp-action="Create"><i class="bi bi-person-plus"></i> @Textos["NuevoEncargado"]</a>
     <a class="btn btn-secondary" asp-action="Enviar"><i class="bi bi-send"></i> @Textos["Enviar"]</a>
 </p>
 
+<!-- Filtros por nombre/correo y rol (sin recargar la página) -->
+<div class="row g-2 mb-3">
+    <div class="col-md-5">
+        <input id="filtroTexto" class="form-control" placeholder="@Textos["BuscarUsuario"]" oninput="filtrarUsuarios()" />
+    </div>
+    <div class="col-md-3">
+        <select id="filtroRol" class="form-select" onchange="filtrarUsuarios()">
+            <option value="">@Textos["TodosRoles"]</option>
+            <option value="Cliente">@Datos["Cliente"]</option>
+            <option value="Encargado">@Datos["Encargado"]</option>
+            <option value="Administrador">@Datos["Administrador"]</option>
+        </select>
+    </div>
+</div>
 
-<table class="table">
+<table class="table" id="tablaUsuarios">
     <thead>
         <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.IdUsuario)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Nombre)
-            </th>
+            <th>@Html.DisplayNameFor(model => model.Nombre)</th>
+            <th>@Html.DisplayNameFor(model => model.Email)</th>
+            <th>@Html.DisplayNameFor(model => model.IdRol)</th>
+            <th>@Comun["Artista"]</th>
+            <th>@Comun["Estado"]</th>
             <th></th>
         </tr>
     </thead>
     <tbody>
         @foreach (var item in Model)
         {
-            <tr>
+            var rol = item.IdRolNavigation?.Descripcion ?? "";
+            <tr data-texto="@((item.Nombre + " " + item.Email).ToLower())" data-rol="@rol">
+                <td>@item.Nombre</td>
+                <td>@item.Email</td>
+                <td>@Datos[rol]</td>
+                <td>@(item.IdArtista != null && artistas.ContainsKey(item.IdArtista.Value) ? artistas[item.IdArtista.Value] : "")</td>
                 <td>
-                    @Html.DisplayFor(modelItem => item.IdUsuario)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.Nombre)
+                    @if (item.Estado)
+                    {
+                        <span class="badge bg-success">@Comun["Activo"]</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">@Comun["Inactivo"]</span>
+                    }
                 </td>
                 <td>
                     <div class="btn-group btn-group-sm">
-                        <a class="btn btn-secondary" asp-action="Edit"
-                           asp-route-id="@item.IdArtista">@Comun["Editar"]</a>
-                        <a href="@Url.Action("Details", new { id = item.IdUsuario })" class="btn btn-info">
+                        <a class="btn btn-secondary" asp-action="Edit" asp-route-id="@item.IdUsuario">
+                            <i class="bi bi-pencil-fill"></i> @Comun["Editar"]
+                        </a>
+                        <a class="btn btn-info" asp-action="Details" asp-route-id="@item.IdUsuario">
                             <i class="bi bi-zoom-in"></i> @Comun["Detalle"]
                         </a>
-
-                        <a class="btn btn-danger" asp-action="Delete"
-                           asp-route-id="@item.IdArtista">@Comun["Eliminar"]</a>
                     </div>
                 </td>
             </tr>
@@ -47,3 +70,17 @@
     </tbody>
 </table>
 
+@section Scripts {
+    <script>
+        function filtrarUsuarios() {
+            let texto = $("#filtroTexto").val().trim().toLowerCase();
+            let rol = $("#filtroRol").val();
+            $("#tablaUsuarios tbody tr").each(function () {
+                let fila = $(this);
+                let coincide = (texto == "" || fila.attr("data-texto").includes(texto))
+                            && (rol == "" || fila.attr("data-rol") == rol);
+                fila.toggle(coincide);
+            });
+        }
+    </script>
+}
