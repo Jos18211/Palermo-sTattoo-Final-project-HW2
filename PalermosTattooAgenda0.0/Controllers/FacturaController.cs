@@ -122,7 +122,10 @@ namespace PalermosTattooAgenda0.Web.Controllers
                 return clave;
             }
 
-            var pdf = new ComprobanteFacturaPdf(factura, encargado?.Nombre, Texto).GeneratePdf();
+            // Logo opcional: si existe wwwroot/images/logo.png se muestra en el encabezado
+            var env = HttpContext.RequestServices.GetRequiredService<IWebHostEnvironment>();
+            var rutaLogo = Path.Combine(env.WebRootPath, "images", "logo.png");
+            var pdf = new ComprobanteFacturaPdf(factura, encargado?.Nombre, Texto, rutaLogo).GeneratePdf();
             // inline: se abre en el navegador, desde ahí se puede imprimir o descargar
             Response.Headers.ContentDisposition = $"inline; filename=Factura-{id}.pdf";
             return File(pdf, "application/pdf");

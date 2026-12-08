@@ -15,12 +15,14 @@ namespace PalermosTattooAgenda0.Web.Util
         private readonly FacturaDTO _factura;
         private readonly string? _encargado;
         private readonly Func<string, string> _t; // clave -> texto en el idioma activo
+        private readonly string? _rutaLogo;       // wwwroot/images/logo.png, si existe
 
-        public ComprobanteFacturaPdf(FacturaDTO factura, string? encargado, Func<string, string> textos)
+        public ComprobanteFacturaPdf(FacturaDTO factura, string? encargado, Func<string, string> textos, string? rutaLogo = null)
         {
             _factura = factura;
             _encargado = encargado;
             _t = textos;
+            _rutaLogo = rutaLogo != null && File.Exists(rutaLogo) ? rutaLogo : null;
         }
 
         private static string Colones(decimal? monto) => "₡" + (monto ?? 0).ToString("N2");
@@ -40,6 +42,10 @@ namespace PalermosTattooAgenda0.Web.Util
                 // Fuente incluida en QuestPDF (Lato): no depende de las fuentes instaladas en el servidor
                 page.DefaultTextStyle(x => x.FontSize(10).FontColor(GrisOscuro));
 
+                // Marca de agua: nombre del estudio en diagonal, detrás del contenido
+                page.Background().AlignCenter().AlignMiddle().Rotate(-35)
+                    .Text("PALERMO'S TATTOO").FontSize(70).Bold().FontColor("#FCE6D6");
+
                 page.Header().Element(Encabezado);
                 page.Content().PaddingVertical(15).Element(Contenido);
                 page.Footer().AlignCenter().Text(x =>
@@ -53,6 +59,8 @@ namespace PalermosTattooAgenda0.Web.Util
         {
             container.Row(row =>
             {
+                if (_rutaLogo != null)
+                    row.ConstantItem(70).PaddingRight(10).Image(_rutaLogo).FitArea();
                 row.RelativeItem().Column(col =>
                 {
                     col.Item().Text("PALERMO'S TATTOO").FontSize(22).Bold().FontColor(Naranja);
