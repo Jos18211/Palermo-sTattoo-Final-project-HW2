@@ -221,4 +221,7 @@
   <data name="TodosServicios" xml:space="preserve">
     <value>All services</value>
   </data>
+  <data name="PasoCliente" xml:space="preserve">
+    <value>Choose the customer</value>
+  </data>
 </root>

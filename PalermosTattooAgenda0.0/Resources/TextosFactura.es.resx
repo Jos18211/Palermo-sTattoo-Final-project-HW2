@@ -194,4 +194,10 @@
   <data name="CorreoCuerpo" xml:space="preserve">
     <value>Hola {0}, adjuntamos la factura #{1} por un total de {2}.</value>
   </data>
+  <data name="PasoDatos" xml:space="preserve">
+    <value>Datos de la factura</value>
+  </data>
+  <data name="PasoDetalle" xml:space="preserve">
+    <value>Servicios y productos</value>
+  </data>
 </root>

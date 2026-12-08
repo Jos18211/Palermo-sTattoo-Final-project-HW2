@@ -22,78 +22,90 @@
     {
         <input type="hidden" name="idProforma" value="@Model.IdFactura" />
     }
-    <div class="card">
-        <div class="card-header">
-            <div class="col">
-                @if (esProforma)
-                {
-                    <span class="badge bg-warning text-dark fs-6">@Textos["FacturarProforma"] #@Model.IdFactura</span>
-                }
-                else
-                {
-                    <button class="btn btn-info" style="margin-left: 1em" type="button" onclick="onClearForm()">@Textos["Nueva"]</button>
-                }
-            </div>
-        </div>
+    <!-- Encabezado: título y, según el caso, la proforma que se factura o el botón Nueva -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h1 class="mb-0">@Textos["Factura"]</h1>
+        @if (esProforma)
+        {
+            <span class="badge bg-warning text-dark fs-6">@Textos["FacturarProforma"] #@Model.IdFactura</span>
+        }
+        else
+        {
+            <button class="btn btn-info" type="button" onclick="onClearForm()">@Textos["Nueva"]</button>
+        }
+    </div>
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <!-- 1. Datos de la factura -->
+    <div class="card card-detalle mb-3">
+        <div class="card-header"><span class="paso">1</span> @Textos["PasoDatos"]</div>
         <div class="card-body">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-2">
-                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-                        <div class="form-group">
-                            <label asp-for="IdFactura" class="control-label fw-normal"></label>
-                            <input asp-for="IdFactura" class="form-control form-control-sm" value="@ViewBag.CurrentReceipt" readonly />
-                            <span asp-validation-for="IdFactura" class="text-danger"></span>
-                        </div>
-                        <div class="form-group">
-                            <label asp-for="FechaFactura" class="control-label fw-normal"></label>
-                            <input asp-for="FechaFactura" type="text" class="form-control form-control-sm" value="@DateTime.Today.ToString(Comun["FormatoFecha"])" readonly />
-                            <span asp-validation-for="FechaFactura" class="text-danger"></span>
-                        </div>
-                        <div class="form-group">
-                            <label asp-for="IdCliente" class="control-label"></label>
-                            @if (esProforma)
-                            {
-                                <!-- En la proforma el cliente es el de la cita, no se cambia -->
-                                <input class="form-control form-control-sm" value="@Model.IdClienteNavigation.Nombre" readonly />
-                            }
-                            else
-                            {
-                                <input id="ClienteBuscar" type="text" autocomplete="off" class="form-control form-control-sm" placeholder="@Textos["NombreCliente"]" />
-                            }
-                            <input asp-for="IdCliente" type="hidden" />
-                            <span asp-validation-for="IdCliente" class="text-danger"></span>
-                            <!-- Datos del cliente seleccionado -->
-                            <small id="ClienteNombre" class="d-block">@(esProforma ? Model.IdClienteNavigation.Nombre : "")</small>
-                            <small id="ClienteEmail" class="d-block text-muted">@(esProforma ? Model.IdClienteNavigation.Email : "")</small>
-                        </div>
-                        <div class="form-group">
-                            <label class="control-label">@Comun["Artista"]</label>
-                            <input class="form-control form-control-sm" value="@ViewBag.NombreSucursal" readonly />
-                            <input asp-for="IdArtista" type="hidden" />
-                        </div>
-                        <div class="form-group">
-                            <label class="control-label">@Textos["Encargado"]</label>
-                            <input class="form-control form-control-sm" value="@ViewBag.NombreEncargado" readonly />
-                        </div>
-                        <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#myModal" onclick="">@Textos["AgregarProductoServicio"]</button>
-                    </div>
-                    <div class="col-md-10">
-                        <!-- Detail View -->
-                        <div id="detalleFacturaView">
-                            <!-- Solamente se muestra la primera vez como efecto visual-->
-                            @await Html.PartialAsync("_DetailFactura", Model?.FacturaDetalle ?? new List<FacturaDetalleDTO>())
-                        </div>
-                    </div>
+            <div class="row g-3">
+                <div class="col-md-2">
+                    <label asp-for="IdFactura" class="form-label"></label>
+                    <input asp-for="IdFactura" class="form-control" value="@ViewBag.CurrentReceipt" readonly />
+                    <span asp-validation-for="IdFactura" class="text-danger"></span>
+                </div>
+                <div class="col-md-2">
+                    <label asp-for="FechaFactura" class="form-label"></label>
+                    <input asp-for="FechaFactura" type="text" class="form-control" value="@DateTime.Today.ToString(Comun["FormatoFecha"])" readonly />
+                    <span asp-validation-for="FechaFactura" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="IdCliente" class="form-label"></label>
+                    @if (esProforma)
+                    {
+                        <!-- En la proforma el cliente es el de la cita, no se cambia -->
+                        <input class="form-control" value="@Model.IdClienteNavigation.Nombre" readonly />
+                    }
+                    else
+                    {
+                        <input id="ClienteBuscar" type="text" autocomplete="off" class="form-control" placeholder="@Textos["NombreCliente"]" />
+                    }
+                    <input asp-for="IdCliente" type="hidden" />
+                    <span asp-validation-for="IdCliente" class="text-danger"></span>
+                    <!-- Datos del cliente seleccionado -->
+                    <small id="ClienteNombre" class="d-block">@(esProforma ? Model.IdClienteNavigation.Nombre : "")</small>
+                    <small id="ClienteEmail" class="d-block text-muted">@(esProforma ? Model.IdClienteNavigation.Email : "")</small>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">@Comun["Artista"]</label>
+                    <input class="form-control" value="@ViewBag.NombreSucursal" readonly />
+                    <input asp-for="IdArtista" type="hidden" />
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">@Textos["Encargado"]</label>
+                    <input class="form-control" value="@ViewBag.NombreEncargado" readonly />
                 </div>
             </div>
         </div>
-        <div class="card-footer ">
-            <!-- Pago: obligatorio al facturar; en efectivo se calcula el vuelto -->
-            <div class="row g-2 align-items-end">
+    </div>
+
+    <!-- 2. Servicios y productos -->
+    <div class="card card-detalle mb-3">
+        <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span><span class="paso">2</span> @Textos["PasoDetalle"]</span>
+            <button type="button" class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#myModal">
+                <i class="bi bi-plus-circle"></i> @Textos["AgregarProductoServicio"]
+            </button>
+        </div>
+        <div class="card-body">
+            <!-- Detail View -->
+            <div id="detalleFacturaView">
+                <!-- Solamente se muestra la primera vez como efecto visual-->
+                @await Html.PartialAsync("_DetailFactura", Model?.FacturaDetalle ?? new List<FacturaDetalleDTO>())
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Pago: obligatorio al facturar; en efectivo se calcula el vuelto -->
+    <div class="card card-detalle mb-3">
+        <div class="card-header"><span class="paso">3</span> @Textos["Pago"]</div>
+        <div class="card-body">
+            <div class="row g-3 align-items-end">
                 <div class="col-md-3">
                     <label asp-for="MetodoPago" class="form-label">@Textos["MetodoPago"]</label>
-                    <select asp-for="MetodoPago" class="form-select form-select-sm" onchange="calcularVuelto()">
+                    <select asp-for="MetodoPago" class="form-select" onchange="calcularVuelto()">
                         <option value="">@Textos["SeleccioneMetodo"]</option>
                         <option value="Efectivo">@Datos["Efectivo"]</option>
                         <option value="Tarjeta">@Datos["Tarjeta"]</option>
@@ -103,14 +115,14 @@
                 <div class="col-md-3 pago-efectivo d-none">
                     <label asp-for="MontoRecibido" class="form-label">@Textos["MontoRecibido"]</label>
                     <input asp-for="MontoRecibido" type="number" min="0" step="0.01"
-                           class="form-control form-control-sm" oninput="calcularVuelto()" />
+                           class="form-control" oninput="calcularVuelto()" />
                 </div>
                 <div class="col-md-3 pago-efectivo d-none">
                     <label class="form-label">@Textos["Vuelto"]</label>
-                    <input id="vueltoCalculado" class="form-control form-control-sm fw-bold" readonly />
+                    <input id="vueltoCalculado" class="form-control fw-bold" readonly />
                 </div>
                 <div class="col text-end">
-                    <input type="submit" value="@Textos["Guardar"]" class="btn btn-primary" />
+                    <input type="submit" value="@Textos["Guardar"]" class="btn btn-primary btn-lg" />
                 </div>
             </div>
         </div>

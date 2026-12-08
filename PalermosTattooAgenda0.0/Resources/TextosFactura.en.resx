@@ -194,4 +194,10 @@
   <data name="CorreoCuerpo" xml:space="preserve">
     <value>Hello {0}, please find attached invoice #{1} for a total of {2}.</value>
   </data>
+  <data name="PasoDatos" xml:space="preserve">
+    <value>Invoice details</value>
+  </data>
+  <data name="PasoDetalle" xml:space="preserve">
+    <value>Services and products</value>
+  </data>
 </root>
