@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -74,6 +74,6 @@
     <value>El encargado queda asignado al artista seleccionado y solo verá sus reservas y facturas.</value>
   </data>
   <data name="SoloLectura" xml:space="preserve">
-    <value>El correo, la identificación y el rol no se pueden cambiar.</value>
+    <value>El correo y la identificación no se pueden cambiar. El rol se cambia entre Cliente y Encargado; el administrador es único.</value>
   </data>
 </root>

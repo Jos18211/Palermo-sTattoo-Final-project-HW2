@@ -27,15 +27,27 @@
                         </div>
                         <div class="col-md-3 mb-3">
                             <label asp-for="IdRol" class="form-label"></label>
-                            <input class="form-control" value="@Datos[rol]" readonly disabled />
+                            @if (Model.IdRol == 3)
+                            {
+                                @* El administrador es único: su rol no se cambia *@
+                                <input class="form-control" value="@Datos[rol]" readonly disabled />
+                                <input type="hidden" asp-for="IdRol" />
+                            }
+                            else
+                            {
+                                <select asp-for="IdRol" class="form-select" id="IdRol">
+                                    <option value="1">@Datos["Cliente"]</option>
+                                    <option value="2">@Datos["Encargado"]</option>
+                                </select>
+                            }
                         </div>
                     </div>
                     <p class="text-muted small">@Textos["SoloLectura"]</p>
 
                     <div class="row">
-                        @if (Model.IdRol == 2)
+                        @if (Model.IdRol != 3)
                         {
-                            <div class="col-md-6 mb-3">
+                            <div class="col-md-6 mb-3" id="grupoArtista" style="@(Model.IdRol == 2 ? "" : "display:none")">
                                 <label asp-for="IdArtista" class="form-label"></label>
                                 <select asp-for="IdArtista" asp-items="ViewBag.ListArtistas" class="form-select">
                                     <option value="">@Comun["SeleccioneArtista"]</option>
@@ -87,4 +99,10 @@
 </div>
 @section Scripts {
     @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+    <script>
+        // El artista solo aplica cuando el rol es Encargado
+        $('#IdRol').on('change', function () {
+            $('#grupoArtista').toggle($(this).val() == '2');
+        });
+    </script>
 }

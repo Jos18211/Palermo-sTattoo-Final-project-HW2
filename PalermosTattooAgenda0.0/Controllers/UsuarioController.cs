@@ -162,7 +162,9 @@ namespace PalermosTattooAgenda0.Web.Controllers
             vm.IdUsuario = usuario.IdUsuario;
             vm.Identificacion = usuario.Identificacion;
             vm.Email = usuario.Email;
-            vm.IdRol = usuario.IdRol;
+            // El rol se puede cambiar entre Cliente y Encargado; el administrador conserva el suyo
+            if (usuario.IdRol == 3 || (vm.IdRol != 1 && vm.IdRol != 2))
+                vm.IdRol = usuario.IdRol;
 
             if (vm.IdRol == 2 && vm.IdArtista == null)
                 ModelState.AddModelError(nameof(vm.IdArtista), _textos["SeleccioneArtista"].Value);
@@ -181,7 +183,8 @@ namespace PalermosTattooAgenda0.Web.Controllers
             usuario.Direccion = vm.Direccion;
             usuario.FechaNacimiento = vm.FechaNacimiento!.Value;
             usuario.Estado = vm.Estado;
-            usuario.IdArtista = vm.IdRol == 2 ? vm.IdArtista : usuario.IdArtista;
+            usuario.IdRol = vm.IdRol;
+            usuario.IdArtista = vm.IdRol == 2 ? vm.IdArtista : null;
             await _serviceUsuario.ActualizarUsuarioAsync(usuario);
 
             TempData["Mensaje"] = SweetAlertHelper.Mensaje(

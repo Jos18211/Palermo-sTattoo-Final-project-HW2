@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -74,6 +74,6 @@
     <value>The staff member is assigned to the selected artist and will only see its bookings and invoices.</value>
   </data>
   <data name="SoloLectura" xml:space="preserve">
-    <value>Email, ID number and role cannot be changed.</value>
+    <value>Email and ID cannot be changed. The role can be switched between Client and Manager; there is only one administrator.</value>
   </data>
 </root>

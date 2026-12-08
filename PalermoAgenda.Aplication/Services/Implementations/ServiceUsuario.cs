@@ -128,8 +128,14 @@ namespace PalermoAgenda.Application.Services.Implementations
             entity.Direccion = dto.Direccion;
             entity.FechaNacimiento = dto.FechaNacimiento;
             entity.Estado = dto.Estado;
+            // El administrador es único: su rol no cambia y nadie pasa a ser administrador.
+            // Entre Cliente (1) y Encargado (2) sí se puede cambiar.
+            if (entity.IdRol != 3 && (dto.IdRol == 1 || dto.IdRol == 2))
+                entity.IdRol = dto.IdRol;
             if (entity.IdRol == 2 && dto.IdArtista != null)
                 entity.IdArtista = dto.IdArtista;
+            else if (entity.IdRol == 1)
+                entity.IdArtista = null;      // un cliente no pertenece a ningún artista
             await _repository.UpdateAsync();
         }
 
