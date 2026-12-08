@@ -1,4 +1,4 @@
-using PalermoAgenda.Application.DTOs;
+﻿using PalermoAgenda.Application.DTOs;
 using QuestPDF.Fluent;
 using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
@@ -16,9 +16,12 @@ namespace PalermosTattooAgenda0.Web.Util
         private readonly string? _encargado;
         private readonly Func<string, string> _t; // clave -> texto en el idioma activo
         private readonly string? _rutaLogo;       // wwwroot/images/logo.png, si existe
+        private readonly string? _rutaMarcaAgua;  // wwwroot/images/logo-marca-agua.png, si existe
 
-        public ComprobanteFacturaPdf(FacturaDTO factura, string? encargado, Func<string, string> textos, string? rutaLogo = null)
+        public ComprobanteFacturaPdf(FacturaDTO factura, string? encargado, Func<string, string> textos,
+                                     string? rutaLogo = null, string? rutaMarcaAgua = null)
         {
+            _rutaMarcaAgua = rutaMarcaAgua != null && File.Exists(rutaMarcaAgua) ? rutaMarcaAgua : null;
             _factura = factura;
             _encargado = encargado;
             _t = textos;
@@ -42,9 +45,13 @@ namespace PalermosTattooAgenda0.Web.Util
                 // Fuente incluida en QuestPDF (Lato): no depende de las fuentes instaladas en el servidor
                 page.DefaultTextStyle(x => x.FontSize(10).FontColor(GrisOscuro));
 
-                // Marca de agua: nombre del estudio en diagonal, detrás del contenido
-                page.Background().AlignCenter().AlignMiddle().Rotate(-35)
-                    .Text("PALERMO'S TATTOO").FontSize(70).Bold().FontColor("#FCE6D6");
+                // Marca de agua detrás del contenido: el logo del estudio (PNG ya tenue y transparente).
+                // Si no está la imagen, el nombre del estudio en diagonal.
+                if (_rutaMarcaAgua != null)
+                    page.Background().AlignCenter().AlignMiddle().Width(380).Image(_rutaMarcaAgua).FitWidth();
+                else
+                    page.Background().AlignCenter().AlignMiddle().Rotate(-35)
+                        .Text("PALERMO'S TATTOO").FontSize(70).Bold().FontColor("#FCE6D6");
 
                 page.Header().Element(Encabezado);
                 page.Content().PaddingVertical(15).Element(Contenido);

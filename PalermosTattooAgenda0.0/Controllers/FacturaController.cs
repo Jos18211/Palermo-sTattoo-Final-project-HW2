@@ -140,7 +140,8 @@ namespace PalermosTattooAgenda0.Web.Controllers
             // Logo opcional: si existe wwwroot/images/logo.png se muestra en el encabezado
             var env = HttpContext.RequestServices.GetRequiredService<IWebHostEnvironment>();
             var rutaLogo = Path.Combine(env.WebRootPath, "images", "logo.png");
-            return new ComprobanteFacturaPdf(factura, encargado?.Nombre, Texto, rutaLogo).GeneratePdf();
+            var rutaMarcaAgua = Path.Combine(env.WebRootPath, "images", "logo-marca-agua.png");
+            return new ComprobanteFacturaPdf(factura, encargado?.Nombre, Texto, rutaLogo, rutaMarcaAgua).GeneratePdf();
         }
 
         // Al facturar en firme se le envía al cliente el comprobante en PDF.
