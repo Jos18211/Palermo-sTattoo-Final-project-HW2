@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -6,6 +6,7 @@ using PalermoAgenda.Application.DTOs;
 using PalermoAgenda.Application.Services.Interfaces;
 using PalermosTattooAgenda0.Web.Util;
 using PalermosTattooAgenda0.Web.Resources;
+using System.Security.Claims;
 
 namespace PalermosTattooAgenda0.Web.Controllers
 {
@@ -16,22 +17,36 @@ namespace PalermosTattooAgenda0.Web.Controllers
         private readonly IServiceHorario _serviceHorario;
         private readonly IServiceBloqueo _serviceBloqueo;
         private readonly IServiceArtista _serviceArtista;
+        private readonly IServiceUsuario _serviceUsuario;
         private readonly IStringLocalizer<TextosHorario> _textos;
 
         public HorarioController(IServiceHorario serviceHorario,
                                  IServiceBloqueo serviceBloqueo,
                                  IServiceArtista serviceArtista,
+                                 IServiceUsuario serviceUsuario,
             IStringLocalizer<TextosHorario> textos)
         {
             _serviceHorario = serviceHorario;
             _serviceBloqueo = serviceBloqueo;
             _serviceArtista = serviceArtista;
+            _serviceUsuario = serviceUsuario;
             _textos = textos;
+        }
+
+        // El encargado solo gestiona su artista; el administrador, todos (null)
+        private async Task<int?> ArtistaDelEncargado()
+        {
+            if (!User.IsInRole("Encargado")) return null;
+            var encargado = await _serviceUsuario.FindByIdAsync(int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!));
+            return encargado.IdArtista ?? 0;
         }
 
         private async Task CargarSucursales(int? seleccionada)
         {
             var sucursales = await _serviceArtista.ListAsync();
+            var propio = await ArtistaDelEncargado();
+            if (propio.HasValue)
+                sucursales = sucursales.Where(a => a.IdArtista == propio.Value).ToList();
             ViewBag.ListSucursales = new SelectList(sucursales,
                 nameof(ArtistaDTO.IdArtista), nameof(ArtistaDTO.Nombre), seleccionada);
         }
@@ -42,6 +57,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
             if (TempData.ContainsKey("Mensaje"))
                 ViewBag.NotificationMessage = TempData["Mensaje"];
 
+            idArtista = await ArtistaDelEncargado() ?? idArtista;
             await CargarSucursales(idArtista);
             ViewBag.IdArtista = idArtista;
             ViewBag.Horarios = new List<HorarioDTO>();
@@ -59,7 +75,8 @@ namespace PalermosTattooAgenda0.Web.Controllers
         public async Task<IActionResult> Details(int id)
         {
             var dto = await _serviceHorario.FindByIdAsync(id);
-            if (dto == null) return RedirectToAction(nameof(Index));
+            var propio = await ArtistaDelEncargado();
+            if (dto == null || (propio.HasValue && dto.IdArtista != propio.Value)) return RedirectToAction(nameof(Index));
             return View(dto);
         }
 
@@ -67,13 +84,15 @@ namespace PalermosTattooAgenda0.Web.Controllers
         public async Task<IActionResult> DetailsBloqueo(int id)
         {
             var dto = await _serviceBloqueo.FindByIdAsync(id);
-            if (dto == null) return RedirectToAction(nameof(Index));
+            var propio = await ArtistaDelEncargado();
+            if (dto == null || (propio.HasValue && dto.IdArtista != propio.Value)) return RedirectToAction(nameof(Index));
             return View(dto);
         }
 
         // GET: Horario/Create?idArtista=1
         public async Task<IActionResult> Create(int? idArtista)
         {
+            idArtista = await ArtistaDelEncargado() ?? idArtista;
             await CargarSucursales(idArtista);
             return View(new HorarioDTO
             {
@@ -88,6 +107,8 @@ namespace PalermosTattooAgenda0.Web.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(HorarioDTO dto)
         {
+            // El encargado no puede registrar horarios de otro artista
+            dto.IdArtista = await ArtistaDelEncargado() ?? dto.IdArtista;
             // Reglas de negocio: fecha vigente y sobreposiciones (capa de servicio)
             if (ModelState.IsValid)
             {
@@ -113,6 +134,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
         // GET: Horario/CreateBloqueo?idArtista=1
         public async Task<IActionResult> CreateBloqueo(int? idArtista)
         {
+            idArtista = await ArtistaDelEncargado() ?? idArtista;
             await CargarSucursales(idArtista);
             return View(new BloqueoDTO
             {
@@ -127,6 +149,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> CreateBloqueo(BloqueoDTO dto)
         {
+            dto.IdArtista = await ArtistaDelEncargado() ?? dto.IdArtista;
             if (ModelState.IsValid)
             {
                 var error = await _serviceBloqueo.ValidarAsync(dto);
