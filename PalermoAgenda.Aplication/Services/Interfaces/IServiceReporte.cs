@@ -1,0 +1,15 @@
+﻿using PalermoAgenda.Application.DTOs;
+
+namespace PalermoAgenda.Application.Services.Interfaces
+{
+    public interface IServiceReporte
+    {
+        Task<GraficoDTO> VentasPorProductoAsync(DateOnly desde, DateOnly hasta, int? idArtista);
+        Task<GraficoDTO> ReservasPorServicioAsync(DateOnly desde, DateOnly hasta, int? idArtista);
+        Task<GraficoDTO> ReservasPorArtistaAsync(DateOnly desde, DateOnly hasta, int? idArtista);
+        Task<GraficoDTO> ServiciosPorArtistaAsync(DateOnly desde, DateOnly hasta, int? idArtista);
+        Task<GraficoDTO> IngresosPorMesAsync(DateOnly desde, DateOnly hasta, int? idArtista);
+        Task<GraficoDTO> MetodosPagoAsync(DateOnly desde, DateOnly hasta, int? idArtista);
+        Task<GraficoDTO> PerdidasPorArtistaAsync(DateOnly desde, DateOnly hasta, int? idArtista);
+    }
+}

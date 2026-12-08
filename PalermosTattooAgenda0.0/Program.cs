@@ -52,6 +52,7 @@ builder.Services.AddTransient<IRepositoryHorario, RepositoryHorario>();
 builder.Services.AddTransient<IRepositoryBloqueo, RepositoryBloqueo>();
 builder.Services.AddTransient<IRepositoryUsuario, RepositoryUsuario>();
 builder.Services.AddTransient<IRepositoryCategoria, RepositoryCategoria>();
+builder.Services.AddTransient<IRepositoryReporte, RepositoryReporte>();
 
 
 //Services
@@ -69,6 +70,7 @@ builder.Services.AddTransient<IServiceCategoria, ServiceCategoria>();
 builder.Services.AddTransient <IServiceCorreo, ServiceCorreo> ();
 builder.Services.AddTransient<IServiceRecordatorio, ServiceRecordatorio>();
 builder.Services.AddTransient<IServiceTokenCita, ServiceTokenCita>();
+builder.Services.AddTransient<IServiceReporte, ServiceReporte>();
 //Configurar Automapper
 builder.Services.AddAutoMapper(config =>
 {

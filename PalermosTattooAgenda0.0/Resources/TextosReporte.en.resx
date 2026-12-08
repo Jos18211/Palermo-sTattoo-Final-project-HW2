@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Titulo" xml:space="preserve">
+    <value>Reports</value>
+  </data>
+  <data name="Desde" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="Hasta" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="Consultar" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="SoloSuArtista" xml:space="preserve">
+    <value>Only data for your artist is shown.</value>
+  </data>
+  <data name="VentasPorProducto" xml:space="preserve">
+    <value>Sales by product</value>
+  </data>
+  <data name="VentasPorProductoNota" xml:space="preserve">
+    <value>Units sold in final invoices</value>
+  </data>
+  <data name="ReservasPorServicio" xml:space="preserve">
+    <value>Bookings by service</value>
+  </data>
+  <data name="ReservasPorArtista" xml:space="preserve">
+    <value>Bookings by artist</value>
+  </data>
+  <data name="ServiciosPorArtista" xml:space="preserve">
+    <value>Services by artist</value>
+  </data>
+  <data name="ServiciosPorArtistaNota" xml:space="preserve">
+    <value>Each artist's bookings by service</value>
+  </data>
+  <data name="NotaReservas" xml:space="preserve">
+    <value>Cancelled bookings are not counted</value>
+  </data>
+  <data name="SinDatos" xml:space="preserve">
+    <value>There is no data for the selected period</value>
+  </data>
+  <data name="Producto" xml:space="preserve">
+    <value>Product</value>
+  </data>
+  <data name="Unidades" xml:space="preserve">
+    <value>Units</value>
+  </data>
+  <data name="Monto" xml:space="preserve">
+    <value>Amount</value>
+  </data>
+  <data name="Reservas" xml:space="preserve">
+    <value>Bookings</value>
+  </data>
+  <data name="Nombre" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="IngresosPorMes" xml:space="preserve">
+    <value>Revenue by month</value>
+  </data>
+  <data name="IngresosPorMesNota" xml:space="preserve">
+    <value>Total of final invoices, VAT included</value>
+  </data>
+  <data name="Ingresos" xml:space="preserve">
+    <value>Revenue</value>
+  </data>
+  <data name="MetodosPago" xml:space="preserve">
+    <value>Payment methods</value>
+  </data>
+  <data name="MetodosPagoNota" xml:space="preserve">
+    <value>Final invoices by how the customer paid</value>
+  </data>
+  <data name="Metodo" xml:space="preserve">
+    <value>Method</value>
+  </data>
+  <data name="Facturas" xml:space="preserve">
+    <value>Invoices</value>
+  </data>
+  <data name="SinRegistrar" xml:space="preserve">
+    <value>Not recorded</value>
+  </data>
+  <data name="PerdidasPorArtista" xml:space="preserve">
+    <value>Cancellations and no-shows by artist</value>
+  </data>
+  <data name="PerdidasPorArtistaNota" xml:space="preserve">
+    <value>Bookings that were not attended</value>
+  </data>
+  <data name="Canceladas" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="NoAsistio" xml:space="preserve">
+    <value>No-show</value>
+  </data>
+</root>

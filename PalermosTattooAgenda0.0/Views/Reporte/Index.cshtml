@@ -1,0 +1,344 @@
+﻿@using PalermoAgenda.Application.DTOs
+@{
+    ViewData["Title"] = Textos["Titulo"].Value;
+    DateOnly desde = ViewBag.Desde;
+    DateOnly hasta = ViewBag.Hasta;
+    GraficoDTO ventas = ViewBag.VentasPorProducto;
+    GraficoDTO porServicio = ViewBag.ReservasPorServicio;
+    GraficoDTO porArtista = ViewBag.ReservasPorArtista;
+    GraficoDTO serviciosArtista = ViewBag.ServiciosPorArtista;
+    GraficoDTO ingresos = ViewBag.IngresosPorMes;
+    GraficoDTO metodos = ViewBag.MetodosPago;
+    GraficoDTO perdidas = ViewBag.PerdidasPorArtista;
+    // Métodos de pago: se traducen con los textos de datos (Efectivo, Tarjeta...) o del módulo (SinRegistrar)
+    string Metodo(string m) => Datos[m].ResourceNotFound ? Textos[m].Value : Datos[m].Value;
+    var hayIngresos = ingresos.Series[0].Valores.Any(x => x > 0);
+
+    // Para Chart.js: los nombres de serie "Unidades", "Monto" y "Reservas" se traducen;
+    // los nombres de servicio no están en el recurso y quedan igual
+    object ParaGrafico(GraficoDTO g) => new
+    {
+        etiquetas = g.Etiquetas,
+        series = g.Series.Select(s => new { nombre = Textos[s.Nombre].Value, valores = s.Valores })
+    };
+    object ParaGraficoMetodos(GraficoDTO g) => new
+    {
+        etiquetas = g.Etiquetas.Select(Metodo),
+        series = g.Series.Select(s => new { nombre = Textos[s.Nombre].Value, valores = s.Valores })
+    };
+}
+
+<h1><i class="bi bi-bar-chart-fill"></i> @Textos["Titulo"]</h1>
+
+<!-- Período del reporte -->
+<form asp-action="Index" method="get" class="row g-2 align-items-end mb-3">
+    <div class="col-auto">
+        <label class="form-label" for="desde">@Textos["Desde"]</label>
+        <input id="desde" name="desde" type="date" class="form-control" value="@desde.ToString("yyyy-MM-dd")" />
+    </div>
+    <div class="col-auto">
+        <label class="form-label" for="hasta">@Textos["Hasta"]</label>
+        <input id="hasta" name="hasta" type="date" class="form-control" value="@hasta.ToString("yyyy-MM-dd")" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary"><i class="bi bi-search"></i> @Textos["Consultar"]</button>
+    </div>
+    @if (User.IsInRole("Encargado"))
+    {
+        <div class="col-12 form-text">@Textos["SoloSuArtista"]</div>
+    }
+</form>
+
+<div class="row g-3">
+    <!-- Ingresos por mes (línea, ancho completo) -->
+    <div class="col-12">
+        <div class="card card-detalle">
+            <div class="card-header">
+                <i class="bi bi-graph-up"></i> @Textos["IngresosPorMes"]
+                <small class="text-muted d-block">@Textos["IngresosPorMesNota"]</small>
+            </div>
+            <div class="card-body">
+                @if (!hayIngresos)
+                {
+                    <p class="text-muted">@Textos["SinDatos"]</p>
+                }
+                else
+                {
+                    <div style="height:280px"><canvas id="graficoIngresos"></canvas></div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. Ventas por producto -->
+    <div class="col-lg-6">
+        <div class="card card-detalle h-100">
+            <div class="card-header">
+                <i class="bi bi-bag"></i> @Textos["VentasPorProducto"]
+                <small class="text-muted d-block">@Textos["VentasPorProductoNota"]</small>
+            </div>
+            <div class="card-body">
+                @if (ventas.Etiquetas.Count == 0)
+                {
+                    <p class="text-muted">@Textos["SinDatos"]</p>
+                }
+                else
+                {
+                    <canvas id="graficoVentas"></canvas>
+                    <table class="table table-sm mt-3 mb-0">
+                        <thead>
+                            <tr><th>@Textos["Producto"]</th><th class="text-end">@Textos["Unidades"]</th><th class="text-end">@Textos["Monto"]</th></tr>
+                        </thead>
+                        <tbody>
+                            @for (int i = 0; i < ventas.Etiquetas.Count; i++)
+                            {
+                                <tr>
+                                    <td>@ventas.Etiquetas[i]</td>
+                                    <td class="text-end">@ventas.Series[0].Valores[i].ToString("N0")</td>
+                                    <td class="text-end">&#8353;@ventas.Series[1].Valores[i].ToString("N2")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Reservas por servicio -->
+    <div class="col-lg-6">
+        <div class="card card-detalle h-100">
+            <div class="card-header">
+                <i class="bi bi-tag"></i> @Textos["ReservasPorServicio"]
+                <small class="text-muted d-block">@Textos["NotaReservas"]</small>
+            </div>
+            <div class="card-body">
+                @if (porServicio.Etiquetas.Count == 0)
+                {
+                    <p class="text-muted">@Textos["SinDatos"]</p>
+                }
+                else
+                {
+                    <canvas id="graficoPorServicio"></canvas>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Reservas por artista -->
+    <div class="col-lg-6">
+        <div class="card card-detalle h-100">
+            <div class="card-header">
+                <i class="bi bi-brush"></i> @Textos["ReservasPorArtista"]
+                <small class="text-muted d-block">@Textos["NotaReservas"]</small>
+            </div>
+            <div class="card-body">
+                @if (porArtista.Etiquetas.Count == 0)
+                {
+                    <p class="text-muted">@Textos["SinDatos"]</p>
+                }
+                else
+                {
+                    <div style="max-width:380px;margin:auto"><canvas id="graficoPorArtista"></canvas></div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Servicios por artista (barras apiladas) -->
+    <div class="col-lg-6">
+        <div class="card card-detalle h-100">
+            <div class="card-header">
+                <i class="bi bi-diagram-3"></i> @Textos["ServiciosPorArtista"]
+                <small class="text-muted d-block">@Textos["ServiciosPorArtistaNota"]</small>
+            </div>
+            <div class="card-body">
+                @if (serviciosArtista.Etiquetas.Count == 0)
+                {
+                    <p class="text-muted">@Textos["SinDatos"]</p>
+                }
+                else
+                {
+                    <canvas id="graficoServiciosArtista"></canvas>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Métodos de pago -->
+    <div class="col-lg-6">
+        <div class="card card-detalle h-100">
+            <div class="card-header">
+                <i class="bi bi-credit-card"></i> @Textos["MetodosPago"]
+                <small class="text-muted d-block">@Textos["MetodosPagoNota"]</small>
+            </div>
+            <div class="card-body">
+                @if (metodos.Etiquetas.Count == 0)
+                {
+                    <p class="text-muted">@Textos["SinDatos"]</p>
+                }
+                else
+                {
+                    <div style="max-width:380px;margin:auto"><canvas id="graficoMetodos"></canvas></div>
+                    <table class="table table-sm mt-3 mb-0">
+                        <thead>
+                            <tr><th>@Textos["Metodo"]</th><th class="text-end">@Textos["Facturas"]</th><th class="text-end">@Textos["Monto"]</th></tr>
+                        </thead>
+                        <tbody>
+                            @for (int i = 0; i < metodos.Etiquetas.Count; i++)
+                            {
+                                <tr>
+                                    <td>@Metodo(metodos.Etiquetas[i])</td>
+                                    <td class="text-end">@metodos.Series[0].Valores[i].ToString("N0")</td>
+                                    <td class="text-end">&#8353;@metodos.Series[1].Valores[i].ToString("N2")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Cancelaciones y no asistencias por artista -->
+    <div class="col-lg-6">
+        <div class="card card-detalle h-100">
+            <div class="card-header">
+                <i class="bi bi-x-octagon"></i> @Textos["PerdidasPorArtista"]
+                <small class="text-muted d-block">@Textos["PerdidasPorArtistaNota"]</small>
+            </div>
+            <div class="card-body">
+                @if (perdidas.Etiquetas.Count == 0)
+                {
+                    <p class="text-muted">@Textos["SinDatos"]</p>
+                }
+                else
+                {
+                    <canvas id="graficoPerdidas"></canvas>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script>
+        // Un color por barra o por serie
+        const colores = ['#0D6EFD', '#198754', '#F0AD4E', '#DC3545', '#6F42C1', '#0DCAF0', '#FD7E14', '#20C997', '#6C757D', '#D63384'];
+
+        // Datos serializados desde el controlador (sin armar texto a mano: soporta comas y comillas)
+        const ventas = @Json.Serialize(ParaGrafico(ventas));
+        const porServicio = @Json.Serialize(ParaGrafico(porServicio));
+        const porArtista = @Json.Serialize(ParaGrafico(porArtista));
+        const serviciosArtista = @Json.Serialize(ParaGrafico(serviciosArtista));
+        const ingresos = @Json.Serialize(ParaGrafico(ingresos));
+        const metodos = @Json.Serialize(ParaGraficoMetodos(metodos));
+        const perdidas = @Json.Serialize(ParaGrafico(perdidas));
+        const colones = n => '₡' + Number(n).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+        // Barras con una sola serie: cada barra de un color
+        function barras(id, datos, horizontal) {
+            const canvas = document.getElementById(id);
+            if (!canvas) return;   // sin datos no se dibuja
+            const serie = datos.series[0];
+            new Chart(canvas, {
+                type: 'bar',
+                data: {
+                    labels: datos.etiquetas,
+                    datasets: [{
+                        label: serie.nombre,
+                        data: serie.valores,
+                        backgroundColor: datos.etiquetas.map((_, i) => colores[i % colores.length])
+                    }]
+                },
+                options: {
+                    indexAxis: horizontal ? 'y' : 'x',
+                    plugins: { legend: { display: false } },
+                    scales: { [horizontal ? 'x' : 'y']: { beginAtZero: true, ticks: { precision: 0 } } }
+                }
+            });
+        }
+
+        function dona(id, datos) {
+            const canvas = document.getElementById(id);
+            if (!canvas) return;
+            new Chart(canvas, {
+                type: 'doughnut',
+                data: {
+                    labels: datos.etiquetas,
+                    datasets: [{ label: datos.series[0].nombre, data: datos.series[0].valores, backgroundColor: colores }]
+                },
+                options: { plugins: { legend: { position: 'bottom' } } }
+            });
+        }
+
+        // Varias series apiladas: una barra por artista, un color por servicio
+        function apiladas(id, datos) {
+            const canvas = document.getElementById(id);
+            if (!canvas) return;
+            new Chart(canvas, {
+                type: 'bar',
+                data: {
+                    labels: datos.etiquetas,
+                    datasets: datos.series.map((s, i) => ({
+                        label: s.nombre, data: s.valores, backgroundColor: colores[i % colores.length]
+                    }))
+                },
+                options: {
+                    plugins: { legend: { position: 'bottom' } },
+                    scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } } }
+                }
+            });
+        }
+
+        // Línea de ingresos por mes, con el eje y el tooltip en colones
+        function linea(id, datos) {
+            const canvas = document.getElementById(id);
+            if (!canvas) return;
+            new Chart(canvas, {
+                type: 'line',
+                data: {
+                    labels: datos.etiquetas,
+                    datasets: [{
+                        label: datos.series[0].nombre, data: datos.series[0].valores,
+                        borderColor: colores[1], backgroundColor: 'rgba(25,135,84,0.15)', fill: true, tension: 0.3
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { callbacks: { label: c => colones(c.parsed.y) } }
+                    },
+                    scales: { y: { beginAtZero: true, ticks: { callback: v => colones(v) } } }
+                }
+            });
+        }
+
+        // Series lado a lado (canceladas y no asistidas), con los colores de esos estados
+        function agrupadas(id, datos, coloresSerie) {
+            const canvas = document.getElementById(id);
+            if (!canvas) return;
+            new Chart(canvas, {
+                type: 'bar',
+                data: {
+                    labels: datos.etiquetas,
+                    datasets: datos.series.map((s, i) => ({ label: s.nombre, data: s.valores, backgroundColor: coloresSerie[i] }))
+                },
+                options: {
+                    plugins: { legend: { position: 'bottom' } },
+                    scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+                }
+            });
+        }
+
+        linea('graficoIngresos', ingresos);
+        dona('graficoMetodos', metodos);
+        agrupadas('graficoPerdidas', perdidas, ['#DC3545', '#6C757D']);
+        barras('graficoVentas', ventas, true);
+        barras('graficoPorServicio', porServicio, false);
+        dona('graficoPorArtista', porArtista);
+        apiladas('graficoServiciosArtista', serviciosArtista);
+    </script>
+}
