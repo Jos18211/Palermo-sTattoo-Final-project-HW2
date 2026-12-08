@@ -124,4 +124,50 @@
   <data name="MisReservas" xml:space="preserve">
     <value>Mis reservas</value>
   </data>
+
+  <data name="NuevaReserva" xml:space="preserve">
+    <value>Nueva reserva</value>
+  </data>
+  <data name="PasoServicio" xml:space="preserve">
+    <value>Escoja el servicio</value>
+  </data>
+  <data name="PasoArtista" xml:space="preserve">
+    <value>Escoja el artista</value>
+  </data>
+  <data name="PasoFechaHora" xml:space="preserve">
+    <value>Escoja la fecha y la hora</value>
+  </data>
+  <data name="HorasDisponibles" xml:space="preserve">
+    <value>Horas disponibles</value>
+  </data>
+  <data name="EscojaServicioArtista" xml:space="preserve">
+    <value>Escoja el servicio, el artista y la fecha para ver las horas disponibles.</value>
+  </data>
+  <data name="SinHorasDisponibles" xml:space="preserve">
+    <value>No hay horas disponibles ese día. Pruebe con otra fecha.</value>
+  </data>
+  <data name="Cargando" xml:space="preserve">
+    <value>Buscando horas disponibles...</value>
+  </data>
+  <data name="SeleccioneHora" xml:space="preserve">
+    <value>Seleccione una hora disponible.</value>
+  </data>
+  <data name="ConfirmarReserva" xml:space="preserve">
+    <value>Confirmar reserva</value>
+  </data>
+  <data name="Resumen" xml:space="preserve">
+    <value>Resumen de la reserva</value>
+  </data>
+  <data name="MetodoPago" xml:space="preserve">
+    <value>Método de pago</value>
+  </data>
+  <data name="PagoEnEstudio" xml:space="preserve">
+    <value>Se paga en el estudio al terminar la sesión: efectivo, tarjeta o SINPE Móvil.</value>
+  </data>
+  <data name="CostoReserva" xml:space="preserve">
+    <value>Costo de la reserva</value>
+  </data>
+  <data name="Subtotal" xml:space="preserve">
+    <value>Subtotal</value>
+  </data>
 </root>

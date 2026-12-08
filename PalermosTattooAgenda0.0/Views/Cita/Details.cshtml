@@ -128,6 +128,46 @@
             </div>
         </div>
     </div>
+    @{
+        // Costo de la reserva: un servicio, IVA 13 % (mismo cálculo de la proforma)
+        var duracion = (int)(Model.HoraFin.ToTimeSpan() - Model.HoraInicio.ToTimeSpan()).TotalMinutes;
+        var iva = srv.Precio * 13 / 100;
+    }
+    <div class="col-12">
+        <div class="card card-detalle">
+            <div class="card-header">
+                <i class="bi bi-receipt"></i> @Textos["CostoReserva"]
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="dato">
+                            <small>@Textos["Duracion"]</small>@duracion min
+                        </div>
+                        <div class="dato">
+                            <small>@Textos["MetodoPago"]</small>@Textos["PagoEnEstudio"]
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <table class="table table-sm mb-0">
+                            <tr>
+                                <td>@srv.Nombre (1)</td>
+                                <td class="text-end">&#8353;@srv.Precio.ToString("N2")</td>
+                            </tr>
+                            <tr>
+                                <td>@Textos["IVA"] 13%</td>
+                                <td class="text-end">&#8353;@iva.ToString("N2")</td>
+                            </tr>
+                            <tr class="fw-bold fs-5">
+                                <td>@Comun["Total"]</td>
+                                <td class="text-end text-primary">&#8353;@((srv.Precio + iva).ToString("N2"))</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 <a class="btn btn-secondary mt-3" asp-action="Index">
     <i class="bi bi-arrow-left"></i> @Comun["RegresarListado"]

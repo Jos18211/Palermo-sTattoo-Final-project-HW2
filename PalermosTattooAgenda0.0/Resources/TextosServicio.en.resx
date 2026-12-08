@@ -66,4 +66,8 @@
   <data name="SeleccioneComplejidad" xml:space="preserve">
     <value>-- Select the complexity --</value>
   </data>
+
+  <data name="Reservar" xml:space="preserve">
+    <value>Book now</value>
+  </data>
 </root>

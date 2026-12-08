@@ -241,6 +241,31 @@ main h1 {
     min-height: calc(100vh - 12rem);
 }
 
+/* Reserva del cliente: número de paso y horas disponibles */
+.paso {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    margin-right: .4rem;
+    border-radius: 50%;
+    background-color: #f47a20;
+    color: #fff;
+    font-size: .9rem;
+}
+
+.btn-hora {
+    min-width: 4.5rem;
+}
+
+@media (min-width: 992px) {
+    .resumen-reserva {
+        position: sticky;
+        top: 6rem;
+    }
+}
+
 /* Navbar: letras más grandes */
 .navbar .nav-link {
     font-size: 1.15rem;

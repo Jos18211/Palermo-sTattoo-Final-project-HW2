@@ -13,6 +13,10 @@
     {
         <a asp-action="Create" class="btn btn-primary">@Textos["Registrar"]</a>
     }
+    @if (esCliente)
+    {
+        <a asp-action="Reservar" class="btn btn-primary"><i class="bi bi-calendar-plus"></i> @Textos["NuevaReserva"]</a>
+    }
 </p>
 <!-- Filtros por cliente y/o fecha (sin recargar la página) -->
 <div class="row g-2 mb-3">

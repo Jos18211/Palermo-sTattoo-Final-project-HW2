@@ -158,6 +158,84 @@ namespace PalermosTattooAgenda0.Web.Controllers
             return Json(new { mensaje = _textos["Registrada", idCita].Value });
         }
 
+        /*********************************************************************/
+        // Reserva hecha por el CLIENTE: escoge servicio, artista, fecha y una
+        // hora disponible. Usa las mismas reglas (ValidarAsync) y el mismo
+        // registro (AddAsync, que crea la proforma) que la reserva del encargado.
+        /*********************************************************************/
+
+        // GET: Cita/Reservar?idServicio=5
+        [Authorize(Roles = "Cliente")]
+        public async Task<IActionResult> Reservar(int? idServicio)
+        {
+            ViewBag.Servicios = await _serviceServicio.ListAsync();
+            var dto = new CitaDTO
+            {
+                IdServicio = idServicio ?? 0,
+                Fecha = DateOnly.FromDateTime(DateTime.Today.AddDays(1))
+            };
+            return View(dto);
+        }
+
+        // GET: Cita/ArtistasDelServicio?idServicio=5 -> artistas activos que realizan el servicio
+        [Authorize(Roles = "Cliente")]
+        public async Task<IActionResult> ArtistasDelServicio(int idServicio)
+        {
+            var servicio = await _serviceServicio.FindByIdAsync(idServicio);
+            if (servicio == null || !servicio.Estado)
+                return Json(Array.Empty<object>());
+            return Json(servicio.IdArtista
+                .Where(a => a.Estado)
+                .OrderBy(a => a.Nombre)
+                .Select(a => new { a.IdArtista, a.Nombre }));
+        }
+
+        // GET: Cita/HorasDisponibles?idArtista=1&idServicio=5&fecha=2026-12-10
+        [Authorize(Roles = "Cliente")]
+        public async Task<IActionResult> HorasDisponibles(int idArtista, int idServicio, DateOnly fecha)
+        {
+            var horas = await _serviceCita.HorasDisponiblesAsync(idArtista, idServicio, fecha);
+            return Json(horas.Select(h => h.ToString("HH:mm")));
+        }
+
+        // POST: Cita/Reservar (AJAX, igual que Create)
+        [Authorize(Roles = "Cliente")]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Reservar(CitaDTO dto)
+        {
+            // El cliente siempre es quien inició sesión: nunca viene del formulario
+            dto.IdCliente = IdUsuario;
+            ModelState.Remove(nameof(dto.IdCliente));
+            // Sin hora escogida: mensaje claro en lugar del error de conversión
+            if (string.IsNullOrEmpty(Request.Form["HoraInicio"]))
+            {
+                ModelState.Remove(nameof(dto.HoraInicio));
+                ModelState.AddModelError(string.Empty, _textos["SeleccioneHora"].Value);
+            }
+
+            if (ModelState.IsValid)
+            {
+                var error = await _serviceCita.ValidarAsync(dto);
+                if (error != null) ModelState.AddModelError(string.Empty, error);
+            }
+            if (!ModelState.IsValid)
+            {
+                string errors = string.Join("; ", ModelState.Values
+                                   .SelectMany(x => x.Errors)
+                                   .Select(x => x.ErrorMessage));
+                return BadRequest(errors);
+            }
+
+            var idCita = await _serviceCita.AddAsync(dto);
+            // Al terminar se muestra el comprobante de la reserva
+            return Json(new
+            {
+                mensaje = _textos["Registrada", idCita].Value,
+                url = Url.Action("Details", new { id = idCita })
+            });
+        }
+
         // GET: Cita/Confirmar?token=... (enlace del correo: solo muestra el detalle)
         [HttpGet]
         [AllowAnonymous]

@@ -116,6 +116,37 @@ namespace PalermoAgenda.Application.Services.Implementations
 
             return null;
         }
+        // Horas de inicio disponibles para reservar un servicio con un artista en una fecha.
+        // Se prueba cada inicio (cada 30 min) dentro de los horarios del día con las MISMAS reglas
+        // de ValidarAsync: cabe en el horario, no choca con otra cita ni con un bloqueo.
+        public async Task<List<TimeOnly>> HorasDisponiblesAsync(int idArtista, int idServicio, DateOnly fecha)
+        {
+            var disponibles = new List<TimeOnly>();
+            var servicio = await _repositoryServicio.FindByIdAsync(idServicio);
+            if (servicio == null || !servicio.Estado)
+                return disponibles;
+
+            var horarios = await _repositoryHorario.ListByArtistaFechaAsync(idArtista, fecha);
+            foreach (var h in horarios.OrderBy(h => h.HoraInicio))
+            {
+                for (var inicio = h.HoraInicio;
+                     inicio.AddMinutes(servicio.DuracionMinutos) <= h.HoraFin && inicio >= h.HoraInicio;
+                     inicio = inicio.AddMinutes(30))
+                {
+                    var prueba = new CitaDTO
+                    {
+                        IdArtista = idArtista,
+                        IdServicio = idServicio,
+                        Fecha = fecha,
+                        HoraInicio = inicio
+                    };
+                    if (await ValidarAsync(prueba) == null && !disponibles.Contains(inicio))
+                        disponibles.Add(inicio);
+                }
+            }
+            return disponibles.OrderBy(x => x).ToList();
+        }
+
         public async Task<int> AddAsync(CitaDTO dto)
         {
             var entity = _mapper.Map<Cita>(dto);

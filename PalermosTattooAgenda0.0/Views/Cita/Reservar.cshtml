@@ -1,0 +1,267 @@
+@model PalermoAgenda.Application.DTOs.CitaDTO
+@{
+    ViewData["Title"] = Textos["NuevaReserva"].Value;
+    var servicios = (IEnumerable<PalermoAgenda.Application.DTOs.ServicioDTO>)ViewBag.Servicios;
+    var manana = DateTime.Today.AddDays(1).ToString("yyyy-MM-dd");
+}
+
+<h1>@Textos["NuevaReserva"]</h1>
+<hr />
+<div class="row g-4">
+    <div class="col-lg-7">
+        @* Se envía por AJAX, igual que la reserva del encargado *@
+        <form asp-action="Reservar" asp-antiforgery="true" id="formReserva"
+              data-ajax="true"
+              data-ajax-method="POST"
+              data-ajax-begin="validarHora"
+              data-ajax-failure="onFailure"
+              data-ajax-success="onSuccess">
+
+            <!-- 1. Servicio -->
+            <div class="card card-detalle mb-3">
+                <div class="card-header"><span class="paso">1</span> @Textos["PasoServicio"]</div>
+                <div class="card-body">
+                    <select asp-for="IdServicio" class="form-select">
+                        <option value="0" data-duracion="0" data-precio="0">@Comun["SeleccioneServicio"]</option>
+                        @foreach (var s in servicios)
+                        {
+                            <option value="@s.IdServicio" data-duracion="@s.DuracionMinutos"
+                                    data-precio="@s.Precio.ToString(System.Globalization.CultureInfo.InvariantCulture)"
+                                    data-descripcion="@s.Descripcion"
+                                    selected="@(s.IdServicio == Model.IdServicio)">
+                                @s.Nombre (@s.DuracionMinutos min)
+                            </option>
+                        }
+                    </select>
+                    <span asp-validation-for="IdServicio" class="text-danger"></span>
+                    <div class="form-text" id="descripcionServicio"></div>
+                </div>
+            </div>
+
+            <!-- 2. Artista -->
+            <div class="card card-detalle mb-3">
+                <div class="card-header"><span class="paso">2</span> @Textos["PasoArtista"]</div>
+                <div class="card-body">
+                    <select asp-for="IdArtista" class="form-select" disabled>
+                        <option value="0">@Comun["SeleccioneArtista"]</option>
+                    </select>
+                    <span asp-validation-for="IdArtista" class="text-danger"></span>
+                </div>
+            </div>
+
+            <!-- 3. Fecha y hora disponible -->
+            <div class="card card-detalle mb-3">
+                <div class="card-header"><span class="paso">3</span> @Textos["PasoFechaHora"]</div>
+                <div class="card-body">
+                    <div class="row g-2 align-items-end mb-2">
+                        <div class="col-md-5">
+                            <label asp-for="Fecha" class="form-label"></label>
+                            <input asp-for="Fecha" type="date" asp-format="{0:yyyy-MM-dd}" min="@manana" class="form-control" />
+                            <span asp-validation-for="Fecha" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <input asp-for="HoraInicio" type="hidden" value="" />
+                    <label class="form-label">@Textos["HorasDisponibles"]</label>
+                    <div id="horasDisponibles" class="d-flex flex-wrap gap-2">
+                        <span class="text-muted">@Textos["EscojaServicioArtista"]</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Preguntas previas (mismas del encargado) -->
+            <div class="card card-detalle mb-3">
+                <div class="card-header"><span class="paso">4</span> @Textos["PreguntasPrevias"]</div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label asp-for="ZonaCuerpo" class="form-label">@Textos["PreguntaZona"]</label>
+                        <input asp-for="ZonaCuerpo" class="form-control" placeholder="@Textos["EjemploZona"]" />
+                        <span asp-validation-for="ZonaCuerpo" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label d-block">@Textos["PreguntaAlergias"]</label>
+                        <div class="form-check form-switch">
+                            <input asp-for="TieneAlergias" class="form-check-input" />
+                            <label asp-for="TieneAlergias" class="form-check-label">@Textos["SiAlergias"]</label>
+                        </div>
+                    </div>
+                    <div class="mb-3" id="grupoAlergias">
+                        <label asp-for="DetalleAlergias" class="form-label"></label>
+                        <input asp-for="DetalleAlergias" class="form-control" placeholder="@Textos["EjemploAlergias"]" />
+                        <span asp-validation-for="DetalleAlergias" class="text-danger"></span>
+                    </div>
+                    <div class="mb-0">
+                        <label asp-for="ReferenciaDiseno" class="form-label">@Textos["PreguntaReferencia"]</label>
+                        <textarea asp-for="ReferenciaDiseno" class="form-control" rows="3"
+                                  placeholder="@Textos["DescribaReferencia"]"></textarea>
+                        <span asp-validation-for="ReferenciaDiseno" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="btnConfirmar">
+                <i class="bi bi-calendar-check"></i> @Textos["ConfirmarReserva"]
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">@Comun["Regresar"]</a>
+        </form>
+    </div>
+
+    <!-- Resumen: se actualiza mientras el cliente escoge -->
+    <div class="col-lg-5">
+        <div class="card card-detalle resumen-reserva">
+            <div class="card-header"><i class="bi bi-receipt"></i> @Textos["Resumen"]</div>
+            <div class="card-body">
+                <div class="dato"><small>@Comun["Servicio"]</small><span id="resServicio">-</span></div>
+                <div class="dato"><small>@Comun["Artista"]</small><span id="resArtista">-</span></div>
+                <div class="dato"><small>@Comun["Fecha"]</small><span id="resFecha">-</span></div>
+                <div class="dato"><small>@Comun["Horario"]</small><span id="resHorario">-</span></div>
+                <div class="dato"><small>@Textos["Duracion"]</small><span id="resDuracion">-</span></div>
+                <hr />
+                <table class="table table-sm mb-2">
+                    <tr><td>@Comun["Precio"]</td><td class="text-end" id="resPrecio">₡0.00</td></tr>
+                    <tr><td>@Textos["IVA"] 13%</td><td class="text-end" id="resIva">₡0.00</td></tr>
+                    <tr class="fw-bold fs-5"><td>@Comun["Total"]</td><td class="text-end text-primary" id="resTotal">₡0.00</td></tr>
+                </table>
+                <div class="dato">
+                    <small>@Textos["MetodoPago"]</small>@Textos["PagoEnEstudio"]
+                </div>
+                <div class="dato">
+                    <small>@Comun["Estado"]</small>
+                    <span class="badge" style="background-color:#F0AD4E">@Datos["Pendiente"]</span>
+                </div>
+                <div class="form-text">@Textos["AvisoProforma"]</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+    <script>
+        const textoSinHoras = @Json.Serialize(Textos["SinHorasDisponibles"].Value);
+        const textoEscoja = @Json.Serialize(Textos["EscojaServicioArtista"].Value);
+        const textoCargando = @Json.Serialize(Textos["Cargando"].Value);
+        const colones = n => "₡" + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+        function servicioSeleccionado() {
+            const op = $('#IdServicio option:selected');
+            return {
+                id: parseInt(op.val()) || 0,
+                nombre: op.val() != "0" ? op.text().trim() : "-",
+                duracion: parseInt(op.data('duracion')) || 0,
+                precio: parseFloat(op.data('precio')) || 0,
+                descripcion: op.data('descripcion') || ""
+            };
+        }
+
+        // 1 -> 2: al cambiar el servicio se cargan los artistas que lo realizan
+        function cargarArtistas() {
+            const s = servicioSeleccionado();
+            $('#descripcionServicio').text(s.descripcion);
+            const select = $('#IdArtista');
+            select.find('option:not(:first)').remove();
+            select.prop('disabled', s.id == 0);
+            limpiarHoras();
+            actualizarResumen();
+            if (s.id == 0) return;
+            $.getJSON('@Url.Action("ArtistasDelServicio", "Cita")', { idServicio: s.id }, function (data) {
+                data.forEach(a => select.append(new Option(a.nombre, a.idArtista)));
+                // Si solo un artista realiza el servicio, se selecciona de una vez
+                if (data.length == 1) { select.val(data[0].idArtista); cargarHoras(); }
+            });
+        }
+
+        // 3: horas disponibles según servicio, artista y fecha (reglas del servidor)
+        function cargarHoras() {
+            const s = servicioSeleccionado();
+            const idArtista = parseInt($('#IdArtista').val()) || 0;
+            const fecha = $('#Fecha').val();
+            limpiarHoras();
+            actualizarResumen();
+            if (s.id == 0 || idArtista == 0 || !fecha) return;
+            $('#horasDisponibles').html('<span class="text-muted">' + textoCargando + '</span>');
+            $.getJSON('@Url.Action("HorasDisponibles", "Cita")', { idArtista: idArtista, idServicio: s.id, fecha: fecha }, function (horas) {
+                const cont = $('#horasDisponibles').empty();
+                if (horas.length == 0) {
+                    cont.html('<span class="text-muted">' + textoSinHoras + '</span>');
+                    return;
+                }
+                horas.forEach(h => cont.append(
+                    $('<button type="button" class="btn btn-outline-primary btn-sm btn-hora"></button>').text(h).attr('data-hora', h)));
+            });
+        }
+
+        function limpiarHoras() {
+            $('#HoraInicio').val('');
+            $('#horasDisponibles').html('<span class="text-muted">' + textoEscoja + '</span>');
+        }
+
+        // Escoger una hora disponible
+        $(document).on('click', '.btn-hora', function () {
+            $('.btn-hora').removeClass('active');
+            $(this).addClass('active');
+            $('#HoraInicio').val($(this).data('hora'));
+            actualizarResumen();
+        });
+
+        function actualizarResumen() {
+            const s = servicioSeleccionado();
+            const artista = $('#IdArtista').val() != "0" ? $('#IdArtista option:selected').text() : "-";
+            const fecha = $('#Fecha').val();
+            const hora = $('#HoraInicio').val();
+            $('#resServicio').text(s.nombre);
+            $('#resArtista').text(artista || "-");
+            $('#resFecha').text(fecha ? new Date(fecha + "T00:00").toLocaleDateString() : "-");
+            if (hora && s.duracion > 0) {
+                const p = hora.split(':');
+                const fin = parseInt(p[0]) * 60 + parseInt(p[1]) + s.duracion;
+                $('#resHorario').text(hora + " - " + String(Math.floor(fin / 60)).padStart(2, '0') + ":" + String(fin % 60).padStart(2, '0'));
+            } else {
+                $('#resHorario').text("-");
+            }
+            $('#resDuracion').text(s.duracion > 0 ? s.duracion + " min" : "-");
+            const iva = s.precio * 0.13;
+            $('#resPrecio').text(colones(s.precio));
+            $('#resIva').text(colones(iva));
+            $('#resTotal').text(colones(s.precio + iva));
+        }
+
+        // El detalle de alergias solo aplica si el cliente indicó que tiene alergias
+        function actualizarAlergias() {
+            const tiene = $('#TieneAlergias').is(':checked');
+            $('#grupoAlergias').toggle(tiene);
+            if (!tiene) $('#DetalleAlergias').val('');
+        }
+
+        // Antes de enviar: debe haber una hora escogida (devolver false cancela el envío)
+        function validarHora() {
+            if (!$('#HoraInicio').val()) {
+                Swal.fire({ title: @Json.Serialize(Textos["Reserva"].Value), text: @Json.Serialize(Textos["SeleccioneHora"].Value), icon: "warning" });
+                return false;
+            }
+            return true;
+        }
+
+        /**************************/
+        // Respuesta del registro (AJAX)
+        /**************************/
+        function onFailure(response) {
+            // Reglas de negocio o validaciones: los datos se quedan en el formulario
+            Swal.fire({ title: @Json.Serialize(Textos["Reserva"].Value), text: response.responseText, icon: "error" });
+            cargarHoras(); // por si alguien tomó la hora mientras tanto
+        }
+        function onSuccess(response) {
+            // Al aceptar se abre el comprobante de la reserva
+            Swal.fire({ title: @Json.Serialize(Textos["NuevaReserva"].Value), text: response.mensaje, icon: "success" })
+                .then(function () { window.location.href = response.url; });
+        }
+
+        $(function () {
+            $('#IdServicio').on('change', cargarArtistas);
+            $('#IdArtista').on('change', cargarHoras);
+            $('#Fecha').on('change', cargarHoras);
+            $('#TieneAlergias').on('change', actualizarAlergias);
+            actualizarAlergias();
+            cargarArtistas();
+        });
+    </script>
+}

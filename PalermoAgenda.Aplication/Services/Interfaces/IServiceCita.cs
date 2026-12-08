@@ -15,6 +15,7 @@ namespace PalermoAgenda.Application.Services.Interfaces
         Task<ICollection<CitaDTO>> ListByClienteAsync(int idCliente);
         Task<CitaDTO> FindByIdAsync(int id, int idEncargado);
         Task<string?> ValidarAsync(CitaDTO dto);
+        Task<List<TimeOnly>> HorasDisponiblesAsync(int idArtista, int idServicio, DateOnly fecha);
         Task<int> AddAsync(CitaDTO dto);
         Task CancelAsync(int id);
         Task UpdateAsync(int id, CitaDTO dto);
