@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -9,6 +10,7 @@ using PalermosTattooAgenda0.Web.Resources;
 namespace PalermosTattooAgenda0.Web.Controllers
 {
     // Mantenimiento de Horarios y Bloqueos por sucursal
+    [Authorize(Roles = "Administrador,Encargado")]
     public class HorarioController : Controller
     {
         private readonly IServiceHorario _serviceHorario;

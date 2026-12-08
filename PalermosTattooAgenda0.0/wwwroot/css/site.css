@@ -223,6 +223,33 @@ main h1 {
         transform: scale(1.1);
     }
 
+/* Selector de idioma flotante (esquina superior derecha, debajo del navbar).
+   z-index menor que el navbar (sticky-top = 1020) para que los menús desplegables queden encima */
+.idioma-flotante {
+    position: fixed;
+    top: 6.5rem;
+    right: 1.5rem;
+    z-index: 1010;
+    background-color: #212529;
+    padding: .25rem;
+    border-radius: .5rem;
+    box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .4);
+}
+
+/* Login: ocupa el alto visible (menos navbar y footer) para centrar la tarjeta */
+.login-contenedor {
+    min-height: calc(100vh - 12rem);
+}
+
+/* Navbar: letras más grandes */
+.navbar .nav-link {
+    font-size: 1.15rem;
+}
+
+.navbar .navbar-brand {
+    font-size: 1.6rem;
+}
+
 /* Formularios de mantenimiento (Create / Edit) */
 .form-mant .form-label {
     font-weight: 500;

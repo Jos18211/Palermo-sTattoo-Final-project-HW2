@@ -24,6 +24,18 @@ namespace PalermoAgenda.Infraestructure.Repository.Implementations
             _context = context;
 
         }
+        public async Task<ICollection<Cita>> ListAsync()
+        {
+            var collection = await _context.Set<Cita>() 
+                                            .Include(x => x.IdServicioNavigation)
+                                            .Include(x => x.IdEstadoCitaNavigation)
+                                            .Include(x => x.IdClienteNavigation)
+                                            .Include(x => x.IdArtistaNavigation)
+                                            .OrderByDescending(x => x.Fecha).ThenByDescending(x => x.HoraInicio)
+                                            .AsNoTracking()
+                                            .ToListAsync();
+            return collection;
+        }
 
         public async Task<ICollection<Cita>> ListByEncargadoAsync(int idEncargado)
         {

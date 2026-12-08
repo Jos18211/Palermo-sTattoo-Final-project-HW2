@@ -9,6 +9,7 @@ namespace PalermoAgenda.Infraestructure.Repository.Interfaces
 {
     public interface IRepositoryCita
     {
+        Task<ICollection<Cita>> ListAsync();
         Task<ICollection<Cita>> ListByEncargadoAsync(int idEncargado);
         Task<ICollection<Cita>> ListByArtistaAsync(int idArtista);
 

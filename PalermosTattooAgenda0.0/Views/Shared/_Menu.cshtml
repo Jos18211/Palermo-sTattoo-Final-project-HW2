@@ -14,28 +14,39 @@
                 <li class="nav-item">
                     <a class="nav-link" asp-area="" asp-controller="Servicio" asp-action="Index">@Menu["Servicios"]</a>
                 </li>
-                <li class="nav-item">
-                    <a class="nav-link" asp-area="" asp-controller="Factura" asp-action="Index">@Menu["Facturas"]</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" asp-area="" asp-controller="Cita" asp-action="Index">@Menu["Reservas"]</a>
-                </li>
+                @* Por ahora solo Admin y Encargado: Cita y Factura todavía no filtran por cliente *@
+                @if (User.IsInRole("Administrador") || User.IsInRole("Encargado"))
+                {
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="" asp-controller="Factura" asp-action="Index">@Menu["Facturas"]</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="" asp-controller="Cita" asp-action="Index">@Menu["Reservas"]</a>
+                    </li>
+                }
                 <li class="nav-item">
                     <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Galeria">@Menu["Galeria"]</a>
                 </li>
 
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        <i class="bi bi-wrench"></i> @Menu["Mantenimientos"]
-                    </a>
-                    <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" asp-controller="Artista" asp-action="IndexAdmin">@Menu["Artistas"]</a></li>
-                        <li><a class="dropdown-item" asp-controller="Usuario" asp-action="Index">@Menu["Usuarios"]</a></li>
-                        <li><a class="dropdown-item" asp-controller="Producto" asp-action="IndexAdmin">@Menu["Productos"]</a></li>
-                        <li><a class="dropdown-item" asp-controller="Servicio" asp-action="IndexAdmin">@Menu["Servicios"]</a></li>
-                        <li><a class="dropdown-item" asp-controller="Horario" asp-action="Index">@Menu["HorariosBloqueos"]</a></li>
-                    </ul>
-                </li>
+                @if (User.IsInRole("Administrador") || User.IsInRole("Encargado"))
+                {
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-wrench"></i> @Menu["Mantenimientos"]
+                        </a>
+                        <ul class="dropdown-menu">
+                            @if (User.IsInRole("Administrador"))
+                            {
+                                <li><a class="dropdown-item" asp-controller="Artista" asp-action="IndexAdmin">@Menu["Artistas"]</a></li>
+                                <li><a class="dropdown-item" asp-controller="Usuario" asp-action="Index">@Menu["Usuarios"]</a></li>
+                            }
+                            <li><a class="dropdown-item" asp-controller="Producto" asp-action="IndexAdmin">@Menu["Productos"]</a></li>
+                            <li><a class="dropdown-item" asp-controller="Servicio" asp-action="IndexAdmin">@Menu["Servicios"]</a></li>
+                            <li><a class="dropdown-item" asp-controller="Horario" asp-action="Index">@Menu["HorariosBloqueos"]</a></li>
+                        </ul>
+                    </li>
+                }
+
              @*    <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                         <i class="fs-4 "></i> Proceso</a>
@@ -44,7 +55,26 @@
                     </ul>
                   </li> *@
             </ul>
-            @await Html.PartialAsync("_SelectorIdioma")
+            <ul class="navbar-nav">
+                @if (User.Identity!.IsAuthenticated)
+                {
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-person-circle"></i> @User.Identity.Name
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" asp-controller="Login" asp-action="LogOff"><i class="bi bi-box-arrow-right"></i> @Menu["Salir"]</a></li>
+                        </ul>
+                    </li>
+                }
+                else
+                {
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Login" asp-action="Index"><i class="bi bi-box-arrow-in-right"></i> @Menu["IniciarSesion"]</a>
+                    </li>
+                    
+                }
+            </ul>
         </div>
     </div>
 </nav>

@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -70,6 +71,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
             }
         }
 
+        [Authorize(Roles = "Administrador")]
         public async Task<ActionResult> IndexAdmin(int? page)
         {
             if (TempData.ContainsKey("Mensaje"))
@@ -81,6 +83,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
         }
         
         // GET: LibroController/Create
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Create()
         {
             await CargarEncargados(null, null);
@@ -88,6 +91,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
         }
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Create(ArtistaDTO dto, IFormFile? imageFile)
         {
             MemoryStream target = new MemoryStream();
@@ -135,6 +139,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
             return RedirectToAction("IndexAdmin");
         }
         // GET: LibroController/Edit/5
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Edit(int id)
         {
             var @object = await _serviceArtista.FindByIdAsync(id);
@@ -150,6 +155,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
         // POST: LibroController/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Edit(int id, ArtistaDTO dto, IFormFile? imageFile)
         {
 
@@ -205,6 +211,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
         // POST: LibroController/Delete/5
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Delete(int id)
         {
             await _serviceArtista.DeleteAsync(id);

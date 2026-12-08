@@ -1,15 +1,18 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Localization;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.Extensions.Localization;
 using PalermoAgenda.Application.DTOs;
 using PalermoAgenda.Application.Services.Interfaces;
-using PalermosTattooAgenda0.Web.Util;
-using System.Text.Json;
 using PalermosTattooAgenda0.Web.Resources;
+using PalermosTattooAgenda0.Web.Util;
+using System.Security.Claims;
+using System.Text.Json;
 
 namespace PalermosTattooAgenda0.Web.Controllers
 {
+    [Authorize(Roles = "Administrador,Encargado")]
     public class FacturaController : Controller
     {
         private readonly IServiceProducto _serviceProducto;
@@ -19,7 +22,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
         private readonly IServiceServicio _serviceServicio;
         private readonly IStringLocalizer<TextosFactura> _textos;
         // El encargado se establece en código, no en la interfaz (Util/EncargadoActual.cs)
-        private const int IdEncargado = EncargadoActual.Id;
+        private int IdEncargado => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         public FacturaController(IServiceProducto serviceProducto,
                              IServiceFactura serviceFactura,
                              IServiceUsuario serviceUsuario, IServiceArtista serviceArtista,
@@ -36,7 +39,9 @@ namespace PalermosTattooAgenda0.Web.Controllers
         // GET: FacturaController
         public async Task<ActionResult> Index()
         {
-            var collection = await _serviceFactura.ListByEncargadoAsync(IdEncargado);
+            var collection = User.IsInRole("Administrador")
+                ? await _serviceFactura.ListAsync()
+                : await _serviceFactura.ListByEncargadoAsync(IdEncargado);
             return View(collection);
         }
         public async Task<IActionResult> Details(int? id)
@@ -49,10 +54,18 @@ namespace PalermosTattooAgenda0.Web.Controllers
                 }
                 var @object = await _serviceFactura.FindByIdAsync(id.Value);
                 // Solo se muestran las facturas de la sucursal del encargado (también por URL)
-                var encargado = await _serviceUsuario.FindByIdAsync(IdEncargado);
-                if (@object == null || @object.IdArtista != encargado.IdArtista)
+                if (@object == null)
                 {
                     throw new Exception(_textos["NoExiste"].Value);
+                }
+                // El encargado solo ve las de su artista; el administrador ve todas
+                if (!User.IsInRole("Administrador"))
+                {
+                    var encargado = await _serviceUsuario.FindByIdAsync(IdEncargado);
+                    if (@object.IdArtista != encargado.IdArtista)
+                    {
+                        throw new Exception(_textos["NoExiste"].Value);
+                    }
                 }
                 return View(@object);
             }
@@ -63,6 +76,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
         }
 
         // GET: FacturaController/Create
+        [Authorize(Roles = "Encargado")]
         public async Task<ActionResult> Create()
         {
             var nextReceiptNumber = await _serviceFactura.GetNextNumberFactura();
@@ -86,6 +100,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
         }
 
         // GET: FacturaController/Facturar/5 -> precarga una proforma para facturarla
+        [Authorize(Roles = "Encargado")]
         public async Task<ActionResult> Facturar(int id)
         {
             var encargado = await _serviceUsuario.FindByIdAsync(IdEncargado);
@@ -115,6 +130,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
         }
 
         // POST: FacturaController/Create
+        [Authorize(Roles = "Encargado")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<ActionResult> Create(FacturaDTO factura, int? idProforma)
@@ -190,6 +206,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
             }
         }
 
+        [Authorize(Roles = "Encargado")]
         public async Task<IActionResult> AddProducto(int id, int cantidad)
         {
             FacturaDetalleDTO detalle = new FacturaDetalleDTO();
@@ -249,6 +266,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
             TempData.Keep();
             return PartialView("_DetailFactura", lista);
         }
+        [Authorize(Roles = "Encargado")]
         public IActionResult GetDetailFactura()
         {
             List<FacturaDetalleDTO> lista = new List<FacturaDetalleDTO>();
@@ -285,6 +303,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
         }
 
         // GET: FacturaController/Delete/5
+        [Authorize(Roles = "Encargado")]
         public IActionResult DeleteProducto(int idProducto)
         {
             FacturaDetalleDTO OrdenDetalleDTO = new FacturaDetalleDTO();
@@ -308,6 +327,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
             return PartialView("_DetailFactura", lista);
         }
 
+        [Authorize(Roles = "Encargado")]
         public async Task<IActionResult> AddServicio(int id, int cantidad)
         {
             var lista = new List<FacturaDetalleDTO>();
@@ -354,6 +374,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
             return PartialView("_DetailFactura", lista);
         }
 
+        [Authorize(Roles = "Encargado")]
         public IActionResult DeleteServicio(int idServicio)
         {
             List<FacturaDetalleDTO> lista = new List<FacturaDetalleDTO>();
@@ -375,6 +396,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
         }
 
         // Cambia la cantidad de una línea (producto o servicio); en 0 la línea se elimina
+        [Authorize(Roles = "Encargado")]
         public async Task<IActionResult> CambiarCantidad(int? idProducto, int? idServicio, int cantidad)
         {
             List<FacturaDetalleDTO> lista = new List<FacturaDetalleDTO>();

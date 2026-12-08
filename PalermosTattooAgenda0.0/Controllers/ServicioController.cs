@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using PalermoAgenda.Application.DTOs;
@@ -71,6 +72,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
             }
             return PartialView("_ListServicios", collection);
         }
+        [Authorize(Roles = "Administrador,Encargado")]
         public async Task<ActionResult> IndexAdmin(int? page)
         {
             if (TempData.ContainsKey("Mensaje"))
@@ -82,6 +84,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
         }
       
         // GET: LibroController/Create
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Create()
         {
             CargarListas();
@@ -91,6 +94,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
         }
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Create(ServicioDTO dto, IFormFile? imageFile)
         {
             MemoryStream target = new MemoryStream();
@@ -133,6 +137,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
             return RedirectToAction("IndexAdmin");
         }
         // GET: LibroController/Edit/5
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Edit(int id)
         {
             var @object = await _serviceServicio.FindByIdAsync(id);
@@ -152,6 +157,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
         // POST: LibroController/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Edit(int id, ServicioDTO dto, IFormFile? imageFile)
         {
 
@@ -203,6 +209,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
         // POST: LibroController/Delete/5
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Delete(int id)
         {
             await _serviceServicio.DeleteAsync(id);
@@ -211,6 +218,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
                 _textos["Desactivado"].Value, Util.SweetAlertMessageType.success);
             return RedirectToAction("IndexAdmin");
         }
+        [Authorize(Roles = "Administrador,Encargado")]
         public async Task<IActionResult> GetServicioByName(string filtro)
         {
             var collection = await _serviceServicio.FindByNameAsync(filtro);

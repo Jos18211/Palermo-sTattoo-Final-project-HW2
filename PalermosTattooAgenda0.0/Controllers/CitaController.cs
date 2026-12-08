@@ -1,14 +1,17 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
+using PalermoAgenda.Application.DTOs;
 using PalermoAgenda.Application.Services.Implementations;
 using PalermoAgenda.Application.Services.Interfaces;
-using PalermoAgenda.Application.DTOs;
-using PalermosTattooAgenda0.Web.Util;
 using PalermosTattooAgenda0.Web.Resources;
+using PalermosTattooAgenda0.Web.Util;
+using System.Security.Claims;
 
 namespace PalermosTattooAgenda0.Web.Controllers
 {
+    [Authorize(Roles = "Administrador,Encargado")]
     public class CitaController : Controller
     {
         private readonly IServiceCita _serviceCita;
@@ -21,7 +24,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
         private readonly IStringLocalizer<TextosCita> _textos;
 
         // Se define en un solo lugar: Util/EncargadoActual.cs
-        private const int IdEncargado = EncargadoActual.Id;
+        private int IdEncargado => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         public CitaController(IServiceCita serviceCita, IServiceUsuario serviceUsuario,
                               IServiceArtista serviceArtista, IServiceServicio serviceServicio,
                               IServiceHorario serviceHorario, IServiceBloqueo serviceBloqueo, IServiceTokenCita serviceToken,
@@ -40,7 +43,9 @@ namespace PalermosTattooAgenda0.Web.Controllers
         {
             if (TempData.ContainsKey("Mensaje"))
                 ViewBag.NotificationMessage = TempData["Mensaje"];
-            var collection = await _serviceCita.ListByEncargadoAsync(IdEncargado);
+            var collection = User.IsInRole("Administrador")
+                  ? await _serviceCita.ListAsync()
+                  : await _serviceCita.ListByEncargadoAsync(IdEncargado);
             return View(collection);
         }
         public async Task<IActionResult> Details(int? id)
@@ -51,7 +56,9 @@ namespace PalermosTattooAgenda0.Web.Controllers
                 {
                     return RedirectToAction("Index");
                 }
-                var @object = await _serviceCita.FindByIdAsync(id.Value,IdEncargado);
+                var @object = User.IsInRole("Administrador")
+                     ? await _serviceCita.FindDetalleAsync(id.Value)
+                     : await _serviceCita.FindByIdAsync(id.Value, IdEncargado);
                 if (@object == null)
                 {
                     throw new Exception(_textos["NoExiste"].Value);
@@ -85,6 +92,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
         }
 
         // GET: Cita/Create
+        [Authorize(Roles = "Encargado")]
         public async Task<IActionResult> Create()
         {
             // La sucursal es la del encargado, no se selecciona
@@ -99,6 +107,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
             return View(dto);
         }
 
+        [Authorize(Roles = "Encargado")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(CitaDTO dto)
@@ -134,6 +143,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
 
         // GET: Cita/Confirmar?token=... (enlace del correo: solo muestra el detalle)
         [HttpGet]
+        [AllowAnonymous]
         public async Task<IActionResult> Confirmar(string? token)
         {
             var id = _serviceToken.Leer(token);
@@ -145,6 +155,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
         // POST: registra la confirmación
         [HttpPost, ActionName("Confirmar")]
         [ValidateAntiForgeryToken]
+        [AllowAnonymous]
         public async Task<IActionResult> ConfirmarPost(string? token)
         {
             var id = _serviceToken.Leer(token);

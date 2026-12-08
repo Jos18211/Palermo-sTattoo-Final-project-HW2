@@ -6,7 +6,10 @@
 
 <h1>@Textos["Reservas"]</h1>
 <p>
-    <a asp-action="Create" class="btn btn-primary">@Textos["Registrar"]</a>
+    @if (User.IsInRole("Encargado"))
+    {
+        <a asp-action="Create" class="btn btn-primary">@Textos["Registrar"]</a>
+    }
 </p>
 <!-- Filtros por cliente y/o fecha (sin recargar la página) -->
 <div class="row g-2 mb-3">

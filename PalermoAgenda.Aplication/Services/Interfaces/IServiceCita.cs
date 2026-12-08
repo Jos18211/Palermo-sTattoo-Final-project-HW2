@@ -10,6 +10,7 @@ namespace PalermoAgenda.Application.Services.Interfaces
 {
     public interface IServiceCita
     {
+        Task<ICollection<CitaDTO>> ListAsync();
         Task<ICollection<CitaDTO>> ListByEncargadoAsync(int idEncargado);
         Task<CitaDTO> FindByIdAsync(int id, int idEncargado);
         Task<string?> ValidarAsync(CitaDTO dto);

@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
 using PalermoAgenda.Application.Services.Implementations;
@@ -7,6 +8,7 @@ using PalermosTattooAgenda0.Web.Resources;
 
 namespace PalermosTattooAgenda0.Web.Controllers
 {
+    [Authorize(Roles = "Administrador,Encargado")]
     public class UsuarioController : Controller
     {
         private readonly IServiceUsuario _serviceUsuario;
@@ -21,6 +23,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
 
         // GET: ArtistaController
 
+        [Authorize(Roles = "Administrador")]
         public async Task<ActionResult> Index()
         {
             //Recibir Mensaje
@@ -34,6 +37,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
             return View(collection);
         }
 
+        [Authorize(Roles = "Administrador")]
         public ActionResult Enviar()
         {
             //Procesamiento
@@ -43,6 +47,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
         }
 
         // GET: ArtistaController/Details/5
+        [Authorize(Roles = "Administrador")]
         public async Task<ActionResult> Details(int? id)
         {
             if (id == null)
@@ -58,6 +63,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
         }
 
         // GET: ArtistaController/Create
+        [Authorize(Roles = "Administrador")]
         public ActionResult Create()
         {
             return View();
@@ -66,6 +72,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
         // POST: ArtistaController/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Administrador")]
         public ActionResult Create(IFormCollection collection)
         {
             try
@@ -79,6 +86,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
         }
 
         // GET: ArtistaController/Edit/5
+        [Authorize(Roles = "Administrador")]
         public ActionResult Edit(int id)
         {
             return View();
@@ -87,6 +95,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
         // POST: ArtistaController/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Administrador")]
         public ActionResult Edit(int id, IFormCollection collection)
         {
             try
@@ -100,6 +109,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
         }
 
         // GET: ArtistaController/Delete/5
+        [Authorize(Roles = "Administrador")]
         public ActionResult Delete(int id)
         {
             return View();
@@ -108,6 +118,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
         // POST: ArtistaController/Delete/5
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Administrador")]
         public ActionResult Delete(int id, IFormCollection collection)
         {
             try
