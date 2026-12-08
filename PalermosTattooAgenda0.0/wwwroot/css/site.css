@@ -373,3 +373,86 @@ main h1 {
     color: #f47a20;
     border-color: #f47a20;
 }
+
+/* ===== Registro de clientes: dos paneles (marca + formulario) ===== */
+.registro-card {
+    border: 1px solid #3a3a3a;
+    border-radius: 1rem;
+    background-color: #262626;
+}
+.registro-marca {
+    background: radial-gradient(circle at top, #2a1416 0%, #0d0d0d 70%);
+    border-right: 1px solid #3a3a3a;
+}
+.registro-logo {
+    width: 180px;
+    max-width: 60%;
+    /* lighten: el fondo negro del logo toma el color del panel (sin recuadro) */
+    mix-blend-mode: lighten;
+}
+.registro-titulo {
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #f47a20;
+}
+.registro-beneficios {
+    max-width: 300px;
+}
+.registro-beneficios li {
+    display: flex;
+    align-items: flex-start;
+    gap: .6rem;
+    padding: .45rem 0;
+    color: #ddd;
+}
+.registro-beneficios i {
+    color: #f47a20;
+    font-size: 1.1rem;
+    line-height: 1.3;
+}
+.registro-seccion {
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #f47a20;
+    border-bottom: 1px solid #3a3a3a;
+    padding-bottom: .4rem;
+    margin-bottom: 1rem;
+}
+.registro-seccion span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background-color: #f47a20;
+    color: #111;
+    font-size: .8rem;
+    margin-right: .4rem;
+}
+.registro-card .input-group-text {
+    min-width: 2.6rem;
+    justify-content: center;
+    color: #f47a20;
+}
+.registro-requisitos li i {
+    margin-right: .35rem;
+}
+.registro-requisitos li {
+    color: var(--bs-secondary-color);
+    transition: color .2s;
+}
+.registro-requisitos li.cumple {
+    color: #20c997;
+}
+@media (max-width: 991.98px) {
+    .registro-marca {
+        border-right: 0;
+        border-bottom: 1px solid #3a3a3a;
+    }
+    .registro-logo {
+        width: 120px;
+    }
+}

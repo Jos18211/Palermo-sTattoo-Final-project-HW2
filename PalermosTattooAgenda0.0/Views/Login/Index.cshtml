@@ -1,47 +1,79 @@
-﻿
-@model PalermosTattooAgenda0.Web.ViewModels.ViewModelLogin
+﻿@model PalermosTattooAgenda0.Web.ViewModels.ViewModelLogin
 
 @{
     ViewData["Title"] = Textos["Titulo"].Value;
 }
 
-<!-- Centrado vertical y horizontal en la pantalla -->
-<div class="row justify-content-center align-items-center login-contenedor">
-    <div class="col-md-6 col-lg-4">
-        <div class="card card-detalle shadow-sm form-mant">
-            <div class="card-header">
-                <h4 class="mb-0"><i class="bi bi-person-lock"></i> @Textos["Titulo"]</h4>
-            </div>
-            <div class="card-body">
-                <form asp-action="LogIn" asp-antiforgery="true" method="post">
-                    <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+<!-- Mismo diseño que el registro: panel de la marca + formulario -->
+<div class="row justify-content-center align-items-center login-contenedor py-4">
+    <div class="col-lg-10 col-xl-8">
+        <div class="card registro-card shadow-lg overflow-hidden">
+            <div class="row g-0">
 
-                    <div class="mb-3">
-                        <label asp-for="User" class="form-label"></label>
-                        <input asp-for="User" class="form-control" autocomplete="username" autofocus />
-                        <span asp-validation-for="User" class="text-danger small"></span>
-                    </div>
-                    <div class="mb-3">
-                        <label asp-for="Password" class="form-label"></label>
-                        <input asp-for="Password" class="form-control" autocomplete="current-password" />
-                        <span asp-validation-for="Password" class="text-danger small"></span>
-                    </div>
+                <!-- Panel de la marca -->
+                <div class="col-lg-5 registro-marca d-flex flex-column justify-content-center text-center p-4 p-lg-5">
+                    <img src="~/images/LogoPalermos.jpeg" alt="Palermo's Tattoo" class="registro-logo mx-auto mb-4" />
+                    <h2 class="registro-titulo">@Textos["LoginBienvenida"]</h2>
+                    <p class="text-white-50 mb-0">@Textos["LoginSubtitulo"]</p>
+                </div>
 
-                    <button type="submit" class="btn btn-primary w-100">
-                        <i class="bi bi-box-arrow-in-right"></i> @Textos["Ingresar"]
-                    </button>
-                </form>
-                <p class="text-center mt-3 mb-0">
-                    @Textos["NoTienesCuenta"] <a asp-action="Registro">@Textos["Registrate"]</a>
-                </p>
+                <!-- Formulario -->
+                <div class="col-lg-7">
+                    <div class="card-body p-4 p-lg-5 form-mant">
+                        <h3 class="mb-4"><i class="bi bi-person-lock"></i> @Textos["Titulo"]</h3>
+
+                        <form asp-action="LogIn" asp-antiforgery="true" method="post">
+                            <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+                            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small" role="alert"></div>
+
+                            <div class="mb-3">
+                                <label asp-for="User" class="form-label"></label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                                    <input asp-for="User" class="form-control" autocomplete="username" placeholder="nombre@correo.com" autofocus />
+                                </div>
+                                <span asp-validation-for="User" class="text-danger small"></span>
+                            </div>
+                            <div class="mb-4">
+                                <label asp-for="Password" class="form-label"></label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                                    <input asp-for="Password" class="form-control" autocomplete="current-password" />
+                                    <button type="button" class="btn btn-outline-secondary btn-ver-clave" data-target="Password"
+                                            title="@Textos["MostrarClave"]" aria-label="@Textos["MostrarClave"]">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                </div>
+                                <span asp-validation-for="Password" class="text-danger small"></span>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg w-100">
+                                <i class="bi bi-box-arrow-in-right"></i> @Textos["Ingresar"]
+                            </button>
+                        </form>
+
+                        <hr class="my-4" />
+                        <p class="text-center mb-0">
+                            @Textos["NoTienesCuenta"] <a asp-action="Registro" class="fw-semibold">@Textos["Registrate"]</a>
+                        </p>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 </div>
+
 @section Scripts {
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
-  
+    <script>
+        // Mostrar u ocultar la contraseña (igual que en el registro)
+        $('.btn-ver-clave').on('click', function () {
+            const input = $('#' + $(this).data('target'));
+            const visible = input.attr('type') === 'text';
+            input.attr('type', visible ? 'password' : 'text');
+            $(this).find('i').toggleClass('bi-eye', visible).toggleClass('bi-eye-slash', !visible);
+        });
+    </script>
 }
-

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -158,5 +158,50 @@
   </data>
   <data name="YaTienesCuenta" xml:space="preserve">
     <value>¿Ya tiene cuenta?</value>
+  </data>
+  <data name="RegistroBienvenida" xml:space="preserve">
+    <value>Únase a Palermo's Tattoo</value>
+  </data>
+  <data name="RegistroSubtitulo" xml:space="preserve">
+    <value>Cree su cuenta de cliente en un minuto y reserve con el artista que prefiera.</value>
+  </data>
+  <data name="BeneficioReservar" xml:space="preserve">
+    <value>Reserve en línea viendo las horas disponibles</value>
+  </data>
+  <data name="BeneficioHistorial" xml:space="preserve">
+    <value>Consulte sus reservas y facturas cuando quiera</value>
+  </data>
+  <data name="BeneficioCorreo" xml:space="preserve">
+    <value>Reciba recordatorios y comprobantes por correo</value>
+  </data>
+  <data name="CamposObligatorios" xml:space="preserve">
+    <value>Todos los campos son obligatorios.</value>
+  </data>
+  <data name="SeccionPersonal" xml:space="preserve">
+    <value>Datos personales</value>
+  </data>
+  <data name="SeccionContacto" xml:space="preserve">
+    <value>Contacto</value>
+  </data>
+  <data name="SeccionSeguridad" xml:space="preserve">
+    <value>Seguridad</value>
+  </data>
+  <data name="MostrarClave" xml:space="preserve">
+    <value>Mostrar u ocultar la contraseña</value>
+  </data>
+  <data name="ReqLargo" xml:space="preserve">
+    <value>Al menos 8 caracteres</value>
+  </data>
+  <data name="ReqLetrasNumeros" xml:space="preserve">
+    <value>Letras y números</value>
+  </data>
+  <data name="ReqCoinciden" xml:space="preserve">
+    <value>Las dos contraseñas coinciden</value>
+  </data>
+  <data name="LoginBienvenida" xml:space="preserve">
+    <value>Bienvenido de nuevo</value>
+  </data>
+  <data name="LoginSubtitulo" xml:space="preserve">
+    <value>Ingrese para reservar su próxima sesión, consultar sus reservas y descargar sus facturas.</value>
   </data>
 </root>

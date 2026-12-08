@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -158,5 +158,50 @@
   </data>
   <data name="YaTienesCuenta" xml:space="preserve">
     <value>Already have an account?</value>
+  </data>
+  <data name="RegistroBienvenida" xml:space="preserve">
+    <value>Join Palermo's Tattoo</value>
+  </data>
+  <data name="RegistroSubtitulo" xml:space="preserve">
+    <value>Create your customer account in a minute and book with the artist you prefer.</value>
+  </data>
+  <data name="BeneficioReservar" xml:space="preserve">
+    <value>Book online with the available times</value>
+  </data>
+  <data name="BeneficioHistorial" xml:space="preserve">
+    <value>Check your bookings and invoices anytime</value>
+  </data>
+  <data name="BeneficioCorreo" xml:space="preserve">
+    <value>Get reminders and receipts by email</value>
+  </data>
+  <data name="CamposObligatorios" xml:space="preserve">
+    <value>All fields are required.</value>
+  </data>
+  <data name="SeccionPersonal" xml:space="preserve">
+    <value>Personal details</value>
+  </data>
+  <data name="SeccionContacto" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="SeccionSeguridad" xml:space="preserve">
+    <value>Security</value>
+  </data>
+  <data name="MostrarClave" xml:space="preserve">
+    <value>Show or hide the password</value>
+  </data>
+  <data name="ReqLargo" xml:space="preserve">
+    <value>At least 8 characters</value>
+  </data>
+  <data name="ReqLetrasNumeros" xml:space="preserve">
+    <value>Letters and numbers</value>
+  </data>
+  <data name="ReqCoinciden" xml:space="preserve">
+    <value>Both passwords match</value>
+  </data>
+  <data name="LoginBienvenida" xml:space="preserve">
+    <value>Welcome back</value>
+  </data>
+  <data name="LoginSubtitulo" xml:space="preserve">
+    <value>Sign in to book your next session, check your bookings and download your invoices.</value>
   </data>
 </root>
