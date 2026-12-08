@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Agenda" xml:space="preserve">
+    <value>Agenda</value>
+  </data>
+  <data name="AgendaDe" xml:space="preserve">
+    <value>Agenda de {0}</value>
+  </data>
+  <data name="Semana" xml:space="preserve">
+    <value>Semana del {0} al {1}</value>
+  </data>
+  <data name="Anterior" xml:space="preserve">
+    <value>Semana anterior</value>
+  </data>
+  <data name="Siguiente" xml:space="preserve">
+    <value>Semana siguiente</value>
+  </data>
+  <data name="Hoy" xml:space="preserve">
+    <value>Hoy</value>
+  </data>
+  <data name="Artista" xml:space="preserve">
+    <value>Artista</value>
+  </data>
+  <data name="Horario" xml:space="preserve">
+    <value>Horario de atención</value>
+  </data>
+  <data name="Bloqueo" xml:space="preserve">
+    <value>Bloqueo</value>
+  </data>
+  <data name="TodoElDia" xml:space="preserve">
+    <value>Todo el día</value>
+  </data>
+  <data name="SinAtencion" xml:space="preserve">
+    <value>Sin atención</value>
+  </data>
+  <data name="Leyenda" xml:space="preserve">
+    <value>Estados</value>
+  </data>
+  <data name="VerDetalle" xml:space="preserve">
+    <value>Clic en una cita para ver su detalle</value>
+  </data>
+  <data name="CitasSemana" xml:space="preserve">
+    <value>{0} citas en la semana</value>
+  </data>
+</root>

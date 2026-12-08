@@ -1,0 +1,125 @@
+﻿@model PalermosTattooAgenda0.Web.ViewModels.ViewModelAgenda
+@{
+    ViewData["Title"] = Textos["Agenda"].Value;
+    // 1 px por minuto: cada hora mide 60 px
+    const double px = 1.0;
+    int minutosDia = (Model.HoraHasta - Model.HoraDesde) * 60;
+    double Top(TimeOnly h) => (h.Hour * 60 + h.Minute - Model.HoraDesde * 60) * px;
+    double Alto(TimeOnly a, TimeOnly b) => Math.Max(18, (b.ToTimeSpan() - a.ToTimeSpan()).TotalMinutes * px);
+    var hoy = DateOnly.FromDateTime(DateTime.Today);
+    var dias = Enumerable.Range(0, 7).Select(i => Model.Lunes.AddDays(i)).ToList();
+    string fmt = Comun["FormatoFecha"].Value;
+}
+
+<style>
+    .agenda { display: grid; grid-template-columns: 56px repeat(7, 1fr); border: 1px solid #444; border-radius: 6px; overflow: hidden; }
+    .agenda-head { background: #2b2b2b; padding: 6px 4px; text-align: center; font-size: .85rem; border-left: 1px solid #444; }
+    .agenda-head.hoy { background: #f47a1f; color: #fff; }
+    .agenda-head .num { font-size: 1.2rem; font-weight: 600; display: block; }
+    .agenda-horas, .agenda-dia { position: relative; height: @(minutosDia * px)px; border-left: 1px solid #444; }
+    .agenda-horas { border-left: none; }
+    .agenda-hora { position: absolute; left: 0; right: 0; font-size: .7rem; color: #999; text-align: right; padding-right: 6px; transform: translateY(-50%); }
+    .agenda-linea { position: absolute; left: 0; right: 0; border-top: 1px dashed #3a3a3a; }
+    .agenda-dia.hoy { background: rgba(244,122,31,.06); }
+    .agenda-dia.cerrado { background: repeating-linear-gradient(45deg, #1c1c1c, #1c1c1c 6px, #222 6px, #222 12px); }
+    .blk-horario { position: absolute; left: 2px; right: 2px; background: rgba(25,135,84,.16); border-left: 3px solid #198754; border-radius: 4px; }
+    .blk-bloqueo { position: absolute; left: 2px; right: 2px; background: repeating-linear-gradient(45deg, rgba(108,117,125,.55), rgba(108,117,125,.55) 6px, rgba(80,80,80,.55) 6px, rgba(80,80,80,.55) 12px);
+                   border-radius: 4px; color: #eee; font-size: .7rem; padding: 2px 4px; overflow: hidden; z-index: 1; }
+    .blk-cita { position: absolute; left: 6px; right: 6px; border-radius: 5px; color: #fff; font-size: .72rem; line-height: 1.15; padding: 3px 5px;
+                overflow: hidden; z-index: 2; text-decoration: none; box-shadow: 0 1px 3px rgba(0,0,0,.5); }
+    .blk-cita:hover { filter: brightness(1.15); color: #fff; outline: 2px solid #fff; z-index: 3; }
+    .blk-cita strong { display: block; }
+    .leyenda span { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
+</style>
+
+<h1>@Textos["AgendaDe", Model.NombreArtista]</h1>
+
+<form method="get" class="d-flex flex-wrap gap-2 align-items-end mb-3">
+    @if (User.IsInRole("Administrador"))
+    {
+        <div>
+            <label class="form-label mb-0 small">@Textos["Artista"]</label>
+            <select name="idArtista" asp-items="Model.Artistas" class="form-select form-select-sm" onchange="this.form.submit()"></select>
+        </div>
+    }
+    <input type="hidden" name="semana" value="@Model.Lunes.ToString("yyyy-MM-dd")" />
+    <div class="btn-group ms-auto">
+        <a class="btn btn-outline-primary btn-sm" asp-route-idArtista="@Model.IdArtista" asp-route-semana="@Model.Lunes.AddDays(-7).ToString("yyyy-MM-dd")">
+            <i class="bi bi-chevron-left"></i> @Textos["Anterior"]
+        </a>
+        <a class="btn btn-primary btn-sm" asp-route-idArtista="@Model.IdArtista">@Textos["Hoy"]</a>
+        <a class="btn btn-outline-primary btn-sm" asp-route-idArtista="@Model.IdArtista" asp-route-semana="@Model.Lunes.AddDays(7).ToString("yyyy-MM-dd")">
+            @Textos["Siguiente"] <i class="bi bi-chevron-right"></i>
+        </a>
+    </div>
+</form>
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-2 small">
+    <span><i class="bi bi-calendar-week"></i> @Textos["Semana", Model.Lunes.ToString(fmt), Model.Lunes.AddDays(6).ToString(fmt)]
+          · @Textos["CitasSemana", Model.Citas.Count]</span>
+    <span class="leyenda">
+        <span style="background:rgba(25,135,84,.5)"></span>@Textos["Horario"]
+        <span class="ms-2" style="background:#6c757d"></span>@Textos["Bloqueo"]
+        @foreach (var e in Model.Estados)
+        {
+            <span class="ms-2" style="background:@e.Color"></span>@Datos[e.Nombre]
+        }
+    </span>
+</div>
+
+<div class="agenda mb-2">
+    <div class="agenda-head"></div>
+    @foreach (var d in dias)
+    {
+        <div class="agenda-head @(d == hoy ? "hoy" : "")">
+            @System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetAbbreviatedDayName(d.DayOfWeek)
+            <span class="num">@d.Day</span>
+        </div>
+    }
+
+    <!-- Columna de horas -->
+    <div class="agenda-horas">
+        @for (int h = Model.HoraDesde + 1; h < Model.HoraHasta; h++)
+        {
+            <div class="agenda-hora" style="top:@((h - Model.HoraDesde) * 60 * px)px">@($"{h:00}:00")</div>
+        }
+    </div>
+
+    @foreach (var d in dias)
+    {
+        var horarios = Model.Horarios.Where(x => x.Fecha == d).ToList();
+        var bloqueos = Model.Bloqueos.Where(x => x.Fecha == d).ToList();
+        var citas = Model.Citas.Where(x => x.Fecha == d).ToList();
+        <div class="agenda-dia @(d == hoy ? "hoy" : "") @(horarios.Count == 0 ? "cerrado" : "")" title="@(horarios.Count == 0 ? Textos["SinAtencion"].Value : "")">
+            @for (int h = Model.HoraDesde + 1; h < Model.HoraHasta; h++)
+            {
+                <div class="agenda-linea" style="top:@((h - Model.HoraDesde) * 60 * px)px"></div>
+            }
+            @foreach (var x in horarios)
+            {
+                <div class="blk-horario" style="top:@Top(x.HoraInicio)px;height:@Alto(x.HoraInicio, x.HoraFin)px"
+                     title="@Textos["Horario"]: @x.HoraInicio.ToString("HH:mm") - @x.HoraFin.ToString("HH:mm")"></div>
+            }
+            @foreach (var b in bloqueos)
+            {
+                var ini = b.TodoElDia || b.HoraInicio == null ? new TimeOnly(Model.HoraDesde, 0) : b.HoraInicio.Value;
+                var fin = b.TodoElDia || b.HoraFin == null ? new TimeOnly(Math.Min(Model.HoraHasta, 23), Model.HoraHasta > 23 ? 59 : 0) : b.HoraFin.Value;
+                <div class="blk-bloqueo" style="top:@Top(ini)px;height:@Alto(ini, fin)px" title="@Textos["Bloqueo"]: @b.Motivo">
+                    <i class="bi bi-slash-circle"></i> @(b.TodoElDia ? Textos["TodoElDia"].Value : $"{ini:HH\\:mm}-{fin:HH\\:mm}") @b.Motivo
+                </div>
+            }
+            @foreach (var c in citas)
+            {
+                var color = c.IdEstadoCitaNavigation?.Color ?? "#0d6efd";
+                <a class="blk-cita" asp-controller="Cita" asp-action="Details" asp-route-id="@c.IdCita"
+                   style="top:@Top(c.HoraInicio)px;height:@Alto(c.HoraInicio, c.HoraFin)px;background:@color"
+                   title="#@c.IdCita · @c.IdClienteNavigation?.Nombre · @c.IdServicioNavigation?.Nombre · @Datos[c.IdEstadoCitaNavigation?.Nombre ?? ""]">
+                    <strong>@c.HoraInicio.ToString("HH:mm") - @c.HoraFin.ToString("HH:mm")</strong>
+                    @c.IdClienteNavigation?.Nombre<br />
+                    <em>@c.IdServicioNavigation?.Nombre</em>
+                </a>
+            }
+        </div>
+    }
+</div>
+<p class="text-muted small"><i class="bi bi-hand-index"></i> @Textos["VerDetalle"]</p>

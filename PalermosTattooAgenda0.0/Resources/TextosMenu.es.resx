@@ -178,4 +178,7 @@
   <data name="Reportes" xml:space="preserve">
     <value>Reportes</value>
   </data>
+  <data name="Agenda" xml:space="preserve">
+    <value>Agenda</value>
+  </data>
 </root>
