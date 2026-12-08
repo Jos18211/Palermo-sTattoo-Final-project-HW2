@@ -105,9 +105,10 @@ namespace PalermosTattooAgenda0.Web.Controllers
                     throw new Exception(_textos["NoExiste"].Value);
             }
 
-            // Encargado responsable: el usuario con rol Encargado asignado al artista de la factura
+            // Encargado responsable: el usuario ACTIVO con rol Encargado asignado al artista de la factura
+            // (las cuentas inactivas, como las de los artistas en el script 07, no cuentan)
             var encargado = (await _serviceUsuario.ListAsync())
-                                .FirstOrDefault(u => u.IdRol == 2 && u.IdArtista == factura.IdArtista);
+                                .FirstOrDefault(u => u.IdRol == 2 && u.Estado && u.IdArtista == factura.IdArtista);
 
             // Textos en el idioma activo: primero los de Factura, luego los comunes y los de datos
             var comun = HttpContext.RequestServices.GetRequiredService<IStringLocalizer<TextosComun>>();
