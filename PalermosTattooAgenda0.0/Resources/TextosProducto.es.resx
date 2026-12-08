@@ -66,4 +66,13 @@
   <data name="SinProductos" xml:space="preserve">
     <value>No hay productos en esta categoría.</value>
   </data>
+  <data name="OrdenarPor" xml:space="preserve">
+    <value>Ordenar por</value>
+  </data>
+  <data name="OrdenNombre" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="OrdenVendidos" xml:space="preserve">
+    <value>Más vendidos</value>
+  </data>
 </root>

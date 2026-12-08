@@ -70,4 +70,10 @@
   <data name="Reservar" xml:space="preserve">
     <value>Book now</value>
   </data>
+  <data name="BuscarNombre" xml:space="preserve">
+    <value>Search service by name</value>
+  </data>
+  <data name="SinResultados" xml:space="preserve">
+    <value>No services match that name</value>
+  </data>
 </root>

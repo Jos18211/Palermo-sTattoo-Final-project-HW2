@@ -11,5 +11,6 @@ namespace PalermoAgenda.Application.Services.Interfaces
         Task<GraficoDTO> IngresosPorMesAsync(DateOnly desde, DateOnly hasta, int? idArtista);
         Task<GraficoDTO> MetodosPagoAsync(DateOnly desde, DateOnly hasta, int? idArtista);
         Task<GraficoDTO> PerdidasPorArtistaAsync(DateOnly desde, DateOnly hasta, int? idArtista);
+        Task<Dictionary<int, int>> UnidadesVendidasPorProductoAsync();
     }
 }

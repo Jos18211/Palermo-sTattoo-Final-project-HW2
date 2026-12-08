@@ -15,16 +15,18 @@ namespace PalermosTattooAgenda0.Web.Controllers
     {
         private readonly IServiceProducto _serviceProducto;
         private readonly IServiceCategoria _serviceCategoria;
+        private readonly IServiceReporte _serviceReporte;
         private readonly ILogger<ProductoController> _logger;
         private readonly IWebHostEnvironment _env;
         private readonly IStringLocalizer<TextosProducto> _textos;
         private readonly IStringLocalizer<TextosDatos> _datos;
         public ProductoController(IServiceProducto servicioProducto, IWebHostEnvironment env, IServiceCategoria serviceCategoria,
             ILogger<ProductoController> logger,
-            IStringLocalizer<TextosProducto> textos, IStringLocalizer<TextosDatos> datos)
+            IStringLocalizer<TextosProducto> textos, IStringLocalizer<TextosDatos> datos, IServiceReporte serviceReporte)
         {
             _serviceProducto = servicioProducto;
             _serviceCategoria = serviceCategoria;
+            _serviceReporte = serviceReporte;
             _env = env;
             _logger = logger;
             _textos = textos;
@@ -52,12 +54,21 @@ namespace PalermosTattooAgenda0.Web.Controllers
             var collection = await _serviceProducto.ListAsync();
             return View(collection);
         }
-        public async Task<IActionResult> buscarxCategoria(int IdCategoria)
+        public async Task<IActionResult> buscarxCategoria(int IdCategoria, string? orden)
         {
             var collection = await _serviceProducto.ListAsync();
             if (IdCategoria != 0)
             {
                 collection = await _serviceProducto.GetProductoByCategoria(IdCategoria) ?? new List<ProductoDTO>(); ;
+            }
+            // Orden "vendidos": de más a menos unidades vendidas en facturas en firme
+            if (orden == "vendidos")
+            {
+                var vendidos = await _serviceReporte.UnidadesVendidasPorProductoAsync();
+                collection = collection
+                    .OrderByDescending(p => vendidos.GetValueOrDefault(p.IdProducto))
+                    .ThenBy(p => p.Nombre)
+                    .ToList();
             }
             return PartialView("_ListProductos", collection);
         }

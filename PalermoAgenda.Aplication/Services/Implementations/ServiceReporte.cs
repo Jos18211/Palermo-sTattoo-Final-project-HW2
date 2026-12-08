@@ -39,6 +39,16 @@ namespace PalermoAgenda.Application.Services.Implementations
             };
         }
 
+        // Unidades vendidas de cada producto en todas las facturas en firme (IdProducto -> unidades).
+        // La usa el catálogo para ordenar por los más vendidos.
+        public async Task<Dictionary<int, int>> UnidadesVendidasPorProductoAsync()
+        {
+            var detalles = await _repository.ListVentasProductoAsync(new DateTime(2000, 1, 1), new DateTime(2100, 1, 1), null);
+            return detalles
+                .GroupBy(d => d.IdProducto!.Value)
+                .ToDictionary(g => g.Key, g => g.Sum(d => d.Cantidad));
+        }
+
         public async Task<GraficoDTO> ReservasPorServicioAsync(DateOnly desde, DateOnly hasta, int? idArtista)
         {
             var citas = await _repository.ListCitasAsync(desde, hasta, idArtista);

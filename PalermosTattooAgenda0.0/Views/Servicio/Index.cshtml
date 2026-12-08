@@ -19,7 +19,10 @@
             @Datos[estilo]
         </button>
     }
+    <input type="search" id="buscarServicio" class="form-control form-control-sm ms-auto" style="max-width:280px"
+           placeholder="@Textos["BuscarNombre"]" oninput="filtrarPorNombre()" />
 </div>
+<p id="sinResultados" class="text-muted" style="display:none">@Textos["SinResultados"]</p>
 
 <section>
     <div id="listaServicios" class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4">
@@ -29,6 +32,19 @@
 
 @section Scripts {
     <script type="text/javascript">
+        // Búsqueda por nombre sobre las tarjetas cargadas (sin recargar la página)
+        function filtrarPorNombre() {
+            const texto = document.getElementById("buscarServicio").value.trim().toLowerCase()
+            let visibles = 0
+            document.querySelectorAll("#listaServicios .col").forEach(col => {
+                const nombre = (col.querySelector(".card-title")?.textContent || "").toLowerCase()
+                const ok = nombre.includes(texto)
+                col.style.display = ok ? "" : "none"
+                if (ok) visibles++
+            })
+            document.getElementById("sinResultados").style.display = visibles == 0 ? "" : "none"
+        }
+
         function buscarxEstilo(estilo, boton) {
             const divLista = document.getElementById("listaServicios")
             const myRequest = '@Url.Action("buscarxEstilo", "Servicio")'
@@ -46,6 +62,7 @@
                 })
                 .then((text) => {
                     divLista.innerHTML = text
+                    filtrarPorNombre()   // conserva la búsqueda al cambiar de estilo
                 })
                 .catch(error => {
                     Swal.fire({ title: "Error", text: error.message, icon: "error" })
