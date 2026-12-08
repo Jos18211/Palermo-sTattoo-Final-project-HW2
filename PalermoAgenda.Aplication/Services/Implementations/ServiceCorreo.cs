@@ -18,7 +18,8 @@ namespace PalermoAgenda.Application.Services.Implementations
             _logger = logger;
         }
 
-        public async Task<bool> EnviarAsync(string destinatario, string asunto, string cuerpoHtml)
+        public async Task<bool> EnviarAsync(string destinatario, string asunto, string cuerpoHtml,
+                                            byte[]? adjunto = null, string? nombreAdjunto = null)
         {
             var smtp = _options.Value.SmtpConfiguration;
 
@@ -40,6 +41,10 @@ namespace PalermoAgenda.Application.Services.Implementations
                     Body = cuerpoHtml,
                     IsBodyHtml = true
                 };
+                // El adjunto se libera junto con el mensaje (using var mensaje)
+                if (adjunto != null)
+                    mensaje.Attachments.Add(new Attachment(new MemoryStream(adjunto),
+                        nombreAdjunto ?? "adjunto.pdf", "application/pdf"));
 
                 // UseDefaultCredentials va ANTES de Credentials y en false:
                 // asignarlo después reemplaza el usuario y la contraseña.

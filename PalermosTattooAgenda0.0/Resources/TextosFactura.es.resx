@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -184,5 +184,14 @@
   </data>
   <data name="SinPago" xml:space="preserve">
     <value>Pendiente de pago</value>
+  </data>
+  <data name="CorreoAsunto" xml:space="preserve">
+    <value>Factura #{0} - Palermo's Tattoo</value>
+  </data>
+  <data name="CorreoTitulo" xml:space="preserve">
+    <value>Gracias por su visita</value>
+  </data>
+  <data name="CorreoCuerpo" xml:space="preserve">
+    <value>Hola {0}, adjuntamos la factura #{1} por un total de {2}.</value>
   </data>
 </root>

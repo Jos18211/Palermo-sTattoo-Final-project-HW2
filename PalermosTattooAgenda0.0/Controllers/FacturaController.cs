@@ -23,6 +23,8 @@ namespace PalermosTattooAgenda0.Web.Controllers
         private readonly IServiceUsuario _serviceUsuario;
         private readonly IServiceArtista _serviceArtista;
         private readonly IServiceServicio _serviceServicio;
+        private readonly IServiceCorreo _serviceCorreo;
+        private readonly ILogger<FacturaController> _logger;
         private readonly IStringLocalizer<TextosFactura> _textos;
         // El encargado es el usuario que inició sesión (claim guardado en LoginController)
         private int IdEncargado => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
@@ -32,8 +34,11 @@ namespace PalermosTattooAgenda0.Web.Controllers
                              IServiceFactura serviceFactura,
                              IServiceUsuario serviceUsuario, IServiceArtista serviceArtista,
                              IServiceServicio serviceServicio,
+                             IServiceCorreo serviceCorreo, ILogger<FacturaController> logger,
             IStringLocalizer<TextosFactura> textos)
         {
+            _serviceCorreo = serviceCorreo;
+            _logger = logger;
             _serviceServicio = serviceServicio;
             _textos = textos;
             _serviceProducto = serviceProducto;
@@ -105,6 +110,15 @@ namespace PalermosTattooAgenda0.Web.Controllers
                     throw new Exception(_textos["NoExiste"].Value);
             }
 
+            var pdf = await GenerarComprobante(factura);
+            // inline: se abre en el navegador, desde ahí se puede imprimir o descargar
+            Response.Headers.ContentDisposition = $"inline; filename=Factura-{id}.pdf";
+            return File(pdf, "application/pdf");
+        }
+
+        // PDF de la factura en el idioma activo. Lo usan Comprobante y el correo al facturar.
+        private async Task<byte[]> GenerarComprobante(FacturaDTO factura)
+        {
             // Encargado responsable: el usuario ACTIVO con rol Encargado asignado al artista de la factura
             // (las cuentas inactivas, como las de los artistas en el script 07, no cuentan)
             var encargado = (await _serviceUsuario.ListAsync())
@@ -126,10 +140,36 @@ namespace PalermosTattooAgenda0.Web.Controllers
             // Logo opcional: si existe wwwroot/images/logo.png se muestra en el encabezado
             var env = HttpContext.RequestServices.GetRequiredService<IWebHostEnvironment>();
             var rutaLogo = Path.Combine(env.WebRootPath, "images", "logo.png");
-            var pdf = new ComprobanteFacturaPdf(factura, encargado?.Nombre, Texto, rutaLogo).GeneratePdf();
-            // inline: se abre en el navegador, desde ahí se puede imprimir o descargar
-            Response.Headers.ContentDisposition = $"inline; filename=Factura-{id}.pdf";
-            return File(pdf, "application/pdf");
+            return new ComprobanteFacturaPdf(factura, encargado?.Nombre, Texto, rutaLogo).GeneratePdf();
+        }
+
+        // Al facturar en firme se le envía al cliente el comprobante en PDF.
+        // Si el correo falla (sin SMTP, correo inválido) la factura ya quedó registrada:
+        // solo se deja en el log, no se interrumpe la facturación.
+        private async Task EnviarFacturaPorCorreo(int idFactura)
+        {
+            try
+            {
+                var factura = await _serviceFactura.FindByIdAsync(idFactura);
+                var cliente = factura?.IdClienteNavigation;
+                if (factura == null || cliente == null || string.IsNullOrWhiteSpace(cliente.Email))
+                    return;
+                var pdf = await GenerarComprobante(factura);
+                var cuerpo = $"""
+                    <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto">
+                      <h2>{System.Net.WebUtility.HtmlEncode(_textos["CorreoTitulo"].Value)}</h2>
+                      <p>{System.Net.WebUtility.HtmlEncode(_textos["CorreoCuerpo", cliente.Nombre, factura.IdFactura, "₡" + factura.Total.ToString("N2")].Value)}</p>
+                      <p>Palermo's Tattoo</p>
+                    </div>
+                    """;
+                await _serviceCorreo.EnviarAsync(cliente.Email,
+                    _textos["CorreoAsunto", factura.IdFactura].Value, cuerpo,
+                    pdf, $"Factura-{factura.IdFactura}.pdf");
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "No se pudo enviar la factura {IdFactura} por correo", idFactura);
+            }
         }
 
         // GET: FacturaController/Create
@@ -273,10 +313,12 @@ namespace PalermosTattooAgenda0.Web.Controllers
                     factura.IdFactura = proforma.IdFactura;
                     factura.IdCita = proforma.IdCita;
                     await _serviceFactura.FacturarProformaAsync(factura);
+                    await EnviarFacturaPorCorreo(factura.IdFactura);
                     return RedirectToAction("Index");
                 }
 
-                await _serviceFactura.AddAsync(factura);
+                var idFactura = await _serviceFactura.AddAsync(factura);
+                await EnviarFacturaPorCorreo(idFactura);
                 return RedirectToAction("Index");
             }
             catch (Exception ex)
