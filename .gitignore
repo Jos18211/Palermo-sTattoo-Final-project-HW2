@@ -488,3 +488,7 @@ Logs/
 
 # Contiene la cadena de conexion con credenciales locales
 appsettings.Development.json
+
+# Configuración de producción (cadena de conexión y claves del hosting) y llaves de Data Protection
+appsettings.Production.json
+Keys/

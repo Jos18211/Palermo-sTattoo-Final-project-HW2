@@ -20,6 +20,7 @@ using System.Globalization;
 using System.Text;
 using Hangfire;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.DataProtection;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -141,6 +142,12 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
 // QuestPDF (comprobante de factura): licencia Community, gratuita para este uso
 QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
 
+// Llaves de Data Protection en una carpeta del sitio: en el hosting el proceso se reinicia
+// seguido y, sin esto, se pierden las sesiones y dejan de servir los enlaces de confirmar cita
+builder.Services.AddDataProtection()
+    .PersistKeysToFileSystem(new DirectoryInfo(Path.Combine(builder.Environment.ContentRootPath, "Keys")))
+    .SetApplicationName("PalermosTattoo");
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -190,13 +197,20 @@ app.UseAntiforgery();
 // Panel de Hangfire (por defecto solo se abre desde la misma computadora)
 app.UseHangfireDashboard("/hangfire");
 
-// Tarea programada: todos los días a las 12:00 m. d., hora local
+// Tarea programada: todos los días a las 12:00 m. d., hora de Costa Rica
+// (explícita: el servidor del hosting puede estar en otra zona horaria)
+TimeZoneInfo zonaCostaRica;
+try { zonaCostaRica = TimeZoneInfo.FindSystemTimeZoneById("Central America Standard Time"); }
+catch (TimeZoneNotFoundException) { zonaCostaRica = TimeZoneInfo.FindSystemTimeZoneById("America/Costa_Rica"); }
 app.Services.GetRequiredService<IRecurringJobManager>()
     .AddOrUpdate<IServiceRecordatorio>(
         "recordatorio-citas",
         servicio => servicio.EnviarRecordatoriosAsync(),
         "0 12 * * *",
-        new RecurringJobOptions { TimeZone = TimeZoneInfo.Local });
+        new RecurringJobOptions { TimeZone = zonaCostaRica });
+// Para revisar en el log del hosting en qué zona horaria corre el servidor
+app.Logger.LogInformation("Zona horaria del servidor: {Zona} (UTC{Desfase}); hora local {Hora}",
+    TimeZoneInfo.Local.Id, TimeZoneInfo.Local.BaseUtcOffset, DateTime.Now);
 
 app.MapControllerRoute(
     name: "default",
