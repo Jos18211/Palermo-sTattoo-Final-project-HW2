@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -74,5 +74,23 @@
   </data>
   <data name="Rango" xml:space="preserve">
     <value>{0} a {1}</value>
+  </data>
+  <data name="CambioNoPermitido" xml:space="preserve">
+    <value>La reserva no puede pasar a ese estado desde su estado actual</value>
+  </data>
+  <data name="Plazo24Horas" xml:space="preserve">
+    <value>Solo puede cancelar o reprogramar con al menos {0} horas de anticipación. Comuníquese con el estudio</value>
+  </data>
+  <data name="SoloDiaCita" xml:space="preserve">
+    <value>La sesión solo se puede iniciar el día de la cita</value>
+  </data>
+  <data name="AunNoInicia" xml:space="preserve">
+    <value>La cita todavía no ha empezado; no se puede marcar como no asistida</value>
+  </data>
+  <data name="NoReprogramable" xml:space="preserve">
+    <value>Solo se pueden reprogramar reservas pendientes, confirmadas o reprogramadas</value>
+  </data>
+  <data name="MismaFechaHora" xml:space="preserve">
+    <value>Escoja una fecha u hora diferente a la actual</value>
   </data>
 </root>

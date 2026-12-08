@@ -28,6 +28,24 @@ namespace PalermoAgenda.Application.Services.Implementations
 
         // Estado con el que nace toda cita (tabla EstadoCita)
         private const int EstadoPendiente = 1;
+        private const int EstadoCompletada = 4;
+        private const int EstadoCancelada = 5;
+        private const int EstadoNoAsistio = 6;
+        private const int EstadoEnProceso = 7;   // script 06_PalermosTattoo_EstadoEnProceso.sql
+
+        // Ciclo de vida de la cita: desde cada estado, a cuáles se puede pasar.
+        // Completada, Cancelada y No asistió son finales (no aparecen como llave).
+        // Reprogramada no está como destino: a ese estado solo se llega con ReprogramarAsync.
+        private static readonly Dictionary<int, int[]> Transiciones = new()
+        {
+            [EstadoPendiente]    = new[] { EstadoConfirmada, EstadoCancelada },
+            [EstadoConfirmada]   = new[] { EstadoEnProceso, EstadoNoAsistio, EstadoCancelada },
+            [EstadoReprogramada] = new[] { EstadoConfirmada, EstadoEnProceso, EstadoNoAsistio, EstadoCancelada },
+            [EstadoEnProceso]    = new[] { EstadoCompletada }
+        };
+
+        // Regla del negocio: el cliente cancela o reprograma con al menos 24 horas de anticipación
+        private const int HorasAnticipacionCliente = 24;
         public ServiceCita(IRepositoryCita repository, IRepositoryBloqueo repositoryBloqueo,IRepositoryHorario repositoryHorario,IRepositoryServicio repositoryServicio ,IMapper mapper, IStringLocalizer<TextosAgenda> textos)
         {
             _repository = repository;
@@ -94,7 +112,8 @@ namespace PalermoAgenda.Application.Services.Implementations
 
             // 3. Sobreposición con otra cita (misma sucursal y fecha; las canceladas no cuentan)
             var citas = await _repository.ListByArtistaFechaAsync(dto.IdArtista, dto.Fecha);
-            var choqueCita = citas.FirstOrDefault(c =>
+            // (al reprogramar, la cita no choca consigo misma: IdCita es 0 en una cita nueva)
+            var choqueCita = citas.FirstOrDefault(c => c.IdCita != dto.IdCita &&
                 ValidacionAgenda.SeSobreponen(dto.HoraInicio, dto.HoraFin, c.HoraInicio, c.HoraFin));
             if (choqueCita != null)
                 return _textos["SobreposicionCitas", ValidacionAgenda.Rango(_textos, choqueCita.HoraInicio, choqueCita.HoraFin)].Value;
@@ -119,7 +138,7 @@ namespace PalermoAgenda.Application.Services.Implementations
         // Horas de inicio disponibles para reservar un servicio con un artista en una fecha.
         // Se prueba cada inicio (cada 30 min) dentro de los horarios del día con las MISMAS reglas
         // de ValidarAsync: cabe en el horario, no choca con otra cita ni con un bloqueo.
-        public async Task<List<TimeOnly>> HorasDisponiblesAsync(int idArtista, int idServicio, DateOnly fecha)
+        public async Task<List<TimeOnly>> HorasDisponiblesAsync(int idArtista, int idServicio, DateOnly fecha, int idCitaExcluir = 0)
         {
             var disponibles = new List<TimeOnly>();
             var servicio = await _repositoryServicio.FindByIdAsync(idServicio);
@@ -135,6 +154,7 @@ namespace PalermoAgenda.Application.Services.Implementations
                 {
                     var prueba = new CitaDTO
                     {
+                        IdCita = idCitaExcluir,   // al reprogramar, su propio espacio queda libre
                         IdArtista = idArtista,
                         IdServicio = idServicio,
                         Fecha = fecha,
@@ -223,6 +243,107 @@ namespace PalermoAgenda.Application.Services.Implementations
                 return _textos["ReservaPasada"].Value;
 
             entity.IdEstadoCita = EstadoConfirmada;
+            await _repository.UpdateAsync(entity);
+            return null;
+        }
+    
+        /*********************************************************************/
+        // Ciclo de vida de la cita: cambio de estado, cancelación y reprogramación
+        /*********************************************************************/
+        public async Task<ICollection<EstadoCitaDTO>> ListEstadosAsync()
+        {
+            var list = await _repository.ListEstadosAsync();
+            return _mapper.Map<ICollection<EstadoCitaDTO>>(list);
+        }
+
+        public int[] EstadosSiguientes(int idEstadoActual)
+            => Transiciones.TryGetValue(idEstadoActual, out var siguientes) ? siguientes : Array.Empty<int>();
+
+        // Solo se cambia la fecha u hora de una cita que todavía no se ha atendido
+        public bool EsReprogramable(int idEstadoActual)
+            => idEstadoActual == EstadoPendiente || idEstadoActual == EstadoConfirmada || idEstadoActual == EstadoReprogramada;
+
+        // El cliente cancela o reprograma solo con 24 h de anticipación
+        private string? ValidarPlazoCliente(Cita entity)
+        {
+            if (entity.Fecha.ToDateTime(entity.HoraInicio) < DateTime.Now.AddHours(HorasAnticipacionCliente))
+                return _textos["Plazo24Horas", HorasAnticipacionCliente].Value;
+            return null;
+        }
+
+        // Devuelve null si se cambió, o el motivo por el que no se pudo
+        public async Task<string?> CambiarEstadoAsync(int id, int idEstadoNuevo, bool esCliente)
+        {
+            var entity = await _repository.FindByIdAsync(id);
+            if (entity == null)
+                return _textos["ReservaNoExiste"].Value;
+
+            if (!EstadosSiguientes(entity.IdEstadoCita).Contains(idEstadoNuevo))
+                return _textos["CambioNoPermitido"].Value;
+
+            if (esCliente)
+            {
+                // El cliente solo puede cancelar (confirmar y atender es del estudio)
+                if (idEstadoNuevo != EstadoCancelada)
+                    return _textos["CambioNoPermitido"].Value;
+                var plazo = ValidarPlazoCliente(entity);
+                if (plazo != null) return plazo;
+            }
+
+            var hoy = DateOnly.FromDateTime(DateTime.Today);
+            var inicio = entity.Fecha.ToDateTime(entity.HoraInicio);
+            // La sesión solo se atiende el día de la cita
+            if (idEstadoNuevo == EstadoEnProceso && entity.Fecha != hoy)
+                return _textos["SoloDiaCita"].Value;
+            // "No asistió" solo cuando ya pasó la hora de inicio
+            if (idEstadoNuevo == EstadoNoAsistio && inicio > DateTime.Now)
+                return _textos["AunNoInicia"].Value;
+            // Confirmar una cita que ya pasó no tiene sentido (igual que ConfirmarAsync)
+            if (idEstadoNuevo == EstadoConfirmada && inicio <= DateTime.Now)
+                return _textos["ReservaPasada"].Value;
+
+            entity.IdEstadoCita = idEstadoNuevo;
+            await _repository.UpdateAsync(entity);
+            return null;
+        }
+
+        // Cambia fecha y hora con las MISMAS reglas de la reserva (ValidarAsync) y deja la cita Reprogramada
+        public async Task<string?> ReprogramarAsync(int id, DateOnly fecha, TimeOnly horaInicio, bool esCliente)
+        {
+            var entity = await _repository.FindByIdAsync(id);
+            if (entity == null)
+                return _textos["ReservaNoExiste"].Value;
+
+            if (!EsReprogramable(entity.IdEstadoCita))
+                return _textos["NoReprogramable"].Value;
+
+            if (esCliente)
+            {
+                var plazo = ValidarPlazoCliente(entity);
+                if (plazo != null) return plazo;
+            }
+
+            if (entity.Fecha == fecha && entity.HoraInicio == horaInicio)
+                return _textos["MismaFechaHora"].Value;
+
+            var prueba = new CitaDTO
+            {
+                IdCita = entity.IdCita,
+                IdArtista = entity.IdArtista,
+                IdServicio = entity.IdServicio,
+                Fecha = fecha,
+                HoraInicio = horaInicio,
+                TieneAlergias = entity.TieneAlergias,
+                DetalleAlergias = entity.DetalleAlergias
+            };
+            var error = await ValidarAsync(prueba);   // también calcula HoraFin según la duración
+            if (error != null) return error;
+
+            entity.Fecha = fecha;
+            entity.HoraInicio = horaInicio;
+            entity.HoraFin = prueba.HoraFin;
+            entity.IdEstadoCita = EstadoReprogramada;
+            entity.Notificado = false;   // la tarea programada debe recordarle la nueva fecha
             await _repository.UpdateAsync(entity);
             return null;
         }

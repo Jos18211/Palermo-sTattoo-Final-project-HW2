@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -169,5 +169,56 @@
   </data>
   <data name="Subtotal" xml:space="preserve">
     <value>Subtotal</value>
+  </data>
+  <data name="EstadoActualizado" xml:space="preserve">
+    <value>El estado de la reserva se actualizó</value>
+  </data>
+  <data name="Reprogramar" xml:space="preserve">
+    <value>Reprogramar</value>
+  </data>
+  <data name="ReprogramadaOk" xml:space="preserve">
+    <value>La reserva se reprogramó; queda en estado Reprogramada</value>
+  </data>
+  <data name="NoReprogramable" xml:space="preserve">
+    <value>Solo se pueden reprogramar reservas pendientes, confirmadas o reprogramadas</value>
+  </data>
+  <data name="GestionReserva" xml:space="preserve">
+    <value>Gestión de la reserva</value>
+  </data>
+  <data name="PasarA" xml:space="preserve">
+    <value>Pasar a</value>
+  </data>
+  <data name="CancelarReserva" xml:space="preserve">
+    <value>Cancelar reserva</value>
+  </data>
+  <data name="PreguntaCambiarEstado" xml:space="preserve">
+    <value>¿Cambiar el estado de la reserva?</value>
+  </data>
+  <data name="AvisoCambiarEstado" xml:space="preserve">
+    <value>La reserva pasará a: {0}</value>
+  </data>
+  <data name="SiCambiar" xml:space="preserve">
+    <value>Sí, cambiar</value>
+  </data>
+  <data name="SinAcciones" xml:space="preserve">
+    <value>La reserva está en un estado final; ya no tiene acciones disponibles</value>
+  </data>
+  <data name="ReglaCliente" xml:space="preserve">
+    <value>Puede cancelar o reprogramar con al menos 24 horas de anticipación.</value>
+  </data>
+  <data name="FechaActual" xml:space="preserve">
+    <value>Fecha y hora actual</value>
+  </data>
+  <data name="NuevaFechaHora" xml:space="preserve">
+    <value>Nueva fecha y hora</value>
+  </data>
+  <data name="EscojaFecha" xml:space="preserve">
+    <value>Escoja una fecha para ver las horas disponibles</value>
+  </data>
+  <data name="TodosEstados" xml:space="preserve">
+    <value>Todos los estados</value>
+  </data>
+  <data name="TodosServicios" xml:space="preserve">
+    <value>Todos los servicios</value>
   </data>
 </root>

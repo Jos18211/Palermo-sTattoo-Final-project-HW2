@@ -5,6 +5,9 @@
     var esCliente = User.IsInRole("Cliente");
     var titulo = esCliente ? Textos["MisReservas"].Value : Textos["Reservas"].Value;
     ViewData["Title"] = titulo;
+    var estados = (IEnumerable<PalermoAgenda.Application.DTOs.EstadoCitaDTO>)ViewBag.Estados;
+    // Solo los servicios que aparecen en el listado
+    var servicios = Model.Select(c => c.IdServicioNavigation.Nombre).Distinct().OrderBy(n => n);
 }
 
 <h1>@titulo</h1>
@@ -21,11 +24,29 @@
 <!-- Filtros por cliente y/o fecha (sin recargar la página) -->
 <div class="row g-2 mb-3">
     <!-- Para el cliente se oculta (no se quita: el script de filtros lo usa) -->
-    <div class="col-md-5 @(esCliente ? "d-none" : "")">
+    <div class="col-md-3 @(esCliente ? "d-none" : "")">
         <input id="filtroCliente" class="form-control" placeholder="@Comun["BuscarCliente"]" oninput="filtrarCitas()" />
     </div>
     <div class="col-md-3">
         <input id="filtroFecha" type="date" class="form-control" onchange="filtrarCitas()" />
+    </div>
+    <div class="col-md-3">
+        <select id="filtroEstado" class="form-select" onchange="filtrarCitas()">
+            <option value="">@Textos["TodosEstados"]</option>
+            @foreach (var e in estados)
+            {
+                <option value="@e.IdEstadoCita">@Datos[e.Nombre]</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3">
+        <select id="filtroServicio" class="form-select" onchange="filtrarCitas()">
+            <option value="">@Textos["TodosServicios"]</option>
+            @foreach (var s in servicios)
+            {
+                <option value="@s.ToLower()">@s</option>
+            }
+        </select>
     </div>
 </div>
 
@@ -46,7 +67,8 @@
     <tbody>
         @foreach (var item in Model)
         {
-            <tr data-cliente="@item.IdClienteNavigation.Nombre.ToLower()" data-fecha="@item.Fecha.ToString("yyyy-MM-dd")">
+            <tr data-cliente="@item.IdClienteNavigation.Nombre.ToLower()" data-fecha="@item.Fecha.ToString("yyyy-MM-dd")"
+                data-estado="@item.IdEstadoCita" data-servicio="@item.IdServicioNavigation.Nombre.ToLower()">
                 
                 <td>@item.Fecha.ToString(Comun["FormatoFecha"])</td>
                 <td>@item.HoraInicio.ToString("HH:mm")</td>
@@ -73,10 +95,14 @@
         function filtrarCitas() {
             let cliente = $("#filtroCliente").val().trim().toLowerCase();
             let fecha = $("#filtroFecha").val();
+            let estado = $("#filtroEstado").val();
+            let servicio = $("#filtroServicio").val();
             $("#tablaCitas tbody tr").each(function () {
                 let fila = $(this);
                 let coincide = (cliente == "" || fila.attr("data-cliente").includes(cliente))
-                            && (fecha == "" || fila.attr("data-fecha") == fecha);
+                            && (fecha == "" || fila.attr("data-fecha") == fecha)
+                            && (estado == "" || fila.attr("data-estado") == estado)
+                            && (servicio == "" || fila.attr("data-servicio") == servicio);
                 fila.toggle(coincide);
             });
         }

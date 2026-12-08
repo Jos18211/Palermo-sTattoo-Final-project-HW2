@@ -54,6 +54,7 @@ namespace PalermosTattooAgenda0.Web.Controllers
                 collection = await _serviceCita.ListByEncargadoAsync(IdEncargado); // las de su artista
             else
                 collection = await _serviceCita.ListByClienteAsync(IdUsuario);     // solo las suyas
+            ViewBag.Estados = await _serviceCita.ListEstadosAsync();             // filtro por estado
             return View(collection);
         }
         public async Task<IActionResult> Details(int? id)
@@ -80,6 +81,9 @@ namespace PalermosTattooAgenda0.Web.Controllers
                 {
                     throw new Exception(_textos["NoExiste"].Value);
                 }
+                if (TempData.ContainsKey("Mensaje"))
+                    ViewBag.NotificationMessage = TempData["Mensaje"];
+                await CargarAcciones(@object);
                 return View(@object);
             }
             catch (Exception ex)
@@ -191,10 +195,10 @@ namespace PalermosTattooAgenda0.Web.Controllers
         }
 
         // GET: Cita/HorasDisponibles?idArtista=1&idServicio=5&fecha=2026-12-10
-        [Authorize(Roles = "Cliente")]
-        public async Task<IActionResult> HorasDisponibles(int idArtista, int idServicio, DateOnly fecha)
+        // Lo usan la reserva del cliente y Reprogramar (idCita: su propio espacio cuenta como libre)
+        public async Task<IActionResult> HorasDisponibles(int idArtista, int idServicio, DateOnly fecha, int idCita = 0)
         {
-            var horas = await _serviceCita.HorasDisponiblesAsync(idArtista, idServicio, fecha);
+            var horas = await _serviceCita.HorasDisponiblesAsync(idArtista, idServicio, fecha, idCita);
             return Json(horas.Select(h => h.ToString("HH:mm")));
         }
 
@@ -260,6 +264,90 @@ namespace PalermosTattooAgenda0.Web.Controllers
                 TempData["Confirmacion"] = error ?? _textos["Confirmada"].Value;
             }
             return RedirectToAction("Confirmar", new { token });
+        }
+    
+        /*********************************************************************/
+        // Ciclo de vida de la reserva: cambiar estado, cancelar y reprogramar.
+        // Las reglas (qué estado sigue, plazo de 24 h del cliente, disponibilidad)
+        // están en ServiceCita; aquí solo se revisa que la cita sea visible para
+        // quien la gestiona, igual que en Details.
+        /*********************************************************************/
+
+        // La cita si el usuario puede verla: admin todas, encargado las de su artista, cliente las suyas
+        private async Task<CitaDTO?> CitaPermitida(int id)
+        {
+            if (User.IsInRole("Administrador"))
+                return await _serviceCita.FindDetalleAsync(id);
+            if (User.IsInRole("Encargado"))
+                return await _serviceCita.FindByIdAsync(id, IdEncargado);
+            var cita = await _serviceCita.FindDetalleAsync(id);
+            return cita != null && cita.IdCliente == IdUsuario ? cita : null;
+        }
+
+        // Botones del detalle según el estado actual y el rol
+        private async Task CargarAcciones(CitaDTO cita)
+        {
+            var estados = await _serviceCita.ListEstadosAsync();
+            var siguientes = _serviceCita.EstadosSiguientes(cita.IdEstadoCita);
+            var esCliente = User.IsInRole("Cliente");
+            ViewBag.EstadosSiguientes = estados
+                .Where(e => siguientes.Contains(e.IdEstadoCita))
+                // El cliente solo ve la opción de cancelar (estado 5)
+                .Where(e => !esCliente || e.IdEstadoCita == 5)
+                .ToList();
+            ViewBag.Reprogramable = _serviceCita.EsReprogramable(cita.IdEstadoCita);
+        }
+
+        // POST: Cita/CambiarEstado (también cancela: idEstado = 5)
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CambiarEstado(int id, int idEstado)
+        {
+            if (await CitaPermitida(id) == null)
+                return RedirectToAction("Index");
+
+            var error = await _serviceCita.CambiarEstadoAsync(id, idEstado, User.IsInRole("Cliente"));
+            TempData["Mensaje"] = error == null
+                ? SweetAlertHelper.Mensaje(_textos["Reserva"].Value, _textos["EstadoActualizado"].Value, SweetAlertMessageType.success)
+                : SweetAlertHelper.Mensaje(_textos["Reserva"].Value, error, SweetAlertMessageType.error);
+            return RedirectToAction("Details", new { id });
+        }
+
+        // GET: Cita/Reprogramar/5
+        public async Task<IActionResult> Reprogramar(int id)
+        {
+            var cita = await CitaPermitida(id);
+            if (cita == null)
+                return RedirectToAction("Index");
+            if (!_serviceCita.EsReprogramable(cita.IdEstadoCita))
+            {
+                TempData["Mensaje"] = SweetAlertHelper.Mensaje(_textos["Reprogramar"].Value,
+                    _textos["NoReprogramable"].Value, SweetAlertMessageType.warning);
+                return RedirectToAction("Details", new { id });
+            }
+            return View(cita);
+        }
+
+        // POST: Cita/Reprogramar/5
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Reprogramar(int id, DateOnly fecha, TimeOnly? horaInicio)
+        {
+            var cita = await CitaPermitida(id);
+            if (cita == null)
+                return RedirectToAction("Index");
+
+            string? error = horaInicio == null
+                ? _textos["SeleccioneHora"].Value
+                : await _serviceCita.ReprogramarAsync(id, fecha, horaInicio.Value, User.IsInRole("Cliente"));
+            if (error != null)
+            {
+                ViewBag.NotificationMessage = SweetAlertHelper.Mensaje(_textos["Reprogramar"].Value, error, SweetAlertMessageType.error);
+                return View(cita);
+            }
+            TempData["Mensaje"] = SweetAlertHelper.Mensaje(_textos["Reprogramar"].Value,
+                _textos["ReprogramadaOk"].Value, SweetAlertMessageType.success);
+            return RedirectToAction("Details", new { id });
         }
     }
 }

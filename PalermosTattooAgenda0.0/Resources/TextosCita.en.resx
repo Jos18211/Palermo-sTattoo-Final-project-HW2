@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -169,5 +169,56 @@
   </data>
   <data name="Subtotal" xml:space="preserve">
     <value>Subtotal</value>
+  </data>
+  <data name="EstadoActualizado" xml:space="preserve">
+    <value>The booking status was updated</value>
+  </data>
+  <data name="Reprogramar" xml:space="preserve">
+    <value>Reschedule</value>
+  </data>
+  <data name="ReprogramadaOk" xml:space="preserve">
+    <value>The booking was rescheduled; its status is now Rescheduled</value>
+  </data>
+  <data name="NoReprogramable" xml:space="preserve">
+    <value>Only pending, confirmed or rescheduled bookings can be rescheduled</value>
+  </data>
+  <data name="GestionReserva" xml:space="preserve">
+    <value>Manage booking</value>
+  </data>
+  <data name="PasarA" xml:space="preserve">
+    <value>Move to</value>
+  </data>
+  <data name="CancelarReserva" xml:space="preserve">
+    <value>Cancel booking</value>
+  </data>
+  <data name="PreguntaCambiarEstado" xml:space="preserve">
+    <value>Change the booking status?</value>
+  </data>
+  <data name="AvisoCambiarEstado" xml:space="preserve">
+    <value>The booking will move to: {0}</value>
+  </data>
+  <data name="SiCambiar" xml:space="preserve">
+    <value>Yes, change it</value>
+  </data>
+  <data name="SinAcciones" xml:space="preserve">
+    <value>The booking is in a final status; no actions are available</value>
+  </data>
+  <data name="ReglaCliente" xml:space="preserve">
+    <value>You can cancel or reschedule at least 24 hours in advance.</value>
+  </data>
+  <data name="FechaActual" xml:space="preserve">
+    <value>Current date and time</value>
+  </data>
+  <data name="NuevaFechaHora" xml:space="preserve">
+    <value>New date and time</value>
+  </data>
+  <data name="EscojaFecha" xml:space="preserve">
+    <value>Choose a date to see the available times</value>
+  </data>
+  <data name="TodosEstados" xml:space="preserve">
+    <value>All statuses</value>
+  </data>
+  <data name="TodosServicios" xml:space="preserve">
+    <value>All services</value>
   </data>
 </root>

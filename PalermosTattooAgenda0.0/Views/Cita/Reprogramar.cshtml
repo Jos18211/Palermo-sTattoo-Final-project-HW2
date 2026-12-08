@@ -1,0 +1,98 @@
+﻿@model PalermoAgenda.Application.DTOs.CitaDTO
+@{
+    ViewData["Title"] = Textos["Reprogramar"].Value;
+    var manana = DateTime.Today.AddDays(1).ToString("yyyy-MM-dd");
+    var hoy = DateTime.Today.ToString("yyyy-MM-dd");
+    var duracion = (int)(Model.HoraFin.ToTimeSpan() - Model.HoraInicio.ToTimeSpan()).TotalMinutes;
+}
+
+<h1>@Textos["Reprogramar"] - @Textos["Reserva"] #@Model.IdCita</h1>
+<hr />
+<div class="row g-4">
+    <div class="col-lg-5">
+        <!-- Datos que no cambian: cliente, artista y servicio -->
+        <div class="card card-detalle">
+            <div class="card-header"><i class="bi bi-calendar-event"></i> @Textos["FechaActual"]</div>
+            <div class="card-body">
+                <div class="dato"><small>@Comun["Cliente"]</small>@Model.IdClienteNavigation.Nombre</div>
+                <div class="dato"><small>@Comun["Artista"]</small>@Model.IdArtistaNavigation.Nombre</div>
+                <div class="dato"><small>@Comun["Servicio"]</small>@Model.IdServicioNavigation.Nombre (@duracion min)</div>
+                <div class="dato"><small>@Comun["Fecha"]</small>@Model.Fecha.ToString(Comun["FormatoFecha"])</div>
+                <div class="dato"><small>@Comun["Horario"]</small>@Model.HoraInicio.ToString("HH:mm") - @Model.HoraFin.ToString("HH:mm")</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-7">
+        <form asp-action="Reprogramar" asp-route-id="@Model.IdCita" method="post" id="formReprogramar">
+            <div class="card card-detalle">
+                <div class="card-header"><i class="bi bi-calendar2-week"></i> @Textos["NuevaFechaHora"]</div>
+                <div class="card-body">
+                    <div class="col-md-6 mb-2">
+                        <label class="form-label" for="fecha">@Comun["Fecha"]</label>
+                        @* El cliente reprograma con 24 h de anticipación; el estudio puede usar el mismo día *@
+                        <input id="fecha" name="fecha" type="date" class="form-control"
+                               min="@(User.IsInRole("Cliente") ? manana : hoy)" />
+                    </div>
+                    <input id="horaInicio" name="horaInicio" type="hidden" />
+                    <label class="form-label">@Textos["HorasDisponibles"]</label>
+                    <div id="horasDisponibles" class="d-flex flex-wrap gap-2">
+                        <span class="text-muted">@Textos["EscojaFecha"]</span>
+                    </div>
+                    @if (User.IsInRole("Cliente"))
+                    {
+                        <div class="form-text mt-2">@Textos["ReglaCliente"]</div>
+                    }
+                </div>
+            </div>
+            <div class="mt-3">
+                <button type="submit" class="btn btn-primary"><i class="bi bi-check2"></i> @Textos["Reprogramar"]</button>
+                <a asp-action="Details" asp-route-id="@Model.IdCita" class="btn btn-secondary">@Comun["Cancelar"]</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const textoSinHoras = @Json.Serialize(Textos["SinHorasDisponibles"].Value);
+        const textoEscoja = @Json.Serialize(Textos["EscojaFecha"].Value);
+        const textoCargando = @Json.Serialize(Textos["Cargando"].Value);
+
+        // Mismas horas que la reserva del cliente; con idCita, su propio espacio cuenta como libre
+        function cargarHoras() {
+            const fecha = $('#fecha').val();
+            $('#horaInicio').val('');
+            if (!fecha) { $('#horasDisponibles').html('<span class="text-muted">' + textoEscoja + '</span>'); return; }
+            $('#horasDisponibles').html('<span class="text-muted">' + textoCargando + '</span>');
+            $.getJSON('@Url.Action("HorasDisponibles", "Cita")', {
+                idArtista: @Model.IdArtista, idServicio: @Model.IdServicio, fecha: fecha, idCita: @Model.IdCita
+            }, function (horas) {
+                const cont = $('#horasDisponibles').empty();
+                if (horas.length == 0) {
+                    cont.html('<span class="text-muted">' + textoSinHoras + '</span>');
+                    return;
+                }
+                horas.forEach(h => cont.append(
+                    $('<button type="button" class="btn btn-outline-primary btn-sm btn-hora"></button>').text(h).attr('data-hora', h)));
+            });
+        }
+
+        $(document).on('click', '.btn-hora', function () {
+            $('.btn-hora').removeClass('active');
+            $(this).addClass('active');
+            $('#horaInicio').val($(this).data('hora'));
+        });
+
+        // Sin hora escogida no se envía
+        $('#formReprogramar').on('submit', function (ev) {
+            if (!$('#horaInicio').val()) {
+                ev.preventDefault();
+                Swal.fire({ title: @Json.Serialize(Textos["Reprogramar"].Value), text: @Json.Serialize(Textos["SeleccioneHora"].Value), icon: "warning" });
+            }
+        });
+
+        $(function () {
+            $('#fecha').on('change', cargarHoras);
+        });
+    </script>
+}

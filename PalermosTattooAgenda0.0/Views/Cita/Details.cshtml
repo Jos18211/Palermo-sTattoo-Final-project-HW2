@@ -169,6 +169,68 @@
         </div>
     </div>
 </div>
+@{
+    // Acciones según el estado actual y el rol (ver CitaController.CargarAcciones)
+    var siguientes = (List<PalermoAgenda.Application.DTOs.EstadoCitaDTO>)ViewBag.EstadosSiguientes;
+    bool reprogramable = ViewBag.Reprogramable;
+}
+<div class="card card-detalle mt-3">
+    <div class="card-header">
+        <i class="bi bi-arrow-repeat"></i> @Textos["GestionReserva"]
+    </div>
+    <div class="card-body">
+        @if (siguientes.Count == 0 && !reprogramable)
+        {
+            <span class="text-muted">@Textos["SinAcciones"]</span>
+        }
+        else
+        {
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+                @foreach (var e in siguientes)
+                {
+                    <form asp-action="CambiarEstado" method="post" class="form-estado d-inline"
+                          data-estado="@Datos[e.Nombre]">
+                        <input type="hidden" name="id" value="@Model.IdCita" />
+                        <input type="hidden" name="idEstado" value="@e.IdEstadoCita" />
+                        <button type="submit" class="btn text-white" style="background-color:@e.Color">
+                            @(User.IsInRole("Cliente") ? Textos["CancelarReserva"] : Textos["PasarA"] + ": " + Datos[e.Nombre])
+                        </button>
+                    </form>
+                }
+                @if (reprogramable)
+                {
+                    <a asp-action="Reprogramar" asp-route-id="@Model.IdCita" class="btn btn-outline-primary">
+                        <i class="bi bi-calendar2-week"></i> @Textos["Reprogramar"]
+                    </a>
+                }
+            </div>
+            @if (User.IsInRole("Cliente"))
+            {
+                <div class="form-text mt-2">@Textos["ReglaCliente"]</div>
+            }
+        }
+    </div>
+</div>
+
 <a class="btn btn-secondary mt-3" asp-action="Index">
     <i class="bi bi-arrow-left"></i> @Comun["RegresarListado"]
 </a>
+
+@section Scripts {
+    <script>
+        // Confirmación antes de cambiar el estado (mismo estilo que Inactivar)
+        $('.form-estado').on('submit', function (ev) {
+            ev.preventDefault();
+            const form = this;
+            const aviso = @Json.Serialize(Textos["AvisoCambiarEstado"].Value);
+            Swal.fire({
+                title: @Json.Serialize(Textos["PreguntaCambiarEstado"].Value),
+                text: aviso.replace('{0}', $(form).data('estado')),
+                icon: "question",
+                showCancelButton: true,
+                cancelButtonText: @Json.Serialize(Comun["Cancelar"].Value),
+                confirmButtonText: @Json.Serialize(Textos["SiCambiar"].Value)
+            }).then(r => { if (r.isConfirmed) form.submit(); });
+        });
+    </script>
+}

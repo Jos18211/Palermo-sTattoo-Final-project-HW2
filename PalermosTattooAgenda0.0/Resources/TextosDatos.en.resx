@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -111,5 +111,8 @@
   </data>
   <data name="SINPE" xml:space="preserve">
     <value>SINPE Móvil</value>
+  </data>
+  <data name="En proceso" xml:space="preserve">
+    <value>In progress</value>
   </data>
 </root>

@@ -168,5 +168,14 @@ namespace PalermoAgenda.Infraestructure.Repository.Implementations
                 .AsNoTracking()
                 .FirstOrDefaultAsync(x => x.IdCita == id);
         }
+    
+        // Estados del ciclo de vida de la cita (filtros y botones de cambio de estado)
+        public async Task<ICollection<EstadoCita>> ListEstadosAsync()
+        {
+            return await _context.Set<EstadoCita>()
+                .OrderBy(x => x.IdEstadoCita)
+                .AsNoTracking()
+                .ToListAsync();
+        }
     }
 }

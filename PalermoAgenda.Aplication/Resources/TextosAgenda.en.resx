@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -74,5 +74,23 @@
   </data>
   <data name="Rango" xml:space="preserve">
     <value>{0} to {1}</value>
+  </data>
+  <data name="CambioNoPermitido" xml:space="preserve">
+    <value>The booking cannot move to that status from its current status</value>
+  </data>
+  <data name="Plazo24Horas" xml:space="preserve">
+    <value>You can only cancel or reschedule at least {0} hours in advance. Please contact the studio</value>
+  </data>
+  <data name="SoloDiaCita" xml:space="preserve">
+    <value>The session can only be started on the day of the appointment</value>
+  </data>
+  <data name="AunNoInicia" xml:space="preserve">
+    <value>The appointment has not started yet; it cannot be marked as a no-show</value>
+  </data>
+  <data name="NoReprogramable" xml:space="preserve">
+    <value>Only pending, confirmed or rescheduled bookings can be rescheduled</value>
+  </data>
+  <data name="MismaFechaHora" xml:space="preserve">
+    <value>Choose a date or time different from the current one</value>
   </data>
 </root>
