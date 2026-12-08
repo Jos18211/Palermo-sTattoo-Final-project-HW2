@@ -46,6 +46,8 @@ namespace PalermoAgenda.Application.Services.Implementations
 
         // Regla del negocio: el cliente cancela o reprograma con al menos 24 horas de anticipación
         private const int HorasAnticipacionCliente = 24;
+        // El encargado cancela hasta 10 minutos antes de la cita
+        private const int MinutosAnticipacionEncargado = 10;
         public ServiceCita(IRepositoryCita repository, IRepositoryBloqueo repositoryBloqueo,IRepositoryHorario repositoryHorario,IRepositoryServicio repositoryServicio ,IMapper mapper, IStringLocalizer<TextosAgenda> textos)
         {
             _repository = repository;
@@ -292,6 +294,9 @@ namespace PalermoAgenda.Application.Services.Implementations
 
             var hoy = DateOnly.FromDateTime(DateTime.Today);
             var inicio = entity.Fecha.ToDateTime(entity.HoraInicio);
+            if (!esCliente && idEstadoNuevo == EstadoCancelada
+                && inicio < DateTime.Now.AddMinutes(MinutosAnticipacionEncargado))
+                return _textos["Plazo10Minutos", MinutosAnticipacionEncargado].Value;
             // La sesión solo se atiende el día de la cita
             if (idEstadoNuevo == EstadoEnProceso && entity.Fecha != hoy)
                 return _textos["SoloDiaCita"].Value;

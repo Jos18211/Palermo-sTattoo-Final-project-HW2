@@ -93,4 +93,7 @@
   <data name="MismaFechaHora" xml:space="preserve">
     <value>Choose a date or time different from the current one</value>
   </data>
+  <data name="Plazo10Minutos" xml:space="preserve">
+    <value>The manager can only cancel up to {0} minutes before the appointment</value>
+  </data>
 </root>

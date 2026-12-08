@@ -93,4 +93,7 @@
   <data name="MismaFechaHora" xml:space="preserve">
     <value>Escoja una fecha u hora diferente a la actual</value>
   </data>
+  <data name="Plazo10Minutos" xml:space="preserve">
+    <value>El encargado solo puede cancelar hasta {0} minutos antes de la cita</value>
+  </data>
 </root>
