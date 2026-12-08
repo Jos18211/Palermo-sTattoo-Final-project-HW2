@@ -152,6 +152,9 @@ namespace PalermoAgenda.Infraestructure.Repository.Implementations
             factura.PorcentajeImpuesto = entity.PorcentajeImpuesto;
             factura.MontoImpuesto = entity.MontoImpuesto;
             factura.Total = entity.Total;
+            factura.MetodoPago = entity.MetodoPago;
+            factura.MontoRecibido = entity.MontoRecibido;
+            factura.Vuelto = entity.Vuelto;
             // 4. Un solo SaveChanges: todo se guarda o nada
             await _context.SaveChangesAsync();
         }

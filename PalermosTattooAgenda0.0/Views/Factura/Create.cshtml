@@ -89,8 +89,29 @@
             </div>
         </div>
         <div class="card-footer ">
-            <div class="col float-end">
-                <input type="submit" value="@Textos["Guardar"]" class="btn btn-primary" />
+            <!-- Pago: obligatorio al facturar; en efectivo se calcula el vuelto -->
+            <div class="row g-2 align-items-end">
+                <div class="col-md-3">
+                    <label asp-for="MetodoPago" class="form-label">@Textos["MetodoPago"]</label>
+                    <select asp-for="MetodoPago" class="form-select form-select-sm" onchange="calcularVuelto()">
+                        <option value="">@Textos["SeleccioneMetodo"]</option>
+                        <option value="Efectivo">@Datos["Efectivo"]</option>
+                        <option value="Tarjeta">@Datos["Tarjeta"]</option>
+                        <option value="SINPE">@Datos["SINPE"]</option>
+                    </select>
+                </div>
+                <div class="col-md-3 pago-efectivo d-none">
+                    <label asp-for="MontoRecibido" class="form-label">@Textos["MontoRecibido"]</label>
+                    <input asp-for="MontoRecibido" type="number" min="0" step="0.01"
+                           class="form-control form-control-sm" oninput="calcularVuelto()" />
+                </div>
+                <div class="col-md-3 pago-efectivo d-none">
+                    <label class="form-label">@Textos["Vuelto"]</label>
+                    <input id="vueltoCalculado" class="form-control form-control-sm fw-bold" readonly />
+                </div>
+                <div class="col text-end">
+                    <input type="submit" value="@Textos["Guardar"]" class="btn btn-primary" />
+                </div>
             </div>
         </div>
     </div>
@@ -371,6 +392,29 @@
                     Swal.fire({ title: "Error", text: error.message, icon: "error" })
                 })
         }
+        /**************************/
+        // Pago: en efectivo se muestra el monto recibido y el vuelto
+        // (solo informativo; el servidor vuelve a validar y calcula el vuelto que se guarda)
+        /**************************/
+        function calcularVuelto() {
+            let efectivo = $("#MetodoPago").val() == "Efectivo";
+            $(".pago-efectivo").toggleClass("d-none", !efectivo);
+            if (!efectivo) {
+                $("#MontoRecibido").val("");
+                $("#vueltoCalculado").val("");
+                return;
+            }
+            let total = parseFloat($("#totalFactura").attr("data-total") || "0");
+            let recibido = parseFloat($("#MontoRecibido").val() || "0");
+            let vuelto = recibido - total;
+            $("#vueltoCalculado")
+                .val(vuelto >= 0 ? "₡" + vuelto.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "")
+                .toggleClass("is-invalid", recibido > 0 && vuelto < 0);
+        }
+        // Si cambia el detalle (cambia el total), se recalcula el vuelto
+        new MutationObserver(calcularVuelto)
+            .observe(document.getElementById("detalleFacturaView"), { childList: true, subtree: true });
+
         //Controles de AJAX
         function onBegin() {
             console.log("onBegin")

@@ -194,6 +194,11 @@ public partial class PalermosTattooContext : DbContext
                 .HasColumnType("numeric(5, 2)");
             entity.Property(e => e.Subtotal).HasColumnType("numeric(18, 2)");
             entity.Property(e => e.Total).HasColumnType("numeric(18, 2)");
+            entity.Property(e => e.MetodoPago)
+                .HasMaxLength(15)
+                .IsUnicode(false);
+            entity.Property(e => e.MontoRecibido).HasColumnType("numeric(18, 2)");
+            entity.Property(e => e.Vuelto).HasColumnType("numeric(18, 2)");
 
             entity.HasOne(d => d.IdArtistaNavigation).WithMany(p => p.Factura)
                 .HasForeignKey(d => d.IdArtista)

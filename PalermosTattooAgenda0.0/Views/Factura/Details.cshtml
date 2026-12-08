@@ -113,9 +113,40 @@
                 </table>
             </div>
         </div>
+        <!-- Pago: solo existe cuando la factura está en firme -->
+        <div class="card card-detalle mt-3">
+            <div class="card-header">
+                <i class="bi bi-cash-coin"></i> @Textos["Pago"]
+            </div>
+            <div class="card-body">
+                @if (string.IsNullOrEmpty(Model.MetodoPago))
+                {
+                    <span class="text-muted">@Textos["SinPago"]</span>
+                }
+                else
+                {
+                    <div class="row">
+                        <div class="col-sm-4 dato">
+                            <small>@Textos["MetodoPago"]</small>@Datos[Model.MetodoPago]
+                        </div>
+                        <div class="col-sm-4 dato">
+                            <small>@Textos["MontoRecibido"]</small>&#8353;@(Model.MontoRecibido?.ToString("N2"))
+                        </div>
+                        <div class="col-sm-4 dato">
+                            <small>@Textos["Vuelto"]</small>&#8353;@(Model.Vuelto?.ToString("N2"))
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
     </div>
 </div>
 
-<a class="btn btn-secondary mt-3" asp-action="Index">
-    <i class="bi bi-arrow-left"></i> @Comun["RegresarListado"]
-</a>
+<div class="d-flex gap-2 mt-3">
+    <a class="btn btn-secondary" asp-action="Index">
+        <i class="bi bi-arrow-left"></i> @Comun["RegresarListado"]
+    </a>
+    <a class="btn btn-primary" asp-action="Comprobante" asp-route-id="@Model.IdFactura" target="_blank">
+        <i class="bi bi-file-earmark-pdf"></i> @Textos["DescargarPdf"]
+    </a>
+</div>

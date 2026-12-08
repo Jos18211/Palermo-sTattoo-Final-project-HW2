@@ -145,4 +145,44 @@
   <data name="MisFacturas" xml:space="preserve">
     <value>Mis facturas</value>
   </data>
+
+  <data name="Pago" xml:space="preserve">
+    <value>Pago</value>
+  </data>
+  <data name="MetodoPago" xml:space="preserve">
+    <value>Método de pago</value>
+  </data>
+  <data name="SeleccioneMetodo" xml:space="preserve">
+    <value>-- Seleccione --</value>
+  </data>
+  <data name="MontoRecibido" xml:space="preserve">
+    <value>Monto recibido</value>
+  </data>
+  <data name="Vuelto" xml:space="preserve">
+    <value>Vuelto</value>
+  </data>
+  <data name="MetodoPagoRequerido" xml:space="preserve">
+    <value>Seleccione el método de pago.</value>
+  </data>
+  <data name="MontoInsuficiente" xml:space="preserve">
+    <value>El monto recibido debe ser igual o mayor al total (₡{0}).</value>
+  </data>
+  <data name="Comprobante" xml:space="preserve">
+    <value>Comprobante</value>
+  </data>
+  <data name="DescargarPdf" xml:space="preserve">
+    <value>Descargar PDF</value>
+  </data>
+  <data name="Emitida" xml:space="preserve">
+    <value>Fecha de emisión</value>
+  </data>
+  <data name="Reserva" xml:space="preserve">
+    <value>Reserva</value>
+  </data>
+  <data name="GraciasPreferencia" xml:space="preserve">
+    <value>Gracias por su preferencia.</value>
+  </data>
+  <data name="SinPago" xml:space="preserve">
+    <value>Pendiente de pago</value>
+  </data>
 </root>

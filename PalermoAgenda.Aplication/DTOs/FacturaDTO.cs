@@ -46,6 +46,18 @@ namespace PalermoAgenda.Application.DTOs
         [Display(Name = "Total")]
         public decimal Total { get; set; }
 
+        // Pago: se pide al facturar en firme (la proforma no tiene)
+        [Display(Name = "Método de pago")]
+        public string? MetodoPago { get; set; }
+
+        [Display(Name = "Monto recibido")]
+        [DisplayFormat(DataFormatString = "{0:n2}")]
+        public decimal? MontoRecibido { get; set; }
+
+        [Display(Name = "Vuelto")]
+        [DisplayFormat(DataFormatString = "{0:n2}")]
+        public decimal? Vuelto { get; set; }
+
         [Display(Name = "Cliente")]
         public virtual UsuarioDTO IdClienteNavigation { get; set; } = null!;
 

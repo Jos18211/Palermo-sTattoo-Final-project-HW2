@@ -7,6 +7,7 @@ using PalermoAgenda.Application.DTOs;
 using PalermoAgenda.Application.Services.Interfaces;
 using PalermosTattooAgenda0.Web.Resources;
 using PalermosTattooAgenda0.Web.Util;
+using QuestPDF.Fluent;
 using System.Security.Claims;
 using System.Text.Json;
 
@@ -86,6 +87,45 @@ namespace PalermosTattooAgenda0.Web.Controllers
             {
                 throw new Exception(ex.Message);
             }
+        }
+
+        // GET: Factura/Comprobante/5 -> PDF de la factura (QuestPDF)
+        // Mismas reglas que el detalle: cliente solo las suyas, encargado las de su artista, admin todas
+        public async Task<IActionResult> Comprobante(int id)
+        {
+            var factura = await _serviceFactura.FindByIdAsync(id);
+            if (factura == null)
+                throw new Exception(_textos["NoExiste"].Value);
+            if (User.IsInRole("Cliente") && factura.IdCliente != IdUsuario)
+                throw new Exception(_textos["NoExiste"].Value);
+            if (User.IsInRole("Encargado"))
+            {
+                var encargadoActual = await _serviceUsuario.FindByIdAsync(IdEncargado);
+                if (factura.IdArtista != encargadoActual.IdArtista)
+                    throw new Exception(_textos["NoExiste"].Value);
+            }
+
+            // Encargado responsable: el usuario con rol Encargado asignado al artista de la factura
+            var encargado = (await _serviceUsuario.ListAsync())
+                                .FirstOrDefault(u => u.IdRol == 2 && u.IdArtista == factura.IdArtista);
+
+            // Textos en el idioma activo: primero los de Factura, luego los comunes y los de datos
+            var comun = HttpContext.RequestServices.GetRequiredService<IStringLocalizer<TextosComun>>();
+            var datos = HttpContext.RequestServices.GetRequiredService<IStringLocalizer<TextosDatos>>();
+            string Texto(string clave)
+            {
+                foreach (var loc in new IStringLocalizer[] { _textos, comun, datos })
+                {
+                    var t = loc[clave];
+                    if (!t.ResourceNotFound) return t.Value;
+                }
+                return clave;
+            }
+
+            var pdf = new ComprobanteFacturaPdf(factura, encargado?.Nombre, Texto).GeneratePdf();
+            // inline: se abre en el navegador, desde ahí se puede imprimir o descargar
+            Response.Headers.ContentDisposition = $"inline; filename=Factura-{id}.pdf";
+            return File(pdf, "application/pdf");
         }
 
         // GET: FacturaController/Create
@@ -187,6 +227,30 @@ namespace PalermosTattooAgenda0.Web.Controllers
                 factura.PorcentajeImpuesto = 13;
                 factura.MontoImpuesto = lista.Sum(p => p.Impuesto);
                 factura.Total = factura.Subtotal + factura.MontoImpuesto;
+
+                // Pago: obligatorio al facturar en firme
+                var metodos = new[] { "Efectivo", "Tarjeta", "SINPE" };
+                if (string.IsNullOrEmpty(factura.MetodoPago) || !metodos.Contains(factura.MetodoPago))
+                {
+                    TempData.Keep();
+                    return BadRequest(_textos["MetodoPagoRequerido"].Value);
+                }
+                if (factura.MetodoPago == "Efectivo")
+                {
+                    // En efectivo lo recibido debe cubrir el total; el vuelto se calcula aquí, no se confía en el navegador
+                    if (factura.MontoRecibido == null || factura.MontoRecibido < factura.Total)
+                    {
+                        TempData.Keep();
+                        return BadRequest(_textos["MontoInsuficiente", factura.Total.ToString("N2")].Value);
+                    }
+                    factura.Vuelto = factura.MontoRecibido - factura.Total;
+                }
+                else
+                {
+                    // Tarjeta o SINPE: se cobra exacto
+                    factura.MontoRecibido = factura.Total;
+                    factura.Vuelto = 0;
+                }
 
                 if (idProforma.HasValue)
                 {

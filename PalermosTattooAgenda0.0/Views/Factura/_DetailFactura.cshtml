@@ -84,7 +84,9 @@
                             </tr>
                             <tr class="fw-bold">
                                 <td colspan="5" align="right">@Comun["Total"]</td>
-                                <td align="right">&#8353;@((subtotal + impuesto).ToString("N2"))</td>
+                                <!-- data-total (formato invariante) lo lee el cálculo del vuelto -->
+                                <td align="right" id="totalFactura"
+                                    data-total="@((subtotal + impuesto).ToString(System.Globalization.CultureInfo.InvariantCulture))">&#8353;@((subtotal + impuesto).ToString("N2"))</td>
                                 <td align="right">
                                 </td>
                             </tr>

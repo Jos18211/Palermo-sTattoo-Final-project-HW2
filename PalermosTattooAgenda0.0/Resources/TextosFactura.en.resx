@@ -145,4 +145,44 @@
   <data name="MisFacturas" xml:space="preserve">
     <value>My invoices</value>
   </data>
+
+  <data name="Pago" xml:space="preserve">
+    <value>Payment</value>
+  </data>
+  <data name="MetodoPago" xml:space="preserve">
+    <value>Payment method</value>
+  </data>
+  <data name="SeleccioneMetodo" xml:space="preserve">
+    <value>-- Select --</value>
+  </data>
+  <data name="MontoRecibido" xml:space="preserve">
+    <value>Amount received</value>
+  </data>
+  <data name="Vuelto" xml:space="preserve">
+    <value>Change</value>
+  </data>
+  <data name="MetodoPagoRequerido" xml:space="preserve">
+    <value>Select the payment method.</value>
+  </data>
+  <data name="MontoInsuficiente" xml:space="preserve">
+    <value>The amount received must be equal to or greater than the total (₡{0}).</value>
+  </data>
+  <data name="Comprobante" xml:space="preserve">
+    <value>Receipt</value>
+  </data>
+  <data name="DescargarPdf" xml:space="preserve">
+    <value>Download PDF</value>
+  </data>
+  <data name="Emitida" xml:space="preserve">
+    <value>Issue date</value>
+  </data>
+  <data name="Reserva" xml:space="preserve">
+    <value>Booking</value>
+  </data>
+  <data name="GraciasPreferencia" xml:space="preserve">
+    <value>Thank you for your business.</value>
+  </data>
+  <data name="SinPago" xml:space="preserve">
+    <value>Pending payment</value>
+  </data>
 </root>

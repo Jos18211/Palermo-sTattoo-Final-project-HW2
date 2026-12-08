@@ -102,4 +102,14 @@
   <data name="Administrador" xml:space="preserve">
     <value>Administrador</value>
   </data>
+
+  <data name="Efectivo" xml:space="preserve">
+    <value>Efectivo</value>
+  </data>
+  <data name="Tarjeta" xml:space="preserve">
+    <value>Tarjeta</value>
+  </data>
+  <data name="SINPE" xml:space="preserve">
+    <value>SINPE Móvil</value>
+  </data>
 </root>

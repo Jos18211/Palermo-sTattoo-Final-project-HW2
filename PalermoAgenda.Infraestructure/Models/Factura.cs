@@ -25,6 +25,13 @@ public partial class Factura
 
     public decimal Total { get; set; }
 
+    // Pago (nulo mientras es proforma): Efectivo, Tarjeta o SINPE
+    public string? MetodoPago { get; set; }
+
+    public decimal? MontoRecibido { get; set; }
+
+    public decimal? Vuelto { get; set; }
+
     public virtual ICollection<FacturaDetalle> FacturaDetalle { get; set; } = new List<FacturaDetalle>();
 
     public virtual Artista IdArtistaNavigation { get; set; } = null!;
