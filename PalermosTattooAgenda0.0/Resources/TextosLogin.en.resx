@@ -132,4 +132,31 @@
   <data name="SinPermiso" xml:space="preserve">
     <value>You do not have permission to access this option</value>
   </data>
+  <data name="Registro" xml:space="preserve">
+    <value>Create account</value>
+  </data>
+  <data name="CrearCuenta" xml:space="preserve">
+    <value>Sign up</value>
+  </data>
+  <data name="RegistroExitoso" xml:space="preserve">
+    <value>Your account was created. You can now log in.</value>
+  </data>
+  <data name="EmailRepetido" xml:space="preserve">
+    <value>An account with this email already exists.</value>
+  </data>
+  <data name="IdentificacionRepetida" xml:space="preserve">
+    <value>An account with this ID already exists.</value>
+  </data>
+  <data name="MayorEdad" xml:space="preserve">
+    <value>You must be at least 18 years old to sign up.</value>
+  </data>
+  <data name="NoTienesCuenta" xml:space="preserve">
+    <value>Don't have an account?</value>
+  </data>
+  <data name="Registrate" xml:space="preserve">
+    <value> Sign up</value>
+  </data>
+  <data name="YaTienesCuenta" xml:space="preserve">
+    <value>Already have an account?</value>
+  </data>
 </root>

@@ -15,5 +15,8 @@ namespace PalermoAgenda.Application.Services.Interfaces
         Task<ICollection<UsuarioDTO>> FindByNombreRolAsync(string nombre);
         Task<ICollection<UsuarioDTO>> ListEncargadosDisponiblesAsync(int? idArtista);
         Task<UsuarioDTO?> LoginAsync(string email, string password);
+        Task<bool> ExisteEmailAsync(string email);
+        Task<bool> ExisteIdentificacionAsync(string identificacion);
+        Task<int> RegistrarClienteAsync(UsuarioDTO dto, string password);
     }
 }

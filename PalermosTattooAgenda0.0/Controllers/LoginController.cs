@@ -3,11 +3,13 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
+using PalermoAgenda.Application.DTOs;
 using PalermoAgenda.Application.Services.Interfaces;
 using PalermosTattooAgenda0.Web.Resources;
 using PalermosTattooAgenda0.Web.Util;
 using PalermosTattooAgenda0.Web.ViewModels;
 using System.Security.Claims;
+
 
 namespace PalermosTattooAgenda0.Web.Controllers
 {
@@ -29,6 +31,8 @@ namespace PalermosTattooAgenda0.Web.Controllers
         public IActionResult Index(string? returnUrl)
         {
             ViewBag.ReturnUrl = returnUrl;
+            if (TempData.ContainsKey("Mensaje"))
+                ViewBag.NotificationMessage = TempData["Mensaje"];
             return View();
         }
 
@@ -89,6 +93,51 @@ namespace PalermosTattooAgenda0.Web.Controllers
         public IActionResult Forbidden()
         {
             return View();
+        }
+
+        // GET: Login/Registro -> cualquier visitante puede crear su cuenta de cliente
+        [HttpGet]
+        public IActionResult Registro()
+        {
+            if (User.Identity!.IsAuthenticated)
+                return RedirectToAction("Index", "Home");
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Registro(ViewModelRegistro vm)
+        {
+            // Reglas que no cubren las DataAnnotations
+            if (vm.FechaNacimiento.HasValue &&
+                vm.FechaNacimiento.Value > DateOnly.FromDateTime(DateTime.Today.AddYears(-18)))
+                ModelState.AddModelError(nameof(vm.FechaNacimiento), _textos["MayorEdad"].Value);
+
+            if (!string.IsNullOrWhiteSpace(vm.Email) && await _serviceUsuario.ExisteEmailAsync(vm.Email))
+                ModelState.AddModelError(nameof(vm.Email), _textos["EmailRepetido"].Value);
+
+            if (!string.IsNullOrWhiteSpace(vm.Identificacion) && await _serviceUsuario.ExisteIdentificacionAsync(vm.Identificacion))
+                ModelState.AddModelError(nameof(vm.Identificacion), _textos["IdentificacionRepetida"].Value);
+
+            if (!ModelState.IsValid)
+                return View(vm);
+
+            var dto = new UsuarioDTO
+            {
+                Identificacion = vm.Identificacion,
+                Nombre = vm.Nombre,
+                Telefono = vm.Telefono,
+                Email = vm.Email,
+                Direccion = vm.Direccion,
+                FechaNacimiento = vm.FechaNacimiento!.Value
+            };
+            await _serviceUsuario.RegistrarClienteAsync(dto, vm.Password);
+            _logger.LogInformation("Cliente registrado: {Email}", vm.Email);
+
+            // Al login con el mensaje de éxito; ahí inicia sesión con su nueva cuenta
+            TempData["Mensaje"] = SweetAlertHelper.Mensaje(
+                _textos["Registro"].Value, _textos["RegistroExitoso"].Value, SweetAlertMessageType.success);
+            return RedirectToAction("Index");
         }
     }
 }

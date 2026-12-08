@@ -27,6 +27,16 @@ namespace PalermoAgenda.Infraestructure.Repository.Implementations
             return entity.IdUsuario;
         }
 
+        public async Task<bool> ExisteEmailAsync(string email)
+        {
+            return await _context.Set<Usuario>().AnyAsync(u => u.Email == email);
+        }
+
+        public async Task<bool> ExisteIdentificacionAsync(string identificacion)
+        {
+            return await _context.Set<Usuario>().AnyAsync(u => u.Identificacion == identificacion);
+        }
+
         public async Task DeleteAsync(int id)
         {
             var @object = await FindByIdAsync(id);

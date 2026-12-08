@@ -14,7 +14,10 @@ public interface IRepositoryUsuario
     Task<ICollection<Usuario>> FindByNombreRolAsync(string nombre);
     Task<Usuario> LoginAsync(string email,string password );
     Task<int> AddAsync(Usuario entity);
+    Task<bool> ExisteEmailAsync(string email);
+    Task<bool> ExisteIdentificacionAsync(string identificacion);
     Task DeleteAsync(int id);
     Task UpdateAsync();
     Task<ICollection<Usuario>> ListEncargadosDisponiblesAsync(int? idArtista);
+    
 }

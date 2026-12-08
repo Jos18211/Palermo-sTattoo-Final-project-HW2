@@ -62,7 +62,28 @@ namespace PalermoAgenda.Application.Services.Implementations
             return usuario == null ? null : _mapper.Map<UsuarioDTO>(usuario);
         }
 
-      
+        public async Task<bool> ExisteEmailAsync(string email)
+        {
+            return await _repository.ExisteEmailAsync(email);
+        }
+
+        public async Task<bool> ExisteIdentificacionAsync(string identificacion)
+        {
+            return await _repository.ExisteIdentificacionAsync(identificacion);
+        }
+
+        // Registro autónomo: el rol siempre es Cliente, nunca viene del formulario
+        public async Task<int> RegistrarClienteAsync(UsuarioDTO dto, string password)
+        {
+            dto.PasswordHash = Seguridad.HashPassword(password); // mismo SHA-256 que el login
+            dto.IdRol = 1;              // 1 = Cliente
+            dto.IdArtista = null;       // CK_Usuario_EncargadoArtista: solo el encargado tiene artista
+            dto.Estado = true;
+            dto.FechaRegistro = DateTime.Now;
+            var entity = _mapper.Map<Usuario>(dto);
+            return await _repository.AddAsync(entity);
+        }
+       
     }
 }
 
